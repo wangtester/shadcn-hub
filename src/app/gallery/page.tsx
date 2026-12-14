@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   REGISTRY_DATA,
@@ -26,12 +26,16 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 
+const PAGE_SIZE = 72;
+
 export default function GalleryPage() {
   const { isEn, t } = useI18n();
   const [search, setSearch] = useState("");
   const [selectedSite, setSelectedSite] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const filteredItems = useMemo(() => {
     return REGISTRY_DATA.filter((item) => {
@@ -69,6 +73,35 @@ export default function GalleryPage() {
     setSelectedCategory("all");
     setSelectedStatus("all");
   };
+
+  // 筛选条件变化后回到第一批，避免用户在新结果里停在很靠后的位置
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [search, selectedSite, selectedCategory, selectedStatus]);
+
+  const visibleItems = useMemo(
+    () => filteredItems.slice(0, visibleCount),
+    [filteredItems, visibleCount]
+  );
+
+  const hasMore = visibleItems.length < filteredItems.length;
+
+  // 滚动到底部附近自动加载下一批，同时保留手动按钮兜底
+  useEffect(() => {
+    if (!hasMore) return;
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((n) => n + PAGE_SIZE);
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasMore, visibleItems.length]);
 
   const categoryStats = useMemo(() => {
     return {
@@ -263,7 +296,7 @@ export default function GalleryPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => (
+          {visibleItems.map((item) => (
             <div
               key={item.id}
               className="group flex flex-col justify-between rounded-2xl border bg-card/60 hover:bg-card hover:border-primary/40 hover:shadow-lg transition-all duration-200 overflow-hidden"
@@ -323,7 +356,7 @@ export default function GalleryPage() {
 
               {/* 卡片主体：100% 原地真实交互式 React 组件渲染 */}
               <div className="p-4 flex-1 flex flex-col justify-center">
-                <RegistryLivePreview componentKey={item.componentKey} />
+                <RegistryLivePreview componentKey={item.componentKey} originUrl={item.originUrl} />
               </div>
 
               {/* 卡片底部：技术标签与外链引导 */}
@@ -351,6 +384,31 @@ export default function GalleryPage() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {filteredItems.length > 0 && (
+        <div className="flex flex-col items-center gap-3 pt-4">
+          <div className="text-[11px] font-mono text-muted-foreground">
+            {isEn
+              ? `Showing ${visibleItems.length} / ${filteredItems.length}`
+              : `已展示 ${visibleItems.length} / ${filteredItems.length}`}
+          </div>
+          {hasMore ? (
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs font-mono"
+              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+            >
+              {isEn ? `Load ${PAGE_SIZE} more` : `再加载 ${PAGE_SIZE} 个`}
+            </Button>
+          ) : (
+            <div className="text-[11px] font-mono text-muted-foreground/70">
+              {isEn ? "All items loaded" : "已加载全部条目"}
+            </div>
+          )}
+          <div ref={sentinelRef} className="h-px w-full" aria-hidden="true" />
         </div>
       )}
     </div>

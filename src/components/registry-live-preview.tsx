@@ -97,12 +97,14 @@ import { MAGICUI_PREVIEWS } from "@/components/magicui";
 
 interface LivePreviewProps {
   componentKey: string;
+  /** 原站条目地址，用于没有手写 demo 时展示真实页面截图 */
+  originUrl?: string;
 }
 
-export function RegistryLivePreview({ componentKey }: LivePreviewProps) {
+export function RegistryLivePreview({ componentKey, originUrl }: LivePreviewProps) {
   return (
     <PreviewMount>
-      <PreviewSwitch componentKey={componentKey} />
+      <PreviewSwitch componentKey={componentKey} originUrl={originUrl} />
     </PreviewMount>
   );
 }
@@ -146,7 +148,7 @@ function PreviewMount({ children }: { children: React.ReactNode }) {
   );
 }
 
-function PreviewSwitch({ componentKey }: LivePreviewProps) {
+function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
   switch (componentKey) {
     // 1. shadcn button
     case "shadcn-button":
@@ -916,9 +918,88 @@ function PreviewSwitch({ componentKey }: LivePreviewProps) {
       // Magic UI 的 76 个组件各自有独立预览实现，命中后不再走通用占位模板
       const MagicUiPreview = MAGICUI_PREVIEWS[componentKey];
       if (MagicUiPreview) return <MagicUiPreview />;
+      // 没有手写 demo 的条目：优先展示原站真实页面截图，失败则降级为静态封面
+      if (originUrl) return <SourceScreenshotPreview originUrl={originUrl} componentKey={componentKey} />;
       return <UniversalInteractivePreview componentKey={componentKey} />;
     }
   }
+}
+
+/* ========================================================================= */
+/* SOURCE SCREENSHOT PREVIEW (real page capture, graceful fallback)          */
+/* ========================================================================= */
+
+function humanizeKey(componentKey: string) {
+  const raw = componentKey.replace(/-demo$/, "");
+  const parts = raw.split("-");
+  return parts.slice(1).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "Component";
+}
+
+function hueFromString(input: string) {
+  let h = 0;
+  for (let i = 0; i < input.length; i++) h = (h * 31 + input.charCodeAt(i)) % 360;
+  return h;
+}
+
+/**
+ * 没有手写 demo 的条目不再伪造交互控件：
+ * 优先加载原站真实页面截图（WordPress mShots，无需密钥），
+ * 截图服务不可用时降级为静态封面，用户仍可一键跳转原站。
+ */
+function SourceScreenshotPreview({ originUrl, componentKey }: { originUrl: string; componentKey: string }) {
+  const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const name = humanizeKey(componentKey);
+  const hue = hueFromString(originUrl);
+  const src = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(originUrl)}?w=640&h=420`;
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setStatus("loaded");
+    }
+  }, []);
+
+  return (
+    <div className="relative h-[176px] w-full overflow-hidden rounded-xl border bg-muted/20">
+      {status !== "error" && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          ref={imgRef}
+          src={src}
+          alt={`${name} 原站页面截图`}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onLoad={() => setStatus("loaded")}
+          onError={() => setStatus("error")}
+          className={`h-full w-full object-cover object-top transition-opacity duration-500 ${
+            status === "loaded" ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
+
+      {status === "loading" && <div className="absolute inset-0 animate-pulse bg-muted/40" />}
+
+      {status === "error" && (
+        <div
+          className="absolute inset-0 flex flex-col justify-between p-3"
+          style={{
+            background: `linear-gradient(135deg, hsl(${hue} 70% 96%), hsl(${(hue + 40) % 360} 60% 92%))`,
+          }}
+        >
+          <span className="font-mono text-[9px] uppercase tracking-wider text-slate-500">
+            {originUrl.replace(/^https?:\/\//, "").split("/")[0]}
+          </span>
+          <span className="text-sm font-semibold leading-tight text-slate-700 line-clamp-2">{name}</span>
+          <span className="text-[9px] font-mono text-slate-500/80">截图预览不可用 · 请查看原站</span>
+        </div>
+      )}
+
+      <span className="absolute right-2 top-2 rounded-md bg-background/85 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground backdrop-blur">
+        {status === "loaded" ? "Screenshot" : "Preview"}
+      </span>
+    </div>
+  );
 }
 
 /* ========================================================================= */

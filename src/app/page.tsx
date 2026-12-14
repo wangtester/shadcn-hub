@@ -19,6 +19,7 @@ import {
   Grid,
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
+import { SITES_METADATA } from "@/data/components-registry";
 
 interface SiteCard {
   id: string;
@@ -504,11 +505,37 @@ const siteList: SiteCard[] = [
   },
 ];
 
+/**
+ * 人工精修过的卡片（title/desc/icon 更有主张）。
+ * 其余站点自动从 SITES_METADATA 补齐，避免新增源站后首页展示过期。
+ */
+const curatedSites: SiteCard[] = siteList;
+
+const curatedIds = new Set(curatedSites.map((s) => s.id));
+
+const autoSites: SiteCard[] = SITES_METADATA.filter((s) => !curatedIds.has(s.id)).map((s) => ({
+  id: s.id,
+  title: s.name,
+  titleEn: s.name,
+  category: s.category === "motion" ? "motion" : s.category === "core" ? "core" : "system",
+  categoryLabel: s.badge,
+  categoryLabelEn: s.badge,
+  url: `/sites/${s.id}`,
+  originUrl: s.url,
+  desc: s.desc,
+  descEn: s.desc,
+  badge: `${s.itemsCount} 款`,
+  badgeEn: `${s.itemsCount} items`,
+  icon: <Layers className="h-4 w-4 text-slate-500" />,
+}));
+
+const allSites: SiteCard[] = [...curatedSites, ...autoSites];
+
 export default function HomeHubPage() {
   const { isEn, t } = useI18n();
   const [filter, setFilter] = useState<"all" | "motion" | "system" | "core">("all");
 
-  const filteredSites = siteList.filter((site) => {
+  const filteredSites = allSites.filter((site) => {
     if (filter === "all") return true;
     return site.category === filter;
   });
@@ -554,10 +581,10 @@ export default function HomeHubPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b">
           <div className="flex items-center gap-1 p-1 rounded-xl bg-muted/50 border text-xs overflow-x-auto scrollbar-none max-w-full">
             {[
-              { key: "all", label: t("home.tabAll"), count: siteList.length },
-              { key: "motion", label: t("home.tabMotion"), count: siteList.filter((s) => s.category === "motion").length },
-              { key: "system", label: t("home.tabSystem"), count: siteList.filter((s) => s.category === "system").length },
-              { key: "core", label: t("home.tabCore"), count: siteList.filter((s) => s.category === "core").length },
+              { key: "all", label: t("home.tabAll"), count: allSites.length },
+              { key: "motion", label: t("home.tabMotion"), count: allSites.filter((s) => s.category === "motion").length },
+              { key: "system", label: t("home.tabSystem"), count: allSites.filter((s) => s.category === "system").length },
+              { key: "core", label: t("home.tabCore"), count: allSites.filter((s) => s.category === "core").length },
             ].map((tab) => {
               const active = filter === tab.key;
               return (

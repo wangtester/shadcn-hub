@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
   SITES_METADATA,
@@ -49,6 +49,7 @@ export function SitePageTemplate({
 
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
+  const [visibleCount, setVisibleCount] = useState(72);
 
   const filteredItems = useMemo(() => {
     return items.filter((item) => {
@@ -66,6 +67,11 @@ export function SitePageTemplate({
       return true;
     });
   }, [items, categoryFilter, search]);
+
+  // 筛选变化后回到第一批，避免停在空白的尾部
+  useEffect(() => {
+    setVisibleCount(72);
+  }, [siteId, categoryFilter, search]);
 
   if (!site) {
     return (
@@ -204,7 +210,7 @@ export function SitePageTemplate({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => (
+          {filteredItems.slice(0, visibleCount).map((item) => (
             <div
               key={item.id}
               className="group flex flex-col justify-between rounded-2xl border bg-card/70 hover:bg-card hover:border-primary/40 hover:shadow-lg transition-all duration-200 overflow-hidden"
@@ -260,7 +266,7 @@ export function SitePageTemplate({
 
               {/* 卡片主体：100% 原地真实交互式 React 组件渲染 */}
               <div className="p-4 flex-1 flex flex-col justify-center">
-                <RegistryLivePreview componentKey={item.componentKey} />
+                <RegistryLivePreview componentKey={item.componentKey} originUrl={item.originUrl} />
               </div>
 
               {/* 卡片底部：标签与原站链接 */}
@@ -288,6 +294,19 @@ export function SitePageTemplate({
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {filteredItems.length > visibleCount && (
+        <div className="flex flex-col items-center gap-2 pt-2">
+          <div className="text-[11px] font-mono text-muted-foreground">
+            {isEn
+              ? `Showing ${Math.min(visibleCount, filteredItems.length)} / ${filteredItems.length}`
+              : `已展示 ${Math.min(visibleCount, filteredItems.length)} / ${filteredItems.length}`}
+          </div>
+          <Button variant="outline" size="sm" className="text-xs font-mono" onClick={() => setVisibleCount((n) => n + 72)}>
+            {isEn ? "Load 72 more" : "再加载 72 个"}
+          </Button>
         </div>
       )}
     </div>

@@ -6,6 +6,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toast";
 import { I18nProvider } from "@/context/i18n-context";
+import { REGISTRY_DATA, SITES_METADATA } from "@/data/components-registry";
+
+const SOURCE_COUNT = SITES_METADATA.length;
+const ITEM_COUNT = REGISTRY_DATA.length;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +24,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://wangtester.github.io/shadcn-hub"),
   title: "shadcn-hub · shadcn Ecosystem Components & Blocks Gallery",
-  description: "Curated collection of 64 official shadcn/ui components and 31 mainstream UI ecosystem libraries with 100% interactive live preview.",
+  description: `Curated collection of 64 official shadcn/ui components and ${SOURCE_COUNT} mainstream UI ecosystem libraries with ${ITEM_COUNT} live interactive items.`,
   keywords: [
     "shadcn",
     "shadcn/ui",
@@ -45,7 +49,7 @@ export const metadata: Metadata = {
   authors: [{ name: "wangtester" }],
   openGraph: {
     title: "shadcn-hub · shadcn Ecosystem Components & Blocks Gallery",
-    description: "Curated collection of 64 official components and 31 mainstream UI libraries with 100% live interactive rendering.",
+    description: `Curated collection of 64 official components and ${SOURCE_COUNT} mainstream UI libraries with ${ITEM_COUNT} live interactive items.`,
     url: "https://github.com/wangtester/shadcn-hub",
     siteName: "shadcn-hub",
     images: [
@@ -62,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "shadcn-hub · shadcn Ecosystem Components & Blocks Matrix",
-    description: "64 official core components, 31 top UI libraries, and designer toolbox with 100% in-place interactive sandbox",
+    description: `64 official core components, ${SOURCE_COUNT} UI libraries and ${ITEM_COUNT} items with in-place interactive sandbox`,
     images: ["/og-image.jpg"],
   },
 };
