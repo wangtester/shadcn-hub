@@ -94,6 +94,7 @@ import {
   Cell,
 } from "recharts";
 import { MAGICUI_PREVIEWS } from "@/components/magicui";
+import { PANELO_PREVIEWS } from "@/components/panelo";
 
 interface LivePreviewProps {
   componentKey: string;
@@ -915,6 +916,9 @@ function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
       return <BeUI_beui_motion_tooltip />;
 
     default: {
+      // Panelo UI 的 28 个免费（MIT）条目各自有独立实机预览
+      const PaneloPreview = PANELO_PREVIEWS[componentKey];
+      if (PaneloPreview) return <PaneloPreview />;
       // Magic UI 的 76 个组件各自有独立预览实现，命中后不再走通用占位模板
       const MagicUiPreview = MAGICUI_PREVIEWS[componentKey];
       if (MagicUiPreview) return <MagicUiPreview />;

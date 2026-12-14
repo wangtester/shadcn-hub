@@ -493,6 +493,17 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         descEn: "Open-source animated charts on Recharts and ECharts",
         icon: <BarChart2 className="h-4 w-4 text-rose-500" />,
       },
+      {
+        id: "bklit",
+        title: "Bklit UI",
+        href: "/sites/bklit",
+        originUrl: "https://bklit.com",
+        badge: "动效图表",
+        badgeEn: "Animated Charts",
+        desc: "23 套 shadcn/ui 动效图表：面积、柱线、蜡烛、桑基、漏斗与热力",
+        descEn: "23 shadcn/ui animated charts: area, bar, candlestick, sankey, funnel, heatmap",
+        icon: <BarChart2 className="h-4 w-4 text-emerald-500" />,
+      },
     ],
   },
   {
