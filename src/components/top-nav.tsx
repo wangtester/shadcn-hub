@@ -68,7 +68,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
     id: "motion",
     label: "动效与前沿视觉",
     labelEn: "Motion & Cutting-Edge Visuals",
-    icon: <Sparkles className="h-4 w-4 text-indigo-500" />,
+    icon: <Sparkles className="h-4 w-4" />,
     sites: [
       {
         id: "magicui",
@@ -79,7 +79,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Motion",
         desc: "双向跑马灯、节点光束、流光边框与 Bento 网格",
         descEn: "Marquee, animated beams, border beams, and Bento grids",
-        icon: <Sparkles className="h-4 w-4 text-indigo-500" />,
+        icon: <Sparkles className="h-4 w-4" />,
       },
       {
         id: "aceternity",
@@ -90,7 +90,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Aesthetics",
         desc: "Lamp 聚光神灯、星空粒子与 3D 透视图钉",
         descEn: "Lamp spotlight, sparkles particles, and 3D perspective pins",
-        icon: <Wand2 className="h-4 w-4 text-cyan-500" />,
+        icon: <Wand2 className="h-4 w-4" />,
       },
       {
         id: "beui",
@@ -101,7 +101,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Micro-UX",
         desc: "打字机文本、光斑跟随与交互拖拽上传盒",
         descEn: "Typewriter text, spotlight follow, and interactive drag-drop upload",
-        icon: <Sparkles className="h-4 w-4 text-blue-500" />,
+        icon: <Sparkles className="h-4 w-4" />,
       },
       {
         id: "rareui",
@@ -112,7 +112,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Physics",
         desc: "Fluid Orb 流体球、灵动岛与物理微交互",
         descEn: "Fluid Orb, dynamic island, and realistic physics interactions",
-        icon: <Compass className="h-4 w-4 text-purple-500" />,
+        icon: <Compass className="h-4 w-4" />,
       },
       {
         id: "transitions",
@@ -123,7 +123,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Transitions",
         desc: "物理弹簧、文本轮转与原生 View Transitions",
         descEn: "Spring physics, text rotation, and native View Transitions",
-        icon: <Layers className="h-4 w-4 text-teal-500" />,
+        icon: <Layers className="h-4 w-4" />,
       },
       {
         id: "beautifului",
@@ -134,7 +134,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "High-End",
         desc: "极光高光、磨砂质感与 HITL 人机协同审批卡",
         descEn: "Aurora glow, frosted glassmorphism, and HITL collaborative cards",
-        icon: <Gem className="h-4 w-4 text-rose-500" />,
+        icon: <Gem className="h-4 w-4" />,
       },
       {
         id: "motion-primitives",
@@ -145,7 +145,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Framer",
         desc: "基于 Motion 的字符逐字动画与连续流光边框",
         descEn: "Character text reveals and continuous border trail animations",
-        icon: <Sparkles className="h-4 w-4 text-amber-500" />,
+        icon: <Sparkles className="h-4 w-4" />,
       },
       {
         id: "bencho",
@@ -156,7 +156,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Micro-UX",
         desc: "Dynamic Island 灵动胶囊、Slosh 物理流体滑块与磁吸选择器",
         descEn: "Dynamic Island, Slosh fluid slider, and magnetic selectors",
-        icon: <Compass className="h-4 w-4 text-cyan-500" />,
+        icon: <Compass className="h-4 w-4" />,
       },
       {
         id: "prestigeui",
@@ -167,7 +167,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Premium Motion",
         desc: "8 款 Navbar、磁吸按钮、无限跑马灯与文字动效组件",
         descEn: "Eight navbars, magnetic buttons, infinite marquee, and text animations",
-        icon: <Gem className="h-4 w-4 text-amber-500" />,
+        icon: <Gem className="h-4 w-4" />,
       },
       {
         id: "cultui",
@@ -189,7 +189,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Layout Motion",
         desc: "滚动驱动与布局动画组件，卡片内即可悬停预览",
         descEn: "Scroll-driven and layout animations, previewable on hover in cards",
-        icon: <MousePointer2 className="h-4 w-4 text-violet-500" />,
+        icon: <MousePointer2 className="h-4 w-4" />,
       },
       {
         id: "kobra",
@@ -200,7 +200,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Shadcn Motion",
         desc: "120+ 基于 Base UI 与 Tailwind 的 shadcn/ui 动效组件",
         descEn: "120+ Base UI and Tailwind shadcn/ui motion components",
-        icon: <Wand2 className="h-4 w-4 text-indigo-500" />,
+        icon: <Wand2 className="h-4 w-4" />,
       },
       {
         id: "motionbrew",
@@ -211,7 +211,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Motion Recipes",
         desc: "101 个 Motion 与 GSAP 单文件动效组件",
         descEn: "101 single-file Motion and GSAP animation components",
-        icon: <Flame className="h-4 w-4 text-orange-500" />,
+        icon: <Flame className="h-4 w-4" />,
       },
       {
         id: "originkit",
@@ -230,7 +230,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
     id: "blocks",
     label: "商业区块与模板",
     labelEn: "Commercial Blocks & Templates",
-    icon: <Store className="h-4 w-4 text-emerald-500" />,
+    icon: <Store className="h-4 w-4" />,
     sites: [
       {
         id: "shadcnstore",
@@ -241,7 +241,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "39 Classes",
         desc: "高频落地页区块、SaaS 阶梯定价表与电商模块",
         descEn: "Landing page sections, SaaS tiered pricing, and e-commerce blocks",
-        icon: <Store className="h-4 w-4 text-indigo-500" />,
+        icon: <Store className="h-4 w-4" />,
       },
       {
         id: "shadcnblocks",
@@ -252,7 +252,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Blocks",
         desc: "带标签自动补全、非对称 Hero 与整套 SaaS 模板",
         descEn: "Tag autocomplete, asymmetric Hero, and full SaaS templates",
-        icon: <Store className="h-4 w-4 text-blue-500" />,
+        icon: <Store className="h-4 w-4" />,
       },
       {
         id: "shadcn-io",
@@ -263,7 +263,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "6000+",
         desc: "2FA 二次安全验证、无障碍合规与 Solaris 纯白模板",
         descEn: "2FA authentication, accessibility compliance, and Solaris templates",
-        icon: <ShieldCheck className="h-4 w-4 text-emerald-500" />,
+        icon: <ShieldCheck className="h-4 w-4" />,
       },
       {
         id: "tailark",
@@ -274,7 +274,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Neon",
         desc: "多层径向高斯模糊光晕 Hero 与深色科技 Bento 矩阵",
         descEn: "Multi-layer Gaussian blur glow Hero and dark tech Bento matrix",
-        icon: <Flame className="h-4 w-4 text-indigo-500" />,
+        icon: <Flame className="h-4 w-4" />,
       },
       {
         id: "shadcnstudio",
@@ -285,7 +285,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Dark Suite",
         desc: "1000+ 免费与 Pro 级企业定价矩阵与社会背书区块",
         descEn: "1000+ free and Pro enterprise pricing tables and social proofs",
-        icon: <Store className="h-4 w-4 text-amber-500" />,
+        icon: <Store className="h-4 w-4" />,
       },
       {
         id: "21st",
@@ -296,7 +296,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Community",
         desc: "社区微交互胶囊坞、合作伙伴墙与高奢毛玻璃整页模板",
         descEn: "Community micro-interaction dock, partner wall, and glass templates",
-        icon: <Sparkles className="h-4 w-4 text-violet-500" />,
+        icon: <Sparkles className="h-4 w-4" />,
       },
       {
         id: "shadcnspace",
@@ -307,7 +307,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Marketing",
         desc: "全景运营看板曲线与现代营销落地页复合区块套件",
         descEn: "Analytics dashboards and modern marketing landing block suites",
-        icon: <Box className="h-4 w-4 text-teal-500" />,
+        icon: <Box className="h-4 w-4" />,
       },
       {
         id: "craftui",
@@ -329,7 +329,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Admin Templates",
         desc: "500+ Dashboard 组件与 9 套 SaaS 后台模板体系",
         descEn: "500+ dashboard components and nine SaaS admin template suites",
-        icon: <BarChart2 className="h-4 w-4 text-emerald-500" />,
+        icon: <BarChart2 className="h-4 w-4" />,
       },
       {
         id: "awesmos",
@@ -340,7 +340,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Motion Gallery",
         desc: "150 动效组件 + 15 block + 42 hero，附 AI 提示词",
         descEn: "150 animated components, 15 blocks, and 42 heroes with AI prompts",
-        icon: <Grid className="h-4 w-4 text-violet-500" />,
+        icon: <Grid className="h-4 w-4" />,
       },
     ],
   },
@@ -348,7 +348,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
     id: "system",
     label: "企业系统与工程",
     labelEn: "Enterprise Systems & Engineering",
-    icon: <BarChart2 className="h-4 w-4 text-blue-500" />,
+    icon: <BarChart2 className="h-4 w-4" />,
     sites: [
       {
         id: "shadcn",
@@ -359,7 +359,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "64 Official",
         desc: "全量表单、布局、浮层、高阶数据表格与无障碍基元",
         descEn: "Full forms, layouts, overlays, Data Grid, and base primitives",
-        icon: <Box className="h-4 w-4 text-blue-500" />,
+        icon: <Box className="h-4 w-4" />,
       },
       {
         id: "heroui",
@@ -370,7 +370,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "SaaS App",
         desc: "大圆角柔和微光规范、团队工作空间与权限管理",
         descEn: "Curved radiuses, soft glow, team workspaces, and roles",
-        icon: <Cpu className="h-4 w-4 text-pink-500" />,
+        icon: <Cpu className="h-4 w-4" />,
       },
       {
         id: "boardui",
@@ -381,7 +381,18 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Industrial",
         desc: "数据密集型工业图表、AI 思考链与决策流水线",
         descEn: "Dense industrial charts, AI reasoning trace, and pipelines",
-        icon: <BarChart2 className="h-4 w-4 text-violet-500" />,
+        icon: <BarChart2 className="h-4 w-4" />,
+      },
+      {
+        id: "panelo",
+        title: "Panelo UI",
+        href: "/sites/panelo",
+        originUrl: "https://www.paneloui.com/components",
+        badge: "Base UI 整页",
+        badgeEn: "Base UI Pages",
+        desc: "整页仪表盘：排班日历、分析页、档案与 8 款图表（免费 28 项）",
+        descEn: "Whole dashboard pages: scheduling calendars, analytics, profiles, 8 charts",
+        icon: <Layers className="h-4 w-4" />,
       },
       {
         id: "refero",
@@ -392,7 +403,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "9 Styles",
         desc: "Linear、Geist、Apple、新野兽派等顶尖产品规范对比",
         descEn: "Linear, Geist, Apple, Neo-Brutalism design system comparisons",
-        icon: <Palette className="h-4 w-4 text-amber-500" />,
+        icon: <Palette className="h-4 w-4" />,
       },
       {
         id: "reui",
@@ -403,7 +414,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Data Grid",
         desc: "企业级高阶列冻结 Data Grid、活动甘特图与事件日历",
         descEn: "Enterprise column-freezing Data Grid, Gantt, and calendars",
-        icon: <Grid className="h-4 w-4 text-emerald-500" />,
+        icon: <Grid className="h-4 w-4" />,
       },
       {
         id: "origin-ui",
@@ -414,7 +425,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Radix UI",
         desc: "基于 Radix UI 与 Tailwind CSS 的精选高可访问性与极简工业风组件集合",
         descEn: "Curated Radix UI extensions and accessible minimalist industrial components",
-        icon: <Box className="h-4 w-4 text-blue-500" />,
+        icon: <Box className="h-4 w-4" />,
       },
       {
         id: "coss",
@@ -425,7 +436,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Base UI",
         desc: "Cal.com 开源设计系统，Base UI 无样式基元与 Particles 复合架构",
         descEn: "Cal.com open-source design system on Base UI with Particles architecture",
-        icon: <Box className="h-4 w-4 text-indigo-500" />,
+        icon: <Box className="h-4 w-4" />,
       },
       {
         id: "mynaui",
@@ -436,7 +447,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Figma Grid",
         desc: "依照 Figma 像素网格对齐的高品质分段吸附胶囊导航",
         descEn: "Figma pixel-grid aligned segmented capsule docks and buttons",
-        icon: <Palette className="h-4 w-4 text-cyan-500" />,
+        icon: <Palette className="h-4 w-4" />,
       },
       {
         id: "designme",
@@ -447,7 +458,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Agent UI",
         desc: "思考过程、推理链路、模型选择与多智能体并行界面",
         descEn: "Thinking states, reasoning trails, model pickers, and parallel agents",
-        icon: <Bot className="h-4 w-4 text-indigo-500" />,
+        icon: <Bot className="h-4 w-4" />,
       },
       {
         id: "masterui",
@@ -458,7 +469,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Native CSS",
         desc: "基于 Master CSS tokens 的原生 HTML/CSS 组件与区块",
         descEn: "Native HTML/CSS components and blocks built on Master CSS tokens",
-        icon: <Cpu className="h-4 w-4 text-slate-500" />,
+        icon: <Cpu className="h-4 w-4" />,
       },
       {
         id: "paceui",
@@ -469,7 +480,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Premium Motion",
         desc: "142 个 Motion 动效组件 + 374 个后台与营销区块 + 8 套整站模板",
         descEn: "142 Motion components, 374 dashboard and marketing blocks, 8 full templates",
-        icon: <Gem className="h-4 w-4 text-amber-500" />,
+        icon: <Gem className="h-4 w-4" />,
       },
       {
         id: "mintlify",
@@ -480,7 +491,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Docs UI",
         desc: "开发者文档、API 参考与更新日志页面组件体系",
         descEn: "Component system for developer docs, API references, and changelogs",
-        icon: <Layers className="h-4 w-4 text-teal-500" />,
+        icon: <Layers className="h-4 w-4" />,
       },
       {
         id: "evilcharts",
@@ -491,7 +502,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Animated Charts",
         desc: "Recharts 与 ECharts 双引擎的开源动画图表组件",
         descEn: "Open-source animated charts on Recharts and ECharts",
-        icon: <BarChart2 className="h-4 w-4 text-rose-500" />,
+        icon: <BarChart2 className="h-4 w-4" />,
       },
       {
         id: "bklit",
@@ -502,7 +513,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Animated Charts",
         desc: "23 套 shadcn/ui 动效图表：面积、柱线、蜡烛、桑基、漏斗与热力",
         descEn: "23 shadcn/ui animated charts: area, bar, candlestick, sankey, funnel, heatmap",
-        icon: <BarChart2 className="h-4 w-4 text-emerald-500" />,
+        icon: <BarChart2 className="h-4 w-4" />,
       },
     ],
   },
@@ -510,7 +521,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
     id: "ai",
     label: "AI 交互与协同生产力",
     labelEn: "AI Interaction & Productivity",
-    icon: <Bot className="h-4 w-4 text-purple-500" />,
+    icon: <Bot className="h-4 w-4" />,
     sites: [
       {
         id: "veloraui",
@@ -521,7 +532,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "AI Waiting",
         desc: "实时 Token/s 流速模拟、思维链展开轨迹与等待交互",
         descEn: "Real-time Token stream simulation and thinking chain trace",
-        icon: <Cpu className="h-4 w-4 text-cyan-500" />,
+        icon: <Cpu className="h-4 w-4" />,
       },
       {
         id: "skiper",
@@ -532,7 +543,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "3D Gyro",
         desc: "3D 俯仰视角倾斜跟随与鼠标径向光斑极客交互卡",
         descEn: "3D tilt perspective follow and mouse radial spotlight cards",
-        icon: <Compass className="h-4 w-4 text-rose-500" />,
+        icon: <Compass className="h-4 w-4" />,
       },
       {
         id: "eldora",
@@ -543,7 +554,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Device Mockup",
         desc: "高拟真 macOS Safari 浏览器外壳与手机设备容器",
         descEn: "macOS Safari browser mockups and mobile device containers",
-        icon: <Smartphone className="h-4 w-4 text-teal-500" />,
+        icon: <Smartphone className="h-4 w-4" />,
       },
       {
         id: "kibo",
@@ -554,7 +565,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Productivity",
         desc: "多人实时协同光标、悬停头像堆叠与里程碑甘特条",
         descEn: "Multiplayer live cursors, avatar stacks, and milestone Gantt bars",
-        icon: <MousePointer2 className="h-4 w-4 text-purple-500" />,
+        icon: <MousePointer2 className="h-4 w-4" />,
       },
       {
         id: "kokonut",
@@ -565,7 +576,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "AI Input",
         desc: "磨砂玻璃拟态与现代多模型 AI 提示词输入控制条",
         descEn: "Glassmorphic AI prompt input bars and multi-model controls",
-        icon: <Gem className="h-4 w-4 text-pink-500" />,
+        icon: <Gem className="h-4 w-4" />,
       },
       {
         id: "animate-ui",
@@ -576,7 +587,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Particles",
         desc: "粒子光爆微动效按钮、弹性状态浮层与平滑过渡",
         descEn: "Particle burst buttons, spring status popovers, and smooth transitions",
-        icon: <Sparkles className="h-4 w-4 text-orange-500" />,
+        icon: <Sparkles className="h-4 w-4" />,
       },
       {
         id: "shadcn-charts",
@@ -587,7 +598,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Charts",
         desc: "双色平滑渐变面积图、堆叠柱状图与现代数据可视化",
         descEn: "Gradient area charts, stacked bar charts, and data visualization",
-        icon: <BarChart2 className="h-4 w-4 text-indigo-500" />,
+        icon: <BarChart2 className="h-4 w-4" />,
       },
       {
         id: "uiarc",
@@ -598,7 +609,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "AI Agent",
         desc: "专为 AI Agent (MCP) 打造的交互微动效组件与排程区块",
         descEn: "AI Agent & MCP-ready animated interactive components and scheduling blocks",
-        icon: <Sparkles className="h-4 w-4 text-blue-500" />,
+        icon: <Sparkles className="h-4 w-4" />,
       },
       {
         id: "designengineer",
@@ -609,7 +620,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Directory",
         desc: "设计工程方向组件、动效与 AI 工具聚合导航",
         descEn: "Curated directory of design-engineering components, motion, and AI tools",
-        icon: <Wrench className="h-4 w-4 text-orange-500" />,
+        icon: <Wrench className="h-4 w-4" />,
       },
       {
         id: "motionprompt",
@@ -620,7 +631,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Motion Prompt",
         desc: "用自然语言向 AI 描述并生成 Motion 动效提示词",
         descEn: "Describe and generate Motion animations with natural-language prompts",
-        icon: <MousePointer2 className="h-4 w-4 text-rose-500" />,
+        icon: <MousePointer2 className="h-4 w-4" />,
       },
       {
         id: "affectui",
@@ -631,7 +642,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "AI Product UI",
         desc: "AI 产品与 SaaS 的组件、screen 与 block，单文件零依赖",
         descEn: "Components, screens, and blocks for AI products, zero dependencies",
-        icon: <Bot className="h-4 w-4 text-cyan-500" />,
+        icon: <Bot className="h-4 w-4" />,
       },
       {
         id: "orbui",
@@ -642,7 +653,7 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         badgeEn: "Chat Motion",
         desc: "流式文本、思考态、工具调用与语音球等 AI 界面动效",
         descEn: "Streaming text, thinking states, tool calls, and voice orbs",
-        icon: <Sparkles className="h-4 w-4 text-emerald-500" />,
+        icon: <Sparkles className="h-4 w-4" />,
       },
     ],
   },
@@ -675,12 +686,12 @@ export function TopNav() {
   const isEcosystemActive = pathname.startsWith("/sites/");
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-2xs overflow-x-clip">
-      <div className="flex h-14 items-center justify-between px-3 sm:px-4 md:px-6 w-full max-w-full gap-2 sm:gap-4">
+    <header className="sticky top-0 z-50 w-full overflow-x-clip border-b border-black/[0.07] bg-background dark:border-white/10">
+      <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between gap-2 px-6 sm:gap-4 md:px-10">
         {/* 左侧：Logo 标识与主导航 */}
         <div className="flex items-center gap-3 lg:gap-6 min-w-0">
           <Link href="/" className="flex items-center gap-2 font-bold text-sm md:text-base group shrink-0">
-            <div className="h-7 w-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-xs shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            <div className="h-7 w-7 rounded-lg bg-foreground text-background flex items-center justify-center group-hover:scale-105 transition-transform">
               <Layers className="h-4 w-4" />
             </div>
             <div className="flex items-center gap-2">
@@ -695,7 +706,7 @@ export function TopNav() {
               className={cn(
                 "px-2.5 lg:px-3 py-1.5 rounded-lg transition-all font-medium shrink-0",
                 pathname === "/"
-                  ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold"
+                  ? "bg-muted text-foreground font-semibold"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -708,7 +719,7 @@ export function TopNav() {
               className={cn(
                 "px-2.5 lg:px-3 py-1.5 rounded-lg transition-all font-medium flex items-center gap-1.5 shrink-0",
                 pathname.startsWith("/shadcn")
-                  ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold"
+                  ? "bg-muted text-foreground font-semibold"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -718,7 +729,7 @@ export function TopNav() {
                 className={cn(
                   "text-[10px] px-1.5 py-0.2 rounded-full font-mono font-semibold transition-colors",
                   pathname.startsWith("/shadcn")
-                    ? "bg-blue-500/15 text-blue-600 dark:text-blue-400"
+                    ? "bg-foreground/10 text-foreground"
                     : "bg-muted text-foreground/80"
                 )}
               >
@@ -732,14 +743,14 @@ export function TopNav() {
               className={cn(
                 "px-2.5 lg:px-3 py-1.5 rounded-lg transition-all font-medium flex items-center gap-1.5 shrink-0",
                 pathname.startsWith("/gallery")
-                  ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold"
+                  ? "bg-muted text-foreground font-semibold"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
               <Sparkles
                 className={cn(
                   "h-3.5 w-3.5 shrink-0",
-                  pathname.startsWith("/gallery") ? "text-amber-500" : "text-amber-500"
+                  pathname.startsWith("/gallery") ? "text-foreground" : "text-muted-foreground"
                 )}
               />
               <span>{t("nav.gallery")}</span>
@@ -747,8 +758,8 @@ export function TopNav() {
                 className={cn(
                   "text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold transition-colors",
                   pathname.startsWith("/gallery")
-                    ? "bg-amber-500/20 text-amber-600 dark:text-amber-400"
-                    : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                    ? "bg-foreground/10 text-foreground"
+                    : "bg-muted text-muted-foreground"
                 )}
               >
                 {t("nav.galleryBadge")}
@@ -766,7 +777,7 @@ export function TopNav() {
                   className={cn(
                     "px-2.5 lg:px-3 py-1.5 rounded-lg transition-all font-medium flex items-center gap-1.5 cursor-pointer outline-hidden border",
                     isEcosystemActive && !pathname.startsWith("/gallery")
-                      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 font-semibold"
+                      ? "bg-muted text-foreground font-semibold"
                       : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
                 >
@@ -776,7 +787,7 @@ export function TopNav() {
                     className={cn(
                       "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
                       isEcosystemActive && !pathname.startsWith("/gallery")
-                        ? "bg-blue-500/15 text-blue-600 dark:text-blue-400"
+                        ? "bg-foreground/10 text-foreground"
                         : "bg-muted text-foreground/80"
                     )}
                   >
@@ -795,7 +806,7 @@ export function TopNav() {
                   sideOffset={8}
                   onMouseEnter={handleMouseEnter}
                   onMouseLeave={handleMouseLeave}
-                  className="w-[90vw] max-w-[820px] p-4.5 rounded-2xl shadow-2xl border bg-popover/98 backdrop-blur"
+                  className="w-[90vw] max-w-[820px] rounded-2xl border bg-popover p-4.5"
                 >
                   {/* 4 大分类 4 列精简平铺 */}
                   <div className="grid grid-cols-4 gap-3">
@@ -820,7 +831,7 @@ export function TopNav() {
                                 className={cn(
                                   "flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors group/item",
                                   isCurrent
-                                    ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold"
+                                    ? "bg-muted text-foreground font-semibold"
                                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                 )}
                               >
@@ -829,7 +840,7 @@ export function TopNav() {
                                     className={cn(
                                       "shrink-0 h-3.5 w-3.5",
                                       isCurrent
-                                        ? "text-blue-600 dark:text-blue-400"
+                                        ? "text-foreground"
                                         : "text-muted-foreground group-hover/item:text-foreground"
                                     )}
                                   >
@@ -843,7 +854,7 @@ export function TopNav() {
                                   className={cn(
                                     "text-[9px] font-mono px-1 py-0.2 rounded-sm shrink-0 ml-1 transition-colors",
                                     isCurrent
-                                      ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold"
+                                      ? "bg-foreground/10 text-foreground font-semibold"
                                       : "bg-muted text-muted-foreground/80 group-hover/item:bg-muted-foreground/15"
                                   )}
                                 >
@@ -865,7 +876,7 @@ export function TopNav() {
                     <Link
                       href="/gallery"
                       onClick={() => setPopoverOpen(false)}
-                      className="font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 text-xs"
+                      className="font-medium text-foreground hover:underline flex items-center gap-1 text-xs"
                     >
                       <span>{t("nav.enterGallery")}</span>
                       <ArrowRight className="h-3 w-3" />
@@ -881,7 +892,7 @@ export function TopNav() {
               className={cn(
                 "px-2.5 lg:px-3 py-1.5 rounded-lg transition-all font-medium flex items-center gap-1.5 shrink-0",
                 pathname === "/tools"
-                  ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold"
+                  ? "bg-muted text-foreground font-semibold"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -903,10 +914,10 @@ export function TopNav() {
             rel="noreferrer"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "hidden lg:flex items-center gap-1.5 h-8 text-xs font-medium rounded-lg shadow-2xs"
+              "hidden h-8 items-center gap-1.5 rounded-lg text-xs font-medium lg:flex"
             )}
           >
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            <Star className="h-3.5 w-3.5" />
             <span>{t("nav.star")}</span>
           </a>
 
@@ -917,7 +928,7 @@ export function TopNav() {
             aria-label={t("nav.theme")}
             className="rounded-lg h-8 w-8"
           >
-            {dark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
 
           {/* 移动端汉堡菜单 (Sheet 抽屉) */}
@@ -935,7 +946,7 @@ export function TopNav() {
             <SheetContent side="right" className="w-[320px] sm:w-[360px] p-6 overflow-y-auto">
               <SheetHeader className="pb-4 border-b text-left">
                 <SheetTitle className="flex items-center gap-2 text-base font-bold">
-                  <div className="h-6 w-6 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-xs shadow-blue-500/20">
+                  <div className="h-6 w-6 rounded-lg bg-foreground text-background flex items-center justify-center">
                     <Layers className="h-3.5 w-3.5" />
                   </div>
                   <span>shadcn-hub</span>
@@ -953,7 +964,7 @@ export function TopNav() {
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "flex items-center justify-between p-2.5 rounded-xl text-xs font-medium transition-colors",
-                      pathname === "/" ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold" : "hover:bg-muted"
+                      pathname === "/" ? "bg-muted text-foreground font-semibold" : "hover:bg-muted"
                     )}
                   >
                     <span>{t("nav.home")}</span>
@@ -964,11 +975,11 @@ export function TopNav() {
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "flex items-center justify-between p-2.5 rounded-xl text-xs font-medium transition-colors",
-                      pathname.startsWith("/gallery") ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold" : "hover:bg-muted"
+                      pathname.startsWith("/gallery") ? "bg-muted text-foreground font-semibold" : "hover:bg-muted"
                     )}
                   >
                     <span className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-amber-500" />
+                      <Sparkles className="h-4 w-4" />
                       <span>{isEn ? `Live Gallery (${totalSitesCount} Sources)` : `全景画廊 (${totalSitesCount} 源站实机)`}</span>
                     </span>
                     <Badge
@@ -976,8 +987,8 @@ export function TopNav() {
                       className={cn(
                         "text-[10px]",
                         pathname.startsWith("/gallery")
-                          ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30"
-                          : "text-amber-500 border-amber-500/30"
+                          ? "border-foreground/20 bg-muted text-foreground"
+                          : "border-black/10 text-muted-foreground dark:border-white/15"
                       )}
                     >
                       Live
@@ -989,7 +1000,7 @@ export function TopNav() {
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "flex items-center justify-between p-2.5 rounded-xl text-xs font-medium transition-colors",
-                      pathname.startsWith("/shadcn") ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold" : "hover:bg-muted"
+                      pathname.startsWith("/shadcn") ? "bg-muted text-foreground font-semibold" : "hover:bg-muted"
                     )}
                   >
                     <span className="flex items-center gap-2">
@@ -999,7 +1010,7 @@ export function TopNav() {
                     <span
                       className={cn(
                         "text-[11px] font-mono",
-                        pathname.startsWith("/shadcn") ? "text-blue-600 dark:text-blue-400 font-bold" : "opacity-80"
+                        pathname.startsWith("/shadcn") ? "text-foreground font-bold" : "opacity-80"
                       )}
                     >
                       64
@@ -1011,7 +1022,7 @@ export function TopNav() {
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "flex items-center justify-between p-2.5 rounded-xl text-xs font-medium transition-colors",
-                      pathname === "/tools" ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold" : "hover:bg-muted"
+                      pathname === "/tools" ? "bg-muted text-foreground font-semibold" : "hover:bg-muted"
                     )}
                   >
                     <span className="flex items-center gap-2">
@@ -1042,7 +1053,7 @@ export function TopNav() {
                             onClick={() => setMobileOpen(false)}
                             className={cn(
                               "flex items-center justify-between p-2 rounded-lg text-xs hover:bg-muted/70 transition-colors",
-                              site.href !== "/shadcn" && pathname.startsWith(site.href) && "bg-blue-500/10 font-bold text-blue-600 dark:text-blue-400"
+                              site.href !== "/shadcn" && pathname.startsWith(site.href) && "bg-muted font-semibold text-foreground"
                             )}
                           >
                             <span className="truncate">{site.title}</span>

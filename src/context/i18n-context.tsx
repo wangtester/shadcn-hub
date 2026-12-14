@@ -47,8 +47,8 @@ const translations: Record<Locale, Record<string, string>> = {
     "eco.group.ai": "AI Interaction & Productivity",
 
     // Footer
-    "footer.badge": "100% Strictly Implemented",
-    "footer.visitors": "Visitor Analytics",
+    "footer.badge": "Every library rendered live",
+    "footer.visitors": "Visits",
     "footer.star": "Star on GitHub",
     "footer.license": "MIT License",
 
@@ -63,18 +63,25 @@ const translations: Record<Locale, Record<string, string>> = {
     "search.groupStyles": "Design Styles & Norms",
 
     // Home Page
-    "home.badge": "50 UI Sources Panorama Discovery & In-Place Rendering",
-    "home.title": "shadcn Ecosystem Components & Blocks Gallery",
-    "home.desc": "Complete collection of 50 mainstream UI sites, encompassing atomic components, composite blocks, and full-page templates. Zero secondary page jumps — 100% real interactive live rendering in cards with official links.",
-    "home.ctaGallery": "Enter Live Gallery",
-    "home.ctaOfficial": "Official 64 Components",
+    "home.badge": "Live component index · zero page jumps",
+    "home.title": "Every shadcn ecosystem component, on one screen.",
+    "home.desc": "UI libraries and their components, rendered live in place. Compare them side by side, inspect the code, and open the original source.",
+    "home.ctaGallery": "Browse the gallery",
+    "home.ctaOfficial": "Official 64 components",
     "home.tabAll": "All",
     "home.tabMotion": "Motion & Interactivity",
     "home.tabSystem": "Blocks & Systems",
     "home.tabCore": "Official Components",
     "home.sitesCount": "{count} Sites",
     "home.browse": "Browse Components",
-    "home.officialSite": "Official Site",
+    "home.officialSite": "Source",
+    "home.directoryLabel": "Directory",
+    "home.directoryTitle": "Browse the libraries",
+    "home.factLibraries": "libraries",
+    "home.factItems": "components",
+    "home.factLive": "rendered in place",
+    "home.factLiveValue": "100%",
+    "home.showing": "Showing {count} libraries",
 
     // Gallery Page
     "gallery.badge": "Live Component & Block Gallery",
@@ -212,8 +219,8 @@ const translations: Record<Locale, Record<string, string>> = {
     "eco.group.ai": "AI 交互与协同生产力",
 
     // Footer
-    "footer.badge": "100% 严格实装",
-    "footer.visitors": "访问量统计",
+    "footer.badge": "全部组件实机渲染",
+    "footer.visitors": "访问量",
     "footer.star": "Star on GitHub",
     "footer.license": "MIT 开源协议",
 
@@ -228,10 +235,10 @@ const translations: Record<Locale, Record<string, string>> = {
     "search.groupStyles": "设计流派与规范",
 
     // Home Page
-    "home.badge": "50 大 UI 资源全景发现与原地渲染",
-    "home.title": "shadcn 生态全景组件与区块画廊",
-    "home.desc": "完整收录 50 个主流 UI 站点，包含原子组件、复合区块与整页模板。严禁跳转二级页面，卡片内 100% 真实交互运行，附带原站直达外链。",
-    "home.ctaGallery": "进入全景原生画廊 (Live Gallery)",
+    "home.badge": "实时组件索引 · 零二级跳转",
+    "home.title": "把整个 shadcn 生态，放进一个页面。",
+    "home.desc": "各 UI 库及其组件都在原地真实渲染。可并排对比、查看源码，并直达原站。",
+    "home.ctaGallery": "进入全景画廊",
     "home.ctaOfficial": "官方 64 组件",
     "home.tabAll": "全部",
     "home.tabMotion": "动效与交互",
@@ -239,7 +246,14 @@ const translations: Record<Locale, Record<string, string>> = {
     "home.tabCore": "官方组件",
     "home.sitesCount": "{count} 个站点",
     "home.browse": "浏览组件",
-    "home.officialSite": "官网",
+    "home.officialSite": "原站",
+    "home.directoryLabel": "目录",
+    "home.directoryTitle": "浏览这些组件库",
+    "home.factLibraries": "个组件库",
+    "home.factItems": "个组件",
+    "home.factLive": "原地真实渲染",
+    "home.factLiveValue": "100%",
+    "home.showing": "共 {count} 个库",
 
     // Gallery Page
     "gallery.badge": "Live Component & Block Gallery",

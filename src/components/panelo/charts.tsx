@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { Mini, Seg, Spark, MultiLine, StackBars, Donut, HeatGrid, Legend, HUE, Delta } from "./kit";
+import { Mini, Seg, MultiLine, StackBars, Donut, HeatGrid, Legend, HUE, Delta } from "./kit";
 import { MoveRight } from "lucide-react";
 
 /* Panelo UI · 8 free charts — in-situ interactive previews */
@@ -222,7 +222,7 @@ export function PaneloBalanceChart() {
                 className="flex-1 h-full flex flex-col justify-end cursor-pointer"
                 aria-label={`Month ${index + 1} balance`}
               >
-                <StackBars columns={[values]} hues={BALANCE_HUES} height={62} activeIndex={active === index ? 0 : null} />
+                <StackBars columns={[values]} hues={BALANCE_HUES} height={62} activeIndex={active === index ? 0 : undefined} />
               </button>
             ))}
           </div>

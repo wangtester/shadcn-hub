@@ -2,11 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import {
   ArrowRight,
-  Sparkles,
-  Layers,
+  ArrowUpRight,
   Box,
   Cpu,
   Store,
@@ -15,11 +13,11 @@ import {
   Wand2,
   Compass,
   Gem,
-  ExternalLink,
+  Layers,
   Grid,
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
-import { SITES_METADATA } from "@/data/components-registry";
+import { REGISTRY_DATA, SITES_METADATA } from "@/data/components-registry";
 
 interface SiteCard {
   id: string;
@@ -51,7 +49,7 @@ const siteList: SiteCard[] = [
     descEn: "Full 64 official core components across forms, layouts, overlays, data display, navigation, and feedback with source indexing.",
     badge: "64 款组件",
     badgeEn: "64 Components",
-    icon: <Box className="h-4 w-4 text-blue-500" />,
+    icon: <Box className="h-4 w-4" />,
   },
   {
     id: "magicui",
@@ -66,7 +64,7 @@ const siteList: SiteCard[] = [
     descEn: "Advanced motion library for modern frontend: seamless marquee, animated beams, glowing borders, and Bento grids.",
     badge: "50+ 动效",
     badgeEn: "50+ Motion",
-    icon: <Sparkles className="h-4 w-4 text-indigo-500" />,
+    icon: <Wand2 className="h-4 w-4" />,
   },
   {
     id: "aceternity",
@@ -81,7 +79,7 @@ const siteList: SiteCard[] = [
     descEn: "Dark vanguard aesthetics: Lamp header spotlight, sparkles particles, and 3D perspective pin cards.",
     badge: "特效组件",
     badgeEn: "VFX Primitives",
-    icon: <Wand2 className="h-4 w-4 text-cyan-500" />,
+    icon: <Compass className="h-4 w-4" />,
   },
   {
     id: "boardui",
@@ -96,7 +94,7 @@ const siteList: SiteCard[] = [
     descEn: "High-density industrial charts, AI reasoning thought chains, and core metric card primitives for data-heavy apps.",
     badge: "19 款图表",
     badgeEn: "19 Charts",
-    icon: <BarChart2 className="h-4 w-4 text-violet-500" />,
+    icon: <BarChart2 className="h-4 w-4" />,
   },
   {
     id: "shadcnstore",
@@ -111,7 +109,7 @@ const siteList: SiteCard[] = [
     descEn: "Production-grade blocks across 39 niches: modern Bento grids, pricing tables, metric walls, and e-commerce modules.",
     badge: "39 类区块",
     badgeEn: "39 Categories",
-    icon: <Store className="h-4 w-4 text-indigo-500" />,
+    icon: <Store className="h-4 w-4" />,
   },
   {
     id: "refero",
@@ -126,7 +124,7 @@ const siteList: SiteCard[] = [
     descEn: "Real-world design system norms: compare Linear, Geist, Apple, and Neo-Brutalism with instant DESIGN.md export.",
     badge: "9 大风格",
     badgeEn: "9 Design Styles",
-    icon: <Palette className="h-4 w-4 text-amber-500" />,
+    icon: <Palette className="h-4 w-4" />,
   },
   {
     id: "heroui",
@@ -141,7 +139,7 @@ const siteList: SiteCard[] = [
     descEn: "Large radiuses, soft glow, and team SaaS apps with complete workspace and configuration panels.",
     badge: "SaaS 界面",
     badgeEn: "SaaS UI",
-    icon: <Cpu className="h-4 w-4 text-pink-500" />,
+    icon: <Cpu className="h-4 w-4" />,
   },
   {
     id: "beui",
@@ -156,7 +154,7 @@ const siteList: SiteCard[] = [
     descEn: "Motion-powered micro-interactions: typewriter streams, border shine, mouse spotlights, and drag-drop upload boxes.",
     badge: "微交互",
     badgeEn: "Micro-UX",
-    icon: <Sparkles className="h-4 w-4 text-blue-500" />,
+    icon: <Wand2 className="h-4 w-4" />,
   },
   {
     id: "rareui",
@@ -171,7 +169,7 @@ const siteList: SiteCard[] = [
     descEn: "Rare web animations: fluid glowing orbs, dynamic control islands, expandable folder cases, and physics springs.",
     badge: "物理动效",
     badgeEn: "Physics Motion",
-    icon: <Compass className="h-4 w-4 text-purple-500" />,
+    icon: <Compass className="h-4 w-4" />,
   },
   {
     id: "transitions",
@@ -186,7 +184,7 @@ const siteList: SiteCard[] = [
     descEn: "Native View Transitions and spring layout morphing for silky container expands, list entries, and text rotation.",
     badge: "视图过渡",
     badgeEn: "Transitions",
-    icon: <Layers className="h-4 w-4 text-teal-500" />,
+    icon: <Layers className="h-4 w-4" />,
   },
   {
     id: "beautifului",
@@ -201,7 +199,7 @@ const siteList: SiteCard[] = [
     descEn: "Artistic quality components: aurora glow backgrounds, micro-gradient badges, frosted cards, and AI HITL review cards.",
     badge: "高质感",
     badgeEn: "High-End",
-    icon: <Gem className="h-4 w-4 text-rose-500" />,
+    icon: <Gem className="h-4 w-4" />,
   },
   {
     id: "21st",
@@ -216,7 +214,7 @@ const siteList: SiteCard[] = [
     descEn: "Modern community micro-interaction capsule dock, partner wall, and luxury glassmorphism templates.",
     badge: "社区创新",
     badgeEn: "Community",
-    icon: <Sparkles className="h-4 w-4 text-violet-500" />,
+    icon: <Layers className="h-4 w-4" />,
   },
   {
     id: "shadcnblocks",
@@ -231,7 +229,7 @@ const siteList: SiteCard[] = [
     descEn: "Next.js-tailored tag autocomplete filters, asymmetric hero showcases, and full SaaS landing page templates.",
     badge: "生产级区块",
     badgeEn: "Blocks",
-    icon: <Store className="h-4 w-4 text-blue-500" />,
+    icon: <Store className="h-4 w-4" />,
   },
   {
     id: "shadcn-io",
@@ -246,7 +244,7 @@ const siteList: SiteCard[] = [
     descEn: "6000+ production UI blocks including 2FA authentication, accessibility compliance, and Solaris pure-white templates.",
     badge: "6000+ Blocks",
     badgeEn: "6000+ Blocks",
-    icon: <Layers className="h-4 w-4 text-emerald-500" />,
+    icon: <Layers className="h-4 w-4" />,
   },
   {
     id: "tailark",
@@ -261,7 +259,7 @@ const siteList: SiteCard[] = [
     descEn: "Exquisite dark tech marketing blocks featuring multi-layer Gaussian blur glow heroes and Bento matrices.",
     badge: "科技营销",
     badgeEn: "Tech Marketing",
-    icon: <Wand2 className="h-4 w-4 text-indigo-500" />,
+    icon: <Wand2 className="h-4 w-4" />,
   },
   {
     id: "shadcnspace",
@@ -276,7 +274,7 @@ const siteList: SiteCard[] = [
     descEn: "Panoramic operations dashboard curves and marketing landing blocks with asymmetric Bento grids.",
     badge: "营销与看板",
     badgeEn: "Marketing & Dash",
-    icon: <Box className="h-4 w-4 text-teal-500" />,
+    icon: <Box className="h-4 w-4" />,
   },
   {
     id: "veloraui",
@@ -291,7 +289,7 @@ const siteList: SiteCard[] = [
     descEn: "AI model response wait states: real-time Token stream simulations and collapsible thinking chain traces.",
     badge: "AI 交互",
     badgeEn: "AI Interaction",
-    icon: <Cpu className="h-4 w-4 text-cyan-500" />,
+    icon: <Cpu className="h-4 w-4" />,
   },
   {
     id: "motion-primitives",
@@ -306,7 +304,7 @@ const siteList: SiteCard[] = [
     descEn: "Pure Framer Motion primitives: character-by-character text reveals and continuous border light trails.",
     badge: "Framer 基元",
     badgeEn: "Framer Primitives",
-    icon: <Sparkles className="h-4 w-4 text-amber-500" />,
+    icon: <Wand2 className="h-4 w-4" />,
   },
   {
     id: "skiper",
@@ -321,7 +319,7 @@ const siteList: SiteCard[] = [
     descEn: "Interactive mouse physics: 3D pitch/tilt perspective following and radial spotlight cards.",
     badge: "3D 物理",
     badgeEn: "3D Physics",
-    icon: <Compass className="h-4 w-4 text-rose-500" />,
+    icon: <Compass className="h-4 w-4" />,
   },
   {
     id: "eldora",
@@ -336,7 +334,7 @@ const siteList: SiteCard[] = [
     descEn: "High-fidelity hardware device containers with built-in Safari browser and mobile phone mockups.",
     badge: "设备外壳",
     badgeEn: "Device Mockup",
-    icon: <Box className="h-4 w-4 text-teal-500" />,
+    icon: <Box className="h-4 w-4" />,
   },
   {
     id: "kibo",
@@ -351,7 +349,7 @@ const siteList: SiteCard[] = [
     descEn: "All-in-one productivity suite: multiplayer live cursors, stacked avatar groups, Gantt charts, and kanban boards.",
     badge: "协同生产力",
     badgeEn: "Productivity",
-    icon: <BarChart2 className="h-4 w-4 text-purple-500" />,
+    icon: <BarChart2 className="h-4 w-4" />,
   },
   {
     id: "kokonut",
@@ -366,7 +364,7 @@ const siteList: SiteCard[] = [
     descEn: "Glassmorphic AI prompt input bars, glowing gradient chips, and modern multi-model input controllers.",
     badge: "AI 输入条",
     badgeEn: "AI Prompt Bar",
-    icon: <Gem className="h-4 w-4 text-pink-500" />,
+    icon: <Gem className="h-4 w-4" />,
   },
   {
     id: "animate-ui",
@@ -381,7 +379,7 @@ const siteList: SiteCard[] = [
     descEn: "High-performance Radix & Base UI animation components with particle explosions and spring interactions.",
     badge: "粒子动效",
     badgeEn: "Particle Motion",
-    icon: <Sparkles className="h-4 w-4 text-orange-500" />,
+    icon: <Wand2 className="h-4 w-4" />,
   },
   {
     id: "origin-ui",
@@ -396,7 +394,7 @@ const siteList: SiteCard[] = [
     descEn: "Accessible minimalist industrial components built on Radix UI and Tailwind CSS.",
     badge: "Radix 扩展",
     badgeEn: "Radix UI",
-    icon: <Box className="h-4 w-4 text-blue-500" />,
+    icon: <Box className="h-4 w-4" />,
   },
   {
     id: "coss",
@@ -411,7 +409,7 @@ const siteList: SiteCard[] = [
     descEn: "Cal.com open-source design system on Base UI and Tailwind CSS with 3-tier architecture.",
     badge: "Base UI 架构",
     badgeEn: "Base UI",
-    icon: <Box className="h-4 w-4 text-indigo-500" />,
+    icon: <Box className="h-4 w-4" />,
   },
   {
     id: "reui",
@@ -426,7 +424,7 @@ const siteList: SiteCard[] = [
     descEn: "High-level enterprise Data Grid, frozen columns, Gantt activity charts, and event calendar suites.",
     badge: "企业中后台",
     badgeEn: "Enterprise Grid",
-    icon: <Grid className="h-4 w-4 text-emerald-500" />,
+    icon: <Grid className="h-4 w-4" />,
   },
   {
     id: "mynaui",
@@ -441,7 +439,7 @@ const siteList: SiteCard[] = [
     descEn: "Figma design system direct outputs: pixel-grid aligned segmented capsule docks and atomic buttons.",
     badge: "Figma 对齐",
     badgeEn: "Figma Aligned",
-    icon: <Palette className="h-4 w-4 text-cyan-500" />,
+    icon: <Palette className="h-4 w-4" />,
   },
   {
     id: "shadcn-charts",
@@ -456,7 +454,7 @@ const siteList: SiteCard[] = [
     descEn: "Themed modern data visualization primitives built with Recharts and Tailwind CSS v4.",
     badge: "官方图表",
     badgeEn: "Official Charts",
-    icon: <BarChart2 className="h-4 w-4 text-indigo-500" />,
+    icon: <BarChart2 className="h-4 w-4" />,
   },
   {
     id: "shadcnstudio",
@@ -471,7 +469,7 @@ const siteList: SiteCard[] = [
     descEn: "1000+ free and Pro dark tech marketing blocks, social proof grids, and tiered pricing comparison tables.",
     badge: "深色商业",
     badgeEn: "Dark Suite",
-    icon: <Store className="h-4 w-4 text-amber-500" />,
+    icon: <Store className="h-4 w-4" />,
   },
   {
     id: "uiarc",
@@ -486,7 +484,7 @@ const siteList: SiteCard[] = [
     descEn: "Next.js & AI Agent (MCP) animated components and multi-step workflow blocks.",
     badge: "AI Agent",
     badgeEn: "AI Agent",
-    icon: <Sparkles className="h-4 w-4 text-blue-500" />,
+    icon: <Cpu className="h-4 w-4" />,
   },
   {
     id: "bencho",
@@ -501,7 +499,7 @@ const siteList: SiteCard[] = [
     descEn: "Realistic physics micro-interactions: Dynamic Island, Slosh fluid slider & magnetic selects.",
     badge: "物理动效",
     badgeEn: "Physics UX",
-    icon: <Compass className="h-4 w-4 text-cyan-500" />,
+    icon: <Compass className="h-4 w-4" />,
   },
 ];
 
@@ -526,10 +524,103 @@ const autoSites: SiteCard[] = SITES_METADATA.filter((s) => !curatedIds.has(s.id)
   descEn: s.desc,
   badge: `${s.itemsCount} 款`,
   badgeEn: `${s.itemsCount} items`,
-  icon: <Layers className="h-4 w-4 text-slate-500" />,
+  icon: <Layers className="h-4 w-4" />,
 }));
 
 const allSites: SiteCard[] = [...curatedSites, ...autoSites];
+
+const TOTAL_ITEMS = REGISTRY_DATA.length;
+const TOTAL_SITES = allSites.length;
+
+const SPECIMEN_BARS = [38, 54, 44, 66, 58, 78, 62, 90, 72];
+
+function Specimen() {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-card dark:border-white/10">
+      <div className="flex items-center justify-between border-b border-black/[0.08] px-4 py-2.5 dark:border-white/10">
+        <span className="font-mono text-[12px] text-muted-foreground">specimen.html</span>
+        <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          live
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-px bg-black/[0.08] dark:bg-white/10">
+        {/* Buttons */}
+        <div className="flex flex-col gap-3 bg-card p-5">
+          <span className="text-[12px] text-muted-foreground">Buttons</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-[13px] font-medium text-background">
+              Install
+            </span>
+            <span className="inline-flex h-8 items-center rounded-lg border border-black/10 px-3 text-[13px] font-medium dark:border-white/15">
+              Copy
+            </span>
+            <span className="inline-flex h-8 items-center gap-1 px-1 text-[13px] font-medium text-muted-foreground">
+              Docs
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </div>
+
+        {/* Field */}
+        <div className="flex flex-col gap-3 bg-card p-5">
+          <span className="text-[12px] text-muted-foreground">Field</span>
+          <div className="flex h-9 items-center justify-between rounded-lg border border-black/10 px-3 dark:border-white/15">
+            <span className="truncate font-mono text-[12px] text-muted-foreground">acme/dashboard</span>
+            <span className="ml-2 shrink-0 rounded border border-black/10 px-1 font-mono text-[11px] text-muted-foreground dark:border-white/15">
+              ⌘K
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[12px] text-muted-foreground">
+            <span>Type any component</span>
+            <span className="flex h-4 w-7 items-center rounded-full bg-foreground/15 p-0.5">
+              <span className="ml-auto h-3 w-3 rounded-full bg-foreground" />
+            </span>
+          </div>
+        </div>
+
+        {/* Chart */}
+        <div className="flex flex-col gap-3 bg-card p-5">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[12px] text-muted-foreground">Renders / day</span>
+            <span className="font-mono text-[13px] tabular-nums">12,480</span>
+          </div>
+          <div className="flex h-[72px] items-end gap-1.5">
+            {SPECIMEN_BARS.map((h, i) => (
+              <span
+                key={i}
+                style={{ height: `${h}%` }}
+                className="w-full rounded-sm bg-foreground/80 last:bg-foreground"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Counts */}
+        <div className="flex flex-col justify-between gap-2 bg-card p-5">
+          <span className="text-[12px] text-muted-foreground">Index</span>
+          <dl className="space-y-2">
+            <div className="flex items-baseline justify-between border-b border-black/[0.06] pb-1.5 dark:border-white/10">
+              <dt className="text-[12px] text-muted-foreground">Libraries</dt>
+              <dd className="font-mono text-[13px] tabular-nums">{TOTAL_SITES}</dd>
+            </div>
+            <div className="flex items-baseline justify-between border-b border-black/[0.06] pb-1.5 dark:border-white/10">
+              <dt className="text-[12px] text-muted-foreground">Components</dt>
+              <dd className="font-mono text-[13px] tabular-nums">
+                {TOTAL_ITEMS.toLocaleString("en-US")}
+              </dd>
+            </div>
+            <div className="flex items-baseline justify-between">
+              <dt className="text-[12px] text-muted-foreground">Page jumps</dt>
+              <dd className="font-mono text-[13px] tabular-nums">0</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function HomeHubPage() {
   const { isEn, t } = useI18n();
@@ -540,135 +631,167 @@ export default function HomeHubPage() {
     return site.category === filter;
   });
 
+  const tabs = [
+    { key: "all" as const, label: t("home.tabAll"), count: allSites.length },
+    { key: "motion" as const, label: t("home.tabMotion"), count: allSites.filter((s) => s.category === "motion").length },
+    { key: "system" as const, label: t("home.tabSystem"), count: allSites.filter((s) => s.category === "system").length },
+    { key: "core" as const, label: t("home.tabCore"), count: allSites.filter((s) => s.category === "core").length },
+  ];
+
   return (
-    <div className="container mx-auto px-4 md:px-8 py-10 md:py-16 max-w-6xl space-y-12 max-w-full overflow-x-clip">
-      {/* 1. 极简 Hero 区域 */}
-      <section className="text-center space-y-4 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono font-medium">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>{t("home.badge")}</span>
-        </div>
+    <div className="w-full">
+      {/* Hero */}
+      <section className="border-b border-black/[0.07] dark:border-white/10">
+        <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+          <div className="grid grid-cols-1 gap-12 pt-14 pb-16 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:pt-24 lg:pb-24">
+            <div className="flex flex-col justify-center lg:col-span-6">
+              <p className="m-enter flex items-center gap-2 text-[13px] text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                {t("home.badge")}
+              </p>
 
-        <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-tight text-foreground">
-          {t("home.title")}
-        </h1>
+              <h1 className="m-enter mt-6 text-[clamp(2.25rem,4.2vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.04em] text-balance [animation-delay:60ms]">
+                {t("home.title")}
+              </h1>
 
-        <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          {t("home.desc")}
-        </p>
+              <p className="m-enter mt-6 max-w-[46ch] text-[17px] leading-[1.7] text-muted-foreground [animation-delay:120ms]">
+                {t("home.desc")}
+              </p>
 
-        <div className="flex items-center justify-center gap-3 pt-2">
-          <Link
-            href="/gallery"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs md:text-sm shadow-md shadow-blue-500/25 transition-all cursor-pointer"
-          >
-            <Sparkles className="h-4 w-4" />
-            <span>{t("home.ctaGallery")}</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/shadcn"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border bg-background hover:bg-muted text-foreground font-medium text-xs md:text-sm transition-all"
-          >
-            <Box className="h-4 w-4" />
-            <span>{t("home.ctaOfficial")}</span>
-          </Link>
+              <div className="m-enter mt-9 flex flex-col gap-3 sm:flex-row sm:items-center [animation-delay:180ms]">
+                <Link
+                  href="/gallery"
+                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-[15px] font-medium text-background transition-colors hover:bg-foreground/90 active:translate-y-px"
+                >
+                  <span>{t("home.ctaGallery")}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href="/shadcn"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-black/10 px-5 text-[15px] font-medium transition-colors hover:border-black/25 hover:bg-muted/60 active:translate-y-px dark:border-white/15 dark:hover:border-white/30"
+                >
+                  <Box className="h-4 w-4" />
+                  <span>{t("home.ctaOfficial")}</span>
+                </Link>
+              </div>
+
+              <dl className="m-enter mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-black/[0.08] pt-6 [animation-delay:240ms] dark:border-white/10">
+                {[
+                  { label: t("home.factLibraries"), value: String(TOTAL_SITES) },
+                  { label: t("home.factItems"), value: TOTAL_ITEMS.toLocaleString("en-US") },
+                  { label: t("home.factLive"), value: t("home.factLiveValue") },
+                ].map((fact) => (
+                  <div key={fact.label}>
+                    <dd className="font-mono text-[15px] tabular-nums">{fact.value}</dd>
+                    <dt className="mt-1 text-[13px] text-muted-foreground">{fact.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="m-enter flex items-center lg:col-span-6 [animation-delay:120ms]">
+              <div className="w-full">
+                <Specimen />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2. 分类筛选器 */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b">
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-muted/50 border text-xs overflow-x-auto scrollbar-none max-w-full">
-            {[
-              { key: "all", label: t("home.tabAll"), count: allSites.length },
-              { key: "motion", label: t("home.tabMotion"), count: allSites.filter((s) => s.category === "motion").length },
-              { key: "system", label: t("home.tabSystem"), count: allSites.filter((s) => s.category === "system").length },
-              { key: "core", label: t("home.tabCore"), count: allSites.filter((s) => s.category === "core").length },
-            ].map((tab) => {
+      {/* Directory */}
+      <section id="directory" className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+        <div className="flex flex-col gap-6 pt-16 md:flex-row md:items-end md:justify-between md:pt-20">
+          <div>
+            <p className="text-[13px] text-muted-foreground">{t("home.directoryLabel")}</p>
+            <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">
+              {t("home.directoryTitle")}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-6 overflow-x-auto pb-px">
+            {tabs.map((tab) => {
               const active = filter === tab.key;
               return (
                 <button
                   key={tab.key}
-                  onClick={() => setFilter(tab.key as any)}
-                  className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(tab.key)}
+                  className={`relative -mb-px shrink-0 border-b-2 pb-3 text-[13px] font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold border border-blue-500/20 shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground border border-transparent"
+                      ? "border-foreground text-foreground"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <span>{tab.label}</span>
-                  <span className={`text-[10px] px-1 py-0.2 rounded-full ${active ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-mono font-semibold" : "text-muted-foreground/60"}`}>
+                  {tab.label}
+                  <span className="ml-1.5 font-mono text-[12px] tabular-nums text-muted-foreground">
                     {tab.count}
                   </span>
                 </button>
               );
             })}
           </div>
-
-          <span className="text-xs text-muted-foreground hidden sm:inline-block font-mono shrink-0">
-            {t("home.sitesCount").replace("{count}", filteredSites.length.toString())}
-          </span>
         </div>
 
-        {/* 3. 极简卡片网格 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-10 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {filteredSites.map((site) => (
-            <Link
+            <div
               key={site.id}
-              href={site.url}
-              className="group relative flex flex-col justify-between p-6 rounded-2xl border bg-card/40 hover:border-primary/40 hover:bg-card/80 hover:shadow-md transition-all duration-200 select-none"
+              className="group relative flex flex-col border-t border-black/[0.08] py-7 transition-colors hover:border-foreground/25 dark:border-white/10"
             >
-              <div>
-                {/* 顶部：图标 + 标题 + 徽标 */}
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-xl bg-muted/80 border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                      {site.icon}
-                    </div>
-                    <div>
-                      <h2 className="text-base font-bold tracking-tight group-hover:text-primary transition-colors">
-                        {isEn ? site.titleEn : site.title}
-                      </h2>
-                      <span className="text-[11px] text-muted-foreground font-mono">
-                        {isEn ? site.categoryLabelEn : site.categoryLabel}
-                      </span>
-                    </div>
-                  </div>
-                  <Badge variant="outline" className="text-[10px] font-mono shrink-0 bg-background/80 font-normal">
-                    {isEn ? site.badgeEn : site.badge}
-                  </Badge>
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground">
+                    {site.icon}
+                  </span>
+                  <h3 className="truncate text-[17px] font-medium tracking-[-0.01em]">
+                    <Link
+                      href={site.url}
+                      className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
+                    >
+                      {isEn ? site.titleEn : site.title}
+                    </Link>
+                  </h3>
                 </div>
-
-                {/* 描述内容 */}
-                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 mt-2">
-                  {isEn ? site.descEn : site.desc}
-                </p>
+                <span className="shrink-0 font-mono text-[12px] tabular-nums text-muted-foreground">
+                  {isEn ? site.badgeEn : site.badge}
+                </span>
               </div>
 
-              {/* 底部行动条 */}
-              <div className="mt-5 pt-3 border-t border-border/40 flex items-center justify-between text-xs">
-                <span className="text-xs text-muted-foreground group-hover:text-primary font-medium flex items-center gap-1 transition-colors">
-                  <span>{t("home.browse")}</span>
-                  <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
+              <p className="mt-3 line-clamp-2 text-[15px] leading-[1.65] text-muted-foreground">
+                {isEn ? site.descEn : site.desc}
+              </p>
 
+              <div className="mt-auto flex items-center justify-between pt-5">
+                <span className="text-[13px] text-muted-foreground/80">
+                  {isEn ? site.categoryLabelEn : site.categoryLabel}
+                </span>
                 <a
                   href={site.originUrl}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="text-[11px] text-muted-foreground/60 hover:text-foreground flex items-center gap-1 font-mono transition-colors"
-                  title={isEn ? "Visit official project website" : "访问原始项目官网"}
+                  className="relative z-10 inline-flex items-center gap-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <span>{t("home.officialSite")}</span>
-                  <ExternalLink className="h-3 w-3" />
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
+
+        <div className="mt-4 flex items-center justify-between border-t border-black/[0.08] py-6 text-[13px] text-muted-foreground dark:border-white/10">
+          <span className="font-mono tabular-nums">
+            {t("home.showing").replace("{count}", String(filteredSites.length))}
+          </span>
+          <Link href="/gallery" className="group inline-flex items-center gap-1 hover:text-foreground">
+            <span>{t("home.ctaGallery")}</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
       </section>
+
+      <div className="h-16 md:h-24" />
     </div>
   );
 }

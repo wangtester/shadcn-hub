@@ -158,7 +158,7 @@ export function Spark({
   hue?: number;
   height?: number;
   showDot?: boolean;
-  activeIndex?: number;
+  activeIndex?: number | null;
 }) {
   const id = useId().replace(/[:]/g, "");
   const width = 240;
@@ -196,7 +196,7 @@ export function MultiLine({
   series: number[][];
   hues: number[];
   height?: number;
-  activeIndex?: number;
+  activeIndex?: number | null;
 }) {
   const width = 240;
   return (
@@ -235,7 +235,7 @@ export function StackBars({
   columns: number[][];
   hues: number[];
   height?: number;
-  activeIndex?: number;
+  activeIndex?: number | null;
 }) {
   const max = Math.max(...columns.map((column) => column.reduce((sum, value) => sum + value, 0)));
   return (
@@ -278,14 +278,15 @@ export function Donut({
   const total = segments.reduce((sum, segment) => sum + segment.value, 0) || 1;
   const radius = 34;
   const circumference = 2 * Math.PI * radius;
-  let offset = 0;
+  const lengths = segments.map((segment) => (segment.value / total) * circumference);
+  const offsets = lengths.map((_, index) => lengths.slice(0, index).reduce((sum, length) => sum + length, 0));
   return (
     <svg viewBox="0 0 96 96" style={{ width: size, height: size }} role="img" aria-label="share breakdown">
       <g transform="translate(48 48) rotate(-90)">
         {segments.map((segment, index) => {
-          const length = (segment.value / total) * circumference;
+          const length = lengths[index];
           const dash = `${Math.max(0, length - 3)} ${circumference - Math.max(0, length - 3)}`;
-          const circle = (
+          return (
             <circle
               key={segment.label}
               r={radius}
@@ -293,14 +294,12 @@ export function Donut({
               stroke={`hsl(${segment.hue} 68% 56%)`}
               strokeWidth={activeIndex === index ? 15 : 11}
               strokeDasharray={dash}
-              strokeDashoffset={-offset}
+              strokeDashoffset={-offsets[index]}
               strokeLinecap="round"
               className="transition-all cursor-pointer"
               onClick={() => onPick?.(index)}
             />
           );
-          offset += length;
-          return circle;
         })}
       </g>
     </svg>

@@ -477,6 +477,15 @@ export const SITES_METADATA: SiteMetadata[] = [
     "desc": "Bklit UI：23 套基于 shadcn/ui 的动效图表组件（面积/柱线/蜡烛/桑基/漏斗等），另含图表区块与样式配方，可复制代码或装到 v0。",
     "itemsCount": 25
   },
+  {
+    "id": "panelo",
+    "name": "paneloui.com",
+    "url": "https://www.paneloui.com",
+    "category": "system",
+    "badge": "Base UI 整页仪表盘",
+    "desc": "整页级 shadcn/Base UI 仪表盘库：分析页、表格、日历排班、档案、登录、侧边栏与 8 款图表，全部以源码安装；本仓收录其 28 个免费（MIT）条目，17 个 Pro 整页按授权不收录。",
+    "itemsCount": 28
+  },
 ];
 
 export const REGISTRY_DATA: RegistryItem[] = [
@@ -48112,5 +48121,509 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "description": "Copy-ready style recipes for Bklit UI React charts: pattern backgrounds, squircle bars, custom hover indicators, forecasts and more, with code and AI prompts.",
     "tags": ["bklit","Chart","Template"],
     "componentKey": "bklit-recipes-demo"
+  },
+  {
+    "id": "panelo-sales-trend",
+    "name": "Sales Trend",
+    "nameCn": "像素马赛克销售趋势",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/sales-trend",
+    "status": "collected",
+    "description": "用户增长像素柱状图：周/月/年切换，悬停显示新增与存量用户的拆分读数。",
+    "tags": [
+      "Chart",
+      "Pixel",
+      "Analytics"
+    ],
+    "componentKey": "panelo-sales-trend"
+  },
+  {
+    "id": "panelo-revenue-chart",
+    "name": "Revenue Lines",
+    "nameCn": "双序列营收折线",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/revenue-chart",
+    "status": "collected",
+    "description": "双线营收图，键盘左右方向键可逐点浏览，并同步显示悬停读数。",
+    "tags": [
+      "Chart",
+      "Line",
+      "Keyboard"
+    ],
+    "componentKey": "panelo-revenue-chart"
+  },
+  {
+    "id": "panelo-trends-chart",
+    "name": "Trends Chart",
+    "nameCn": "三序列趋势折线",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/trends-chart",
+    "status": "collected",
+    "description": "营销三序列趋势图：3M/6M/12M 区间切换，图例可逐条开关并显示环比变化。",
+    "tags": [
+      "Chart",
+      "Trend",
+      "Legend"
+    ],
+    "componentKey": "panelo-trends-chart"
+  },
+  {
+    "id": "panelo-balance-chart",
+    "name": "Balance Chart",
+    "nameCn": "月度堆叠余额柱",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/balance-chart",
+    "status": "collected",
+    "description": "堆叠月度余额柱状图，悬停展开构成明细，并可切换到表格视图核对数字。",
+    "tags": [
+      "Chart",
+      "Stacked",
+      "Table"
+    ],
+    "componentKey": "panelo-balance-chart"
+  },
+  {
+    "id": "panelo-activity-heatmap",
+    "name": "Activity Heatmap",
+    "nameCn": "小时×天活动热力",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/activity-heatmap",
+    "status": "collected",
+    "description": "按小时与星期的访问热力图，含灰色预测格、日/周/月视图切换与键盘可点选单元格。",
+    "tags": [
+      "Chart",
+      "Heatmap",
+      "Forecast"
+    ],
+    "componentKey": "panelo-activity-heatmap"
+  },
+  {
+    "id": "panelo-contribution-chart",
+    "name": "Contribution Chart",
+    "nameCn": "年度贡献热力与 3D",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/contribution-chart",
+    "status": "collected",
+    "description": "一年每日活跃度：日历热力与等距 3D 柱双视图，附总数、最忙一天与连续天数统计。",
+    "tags": [
+      "Chart",
+      "Calendar Heatmap",
+      "3D"
+    ],
+    "componentKey": "panelo-contribution-chart"
+  },
+  {
+    "id": "panelo-link-graph",
+    "name": "Link Graph",
+    "nameCn": "引用关系网络图",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/link-graph",
+    "status": "collected",
+    "description": "谁提及、链接与引用了某站点的关系网络，含中心节点、类型过滤与悬停高亮。",
+    "tags": [
+      "Chart",
+      "Graph",
+      "Network"
+    ],
+    "componentKey": "panelo-link-graph"
+  },
+  {
+    "id": "panelo-pie-chart",
+    "name": "Rounded Pie",
+    "nameCn": "圆角间隙饼图",
+    "category": "component",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/pie-chart",
+    "status": "collected",
+    "description": "带圆角与均等间隙的占比饼图，图例联动抬升对应切片并显示明细。",
+    "tags": [
+      "Chart",
+      "Pie",
+      "Share"
+    ],
+    "componentKey": "panelo-pie-chart"
+  },
+  {
+    "id": "panelo-stats-1",
+    "name": "Social Overview",
+    "nameCn": "社媒总览分析页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/stats-1",
+    "status": "collected",
+    "description": "社媒 KPI 整页：各渠道周环比卡片、收入面积图悬停读数、受众年龄分布与发帖周视图。",
+    "tags": [
+      "Analytics",
+      "KPI",
+      "Template"
+    ],
+    "componentKey": "panelo-stats-1"
+  },
+  {
+    "id": "panelo-stats-2",
+    "name": "Dashboard Overview",
+    "nameCn": "渠道目标看板页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/stats-2",
+    "status": "collected",
+    "description": "社媒看板整页：分渠道目标环、粉丝占比、全年互动小时热力与受众年龄分布。",
+    "tags": [
+      "Analytics",
+      "Gauge",
+      "Template"
+    ],
+    "componentKey": "panelo-stats-2"
+  },
+  {
+    "id": "panelo-stats-3",
+    "name": "Crypto Portfolio",
+    "nameCn": "加密资产组合页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/stats-3",
+    "status": "collected",
+    "description": "组合页：行情胶囊、带游标的资产曲线、可搜索的市场表，以及充值/提现实时余额。",
+    "tags": [
+      "Finance",
+      "Portfolio",
+      "Template"
+    ],
+    "componentKey": "panelo-stats-3"
+  },
+  {
+    "id": "panelo-tables-1",
+    "name": "Task Table",
+    "nameCn": "项目任务表",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/tables-1",
+    "status": "collected",
+    "description": "项目任务表：关键词搜索、按负责人/到期日浏览、列排序与列表/表格双视图。",
+    "tags": [
+      "Table",
+      "Task",
+      "Sort"
+    ],
+    "componentKey": "panelo-tables-1"
+  },
+  {
+    "id": "panelo-tables-2",
+    "name": "Records Table",
+    "nameCn": "通用记录表",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/tables-2",
+    "status": "collected",
+    "description": "数据库式记录表：保存视图、阶段过滤胶囊、行多选计数与 CSV 导出。",
+    "tags": [
+      "Table",
+      "Records",
+      "CSV"
+    ],
+    "componentKey": "panelo-tables-2"
+  },
+  {
+    "id": "panelo-dashboard-pages-16",
+    "name": "My Week Dashboard",
+    "nameCn": "个人本周工作台",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/dashboard-pages-16",
+    "status": "collected",
+    "description": "个人周视图：冲刺工时与交付进度、我负责/我创建的问题流，点击即可推进状态。",
+    "tags": [
+      "Project",
+      "Issue",
+      "Template"
+    ],
+    "componentKey": "panelo-dashboard-pages-16"
+  },
+  {
+    "id": "panelo-dashboard-pages-13",
+    "name": "Home Care Schedule",
+    "nameCn": "护理派单排班板",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/dashboard-pages-13",
+    "status": "collected",
+    "description": "护理派单板：护理员时间轴、实时状态色、行车时长与 now line，支持新增到访与区域过滤。",
+    "tags": [
+      "Calendar",
+      "Dispatch",
+      "Template"
+    ],
+    "componentKey": "panelo-dashboard-pages-13"
+  },
+  {
+    "id": "panelo-calendars-3",
+    "name": "Planner Calendar",
+    "nameCn": "周计划日历",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/calendars-3",
+    "status": "collected",
+    "description": "周计划日历 + 待办侧栏：日/周/月视图、now line、点击时段即建事件，侧栏可折叠为抽屉。",
+    "tags": [
+      "Calendar",
+      "Planner",
+      "Click to add"
+    ],
+    "componentKey": "panelo-calendars-3"
+  },
+  {
+    "id": "panelo-calendars-4",
+    "name": "Appointment Calendar",
+    "nameCn": "预约排期日历",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/calendars-4",
+    "status": "collected",
+    "description": "工作室/诊所预约日历：员工列与时段点击预约、状态过滤、候补一键自动填充并支持撤销。",
+    "tags": [
+      "Calendar",
+      "Booking",
+      "Waitlist"
+    ],
+    "componentKey": "panelo-calendars-4"
+  },
+  {
+    "id": "panelo-dashboard-pages-17",
+    "name": "CRM Company Page",
+    "nameCn": "CRM 公司档案页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/dashboard-pages-17",
+    "status": "collected",
+    "description": "公司档案页：关系强度与最近邮件、带实时计数的下划线标签、按时间分组的时间线与可折叠详情。",
+    "tags": [
+      "CRM",
+      "Profile",
+      "Timeline"
+    ],
+    "componentKey": "panelo-dashboard-pages-17"
+  },
+  {
+    "id": "panelo-profile-pages-3",
+    "name": "CRM Contact Page",
+    "nameCn": "CRM 联系人档案页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/profile-pages-3",
+    "status": "collected",
+    "description": "联系人档案：信息面板可按方向键或按钮重排、活动/任务/交易分段标签与任务状态菜单。",
+    "tags": [
+      "CRM",
+      "Contact",
+      "Reorder"
+    ],
+    "componentKey": "panelo-profile-pages-3"
+  },
+  {
+    "id": "panelo-profile-pages-1",
+    "name": "Designer Profile",
+    "nameCn": "设计师主页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/profile-pages-1",
+    "status": "collected",
+    "description": "设计师主页：关注切换、雇佣请求、收藏，技能标签筛选案例列表。",
+    "tags": [
+      "Profile",
+      "Follow",
+      "Skills"
+    ],
+    "componentKey": "panelo-profile-pages-1"
+  },
+  {
+    "id": "panelo-login-pages-1",
+    "name": "Split Login Page",
+    "nameCn": "左右分栏登录页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/login-pages-1",
+    "status": "collected",
+    "description": "分栏登录：邮箱与密码实时校验、社交登录按钮，以及应用图标环绕的旋转动效。",
+    "tags": [
+      "Auth",
+      "Login",
+      "Split"
+    ],
+    "componentKey": "panelo-login-pages-1"
+  },
+  {
+    "id": "panelo-login-pages-2",
+    "name": "Sign Up Flow",
+    "nameCn": "三步注册流程",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/login-pages-2",
+    "status": "collected",
+    "description": "注册流程：账号校验、工作区实时 URL 预览、个人资料三步推进，进度条同步。",
+    "tags": [
+      "Auth",
+      "Sign up",
+      "Stepper"
+    ],
+    "componentKey": "panelo-login-pages-2"
+  },
+  {
+    "id": "panelo-login-pages-3",
+    "name": "Painted Login Page",
+    "nameCn": "点彩画登录页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/login-pages-3",
+    "status": "collected",
+    "description": "纸卡叠加生成式点彩画的编辑风登录：输入时画面自己上色，表单就绪才浮现提交按钮。",
+    "tags": [
+      "Auth",
+      "Login",
+      "Editorial"
+    ],
+    "componentKey": "panelo-login-pages-3"
+  },
+  {
+    "id": "panelo-sidebars-3",
+    "name": "Resource Sidebar",
+    "nameCn": "资源侧边栏",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/sidebars-3",
+    "status": "collected",
+    "description": "图标栏 + 资源面板：集合列表可展开、More 浮层菜单与固定导入入口，四种布局同一套属性。",
+    "tags": [
+      "Sidebar",
+      "Rail",
+      "Collections"
+    ],
+    "componentKey": "panelo-sidebars-3"
+  },
+  {
+    "id": "panelo-sidebars-4",
+    "name": "Workspace Sidebar",
+    "nameCn": "工作区侧边栏",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/sidebars-4",
+    "status": "collected",
+    "description": "工作区侧栏：工作区切换器、按 / 聚焦的全量过滤搜索、可折叠空间树与内联创建。",
+    "tags": [
+      "Sidebar",
+      "Workspace",
+      "Search"
+    ],
+    "componentKey": "panelo-sidebars-4"
+  },
+  {
+    "id": "panelo-settings-1",
+    "name": "Appearance Settings",
+    "nameCn": "外观设置页",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/settings-1",
+    "status": "collected",
+    "description": "外观设置：品牌色板实时改变预览染色、表格密度卡片、保存与取消的脏状态提示。",
+    "tags": [
+      "Settings",
+      "Theme",
+      "Tokens"
+    ],
+    "componentKey": "panelo-settings-1"
+  },
+  {
+    "id": "panelo-elements-1",
+    "name": "AI Workforce Section",
+    "nameCn": "AI 员工展示区",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/elements-1",
+    "status": "collected",
+    "description": "AI 员工展示区：可视化的 Agent 卡条、居中标题与新增代理的调用入口。",
+    "tags": [
+      "Section",
+      "AI",
+      "Cards"
+    ],
+    "componentKey": "panelo-elements-1"
+  },
+  {
+    "id": "panelo-elements-2",
+    "name": "AI Workforce Command",
+    "nameCn": "AI 员工命令面板",
+    "category": "block",
+    "siteId": "panelo",
+    "siteName": "paneloui.com",
+    "siteUrl": "https://www.paneloui.com",
+    "originUrl": "https://www.paneloui.com/components/elements-2",
+    "status": "collected",
+    "description": "AI 员工命令面板：代理与动作的模糊筛选，↑↓ 选中、回车执行的键盘操作流。",
+    "tags": [
+      "Command",
+      "AI",
+      "Keyboard"
+    ],
+    "componentKey": "panelo-elements-2"
   },
 ];

@@ -43,3 +43,6 @@ next-env.d.ts
 # crawl scratch data & local logs
 /.crawl/
 *.log
+
+# tool artifacts
+.taste-skill/
