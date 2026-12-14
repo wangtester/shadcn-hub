@@ -926,7 +926,7 @@ function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
 }
 
 /* ========================================================================= */
-/* SOURCE SCREENSHOT PREVIEW (real page capture, graceful fallback)          */
+/* SOURCE COVER PREVIEW (deterministic per-source cover, no fake controls)    */
 /* ========================================================================= */
 
 function humanizeKey(componentKey: string) {
@@ -942,47 +942,33 @@ function hueFromString(input: string) {
 }
 
 /**
- * 没有手写 demo 的条目不再伪造交互控件：
- * 优先加载原站真实页面截图（WordPress mShots，无需密钥），
- * 截图服务不可用时降级为静态封面，用户仍可一键跳转原站。
+ * 没有手写 demo 的条目不再伪造交互控件，也不再依赖第三方截图服务
+ * （实测 WordPress mShots 对多数站点只回一张占位图）：
+ * 统一渲染按站点色相生成的封面，明确指路原站，信息真实、无空白框。
  */
 function SourceScreenshotPreview({ originUrl, componentKey }: { originUrl: string; componentKey: string }) {
-  const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
-  const imgRef = useRef<HTMLImageElement | null>(null);
   const name = humanizeKey(componentKey);
-  const hue = hueFromString(originUrl);
-  const src = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(originUrl)}?w=640&h=420`;
-
-  useEffect(() => {
-    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
-      setStatus("loaded");
-    }
-  }, []);
-
-  // 截图服务墙外不稳定：超时未回图直接停在静态封面，避免长时间空白卡片
-  useEffect(() => {
-    const timer = setTimeout(() => setStatus((s) => (s === "loaded" ? s : "error")), 8000);
-    return () => clearTimeout(timer);
-  }, []);
+  const host = originUrl.replace(/^https?:\/\//, "").split("/")[0];
+  // 同站同色：色相只由域名决定，避免同一来源的卡片五彩斑斓
+  const hue = hueFromString(host);
 
   return (
     <div className="relative h-[176px] w-full overflow-hidden rounded-xl border bg-muted/20">
-      {/* 静态封面始终打底：截图未就绪时也有完整信息，不出现空白框 */}
       <div className="absolute inset-0 overflow-hidden">
         <div
           className="absolute inset-0 dark:hidden"
           style={{
-            background: `radial-gradient(120% 120% at 12% 0%, hsl(${hue} 85% 94%) 0%, #ffffff 52%, hsl(${(hue + 40) % 360} 62% 96%) 100%)`,
+            background: `radial-gradient(120% 120% at 10% 0%, hsl(${hue} 82% 95%) 0%, #ffffff 54%, hsl(${(hue + 40) % 360} 58% 97%) 100%)`,
           }}
         />
         <div
           className="absolute inset-0 hidden dark:block"
           style={{
-            background: `radial-gradient(120% 120% at 12% 0%, hsl(${hue} 58% 24%) 0%, #0a0a0d 58%, hsl(${(hue + 40) % 360} 42% 15%) 100%)`,
+            background: `radial-gradient(120% 120% at 10% 0%, hsl(${hue} 55% 22%) 0%, #0a0a0d 60%, hsl(${(hue + 40) % 360} 40% 14%) 100%)`,
           }}
         />
         <div
-          className="absolute inset-0 opacity-[0.05] dark:opacity-[0.1]"
+          className="absolute inset-0 opacity-[0.04] dark:opacity-[0.09]"
           style={{
             backgroundImage:
               "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
@@ -991,40 +977,21 @@ function SourceScreenshotPreview({ originUrl, componentKey }: { originUrl: strin
         />
         <div className="absolute inset-0 flex items-end justify-between gap-3 p-3">
           <div className="min-w-0">
-            <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              {originUrl.replace(/^https?:\/\//, "").split("/")[0]}
-            </div>
+            <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">{host}</div>
             <div className="mt-1 truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">{name}</div>
-            <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">原站页面预览 · 点击进入查看</div>
+            <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">原站提供完整交互示例</div>
           </div>
           <span
             className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[11px] font-bold uppercase"
-            style={{ backgroundColor: `hsl(${hue} 68% 92%)`, color: `hsl(${hue} 52% 34%)` }}
+            style={{ backgroundColor: `hsl(${hue} 66% 90%)`, color: `hsl(${hue} 50% 32%)` }}
           >
             {name.slice(0, 1)}
           </span>
         </div>
       </div>
 
-      {status !== "error" && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          ref={imgRef}
-          src={src}
-          alt={`${name} 原站页面截图`}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onLoad={() => setStatus("loaded")}
-          onError={() => setStatus("error")}
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${
-            status === "loaded" ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      )}
-
       <span className="absolute right-2 top-2 rounded-md bg-background/85 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground backdrop-blur">
-        {status === "loaded" ? "Screenshot" : "Preview"}
+        Source
       </span>
     </div>
   );
