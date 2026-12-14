@@ -959,8 +959,53 @@ function SourceScreenshotPreview({ originUrl, componentKey }: { originUrl: strin
     }
   }, []);
 
+  // 截图服务墙外不稳定：超时未回图直接停在静态封面，避免长时间空白卡片
+  useEffect(() => {
+    const timer = setTimeout(() => setStatus((s) => (s === "loaded" ? s : "error")), 8000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="relative h-[176px] w-full overflow-hidden rounded-xl border bg-muted/20">
+      {/* 静态封面始终打底：截图未就绪时也有完整信息，不出现空白框 */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background: `radial-gradient(120% 120% at 12% 0%, hsl(${hue} 85% 94%) 0%, #ffffff 52%, hsl(${(hue + 40) % 360} 62% 96%) 100%)`,
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background: `radial-gradient(120% 120% at 12% 0%, hsl(${hue} 58% 24%) 0%, #0a0a0d 58%, hsl(${(hue + 40) % 360} 42% 15%) 100%)`,
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.05] dark:opacity-[0.1]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
+        <div className="absolute inset-0 flex items-end justify-between gap-3 p-3">
+          <div className="min-w-0">
+            <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              {originUrl.replace(/^https?:\/\//, "").split("/")[0]}
+            </div>
+            <div className="mt-1 truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">{name}</div>
+            <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">原站页面预览 · 点击进入查看</div>
+          </div>
+          <span
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[11px] font-bold uppercase"
+            style={{ backgroundColor: `hsl(${hue} 68% 92%)`, color: `hsl(${hue} 52% 34%)` }}
+          >
+            {name.slice(0, 1)}
+          </span>
+        </div>
+      </div>
+
       {status !== "error" && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -972,27 +1017,10 @@ function SourceScreenshotPreview({ originUrl, componentKey }: { originUrl: strin
           referrerPolicy="no-referrer"
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
-          className={`h-full w-full object-cover object-top transition-opacity duration-500 ${
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${
             status === "loaded" ? "opacity-100" : "opacity-0"
           }`}
         />
-      )}
-
-      {status === "loading" && <div className="absolute inset-0 animate-pulse bg-muted/40" />}
-
-      {status === "error" && (
-        <div
-          className="absolute inset-0 flex flex-col justify-between p-3"
-          style={{
-            background: `linear-gradient(135deg, hsl(${hue} 70% 96%), hsl(${(hue + 40) % 360} 60% 92%))`,
-          }}
-        >
-          <span className="font-mono text-[9px] uppercase tracking-wider text-slate-500">
-            {originUrl.replace(/^https?:\/\//, "").split("/")[0]}
-          </span>
-          <span className="text-sm font-semibold leading-tight text-slate-700 line-clamp-2">{name}</span>
-          <span className="text-[9px] font-mono text-slate-500/80">截图预览不可用 · 请查看原站</span>
-        </div>
       )}
 
       <span className="absolute right-2 top-2 rounded-md bg-background/85 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground backdrop-blur">
