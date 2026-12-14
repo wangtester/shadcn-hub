@@ -461,6 +461,17 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         icon: <Cpu className="h-4 w-4 text-slate-500" />,
       },
       {
+        id: "paceui",
+        title: "PaceUI",
+        href: "/sites/paceui",
+        originUrl: "https://paceui.com",
+        badge: "Motion 高端件",
+        badgeEn: "Premium Motion",
+        desc: "142 个 Motion 动效组件 + 374 个后台与营销区块 + 8 套整站模板",
+        descEn: "142 Motion components, 374 dashboard and marketing blocks, 8 full templates",
+        icon: <Gem className="h-4 w-4 text-amber-500" />,
+      },
+      {
         id: "mintlify",
         title: "Mintlify Design",
         href: "/sites/mintlify",
