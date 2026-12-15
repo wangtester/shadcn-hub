@@ -95,6 +95,8 @@ import {
 } from "recharts";
 import { MAGICUI_PREVIEWS } from "@/components/magicui";
 import { PANELO_PREVIEWS } from "@/components/panelo";
+import { SHADCN_CHARTS_PREVIEWS } from "@/components/previews/shadcn-charts-previews";
+import { SHADCN_CORE_PREVIEWS } from "@/components/previews/shadcn-core-previews";
 
 interface LivePreviewProps {
   componentKey: string;
@@ -568,13 +570,18 @@ function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
     case "beui-approval-demo":
       return <BeUIApprovalDemo />;
     default: {
+      // 官方 shadcn/ui 全量 64 核心组件 + shadcn-charts 全量 24 真实 Recharts 图表
+      const ShadcnCorePreview = SHADCN_CORE_PREVIEWS[componentKey];
+      if (ShadcnCorePreview) return <ShadcnCorePreview />;
+      const ShadcnChartPreview = SHADCN_CHARTS_PREVIEWS[componentKey];
+      if (ShadcnChartPreview) return <ShadcnChartPreview />;
       // Panelo UI 的 28 个免费（MIT）条目各自有独立实机预览
       const PaneloPreview = PANELO_PREVIEWS[componentKey];
       if (PaneloPreview) return <PaneloPreview />;
       // Magic UI 的 76 个组件各自有独立预览实现，命中后不再走通用占位模板
       const MagicUiPreview = MAGICUI_PREVIEWS[componentKey];
       if (MagicUiPreview) return <MagicUiPreview />;
-      // 没有手写 demo 的条目：优先展示原站真实页面截图，失败则降级为静态封面
+      // 没有手写 demo 的条目：诚实展示外链直达卡
       if (originUrl) return <SourceScreenshotPreview originUrl={originUrl} componentKey={componentKey} />;
       return <UniversalInteractivePreview componentKey={componentKey} />;
     }
