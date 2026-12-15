@@ -486,6 +486,15 @@ export const SITES_METADATA: SiteMetadata[] = [
     "desc": "整页级 shadcn/Base UI 仪表盘库：分析页、表格、日历排班、档案、登录、侧边栏与 8 款图表，全部以源码安装；本仓收录其 28 个免费（MIT）条目，17 个 Pro 整页按授权不收录。",
     "itemsCount": 28
   },
+  {
+    "id": "tonenote",
+    "name": "Tone UI",
+    "url": "https://tonenote.chendahuang.com/en/components",
+    "category": "system",
+    "badge": "Base UI + AI",
+    "desc": "基于 @base-ui/react 与 Tailwind CSS v4 的 L1–L4 React 组件体系，含触感弹簧、精致玻璃与全套 AI Agent 原语。",
+    "itemsCount": 24
+  }
 ];
 
 export const REGISTRY_DATA: RegistryItem[] = [
@@ -48626,4 +48635,436 @@ export const REGISTRY_DATA: RegistryItem[] = [
     ],
     "componentKey": "panelo-elements-2"
   },
+  {
+    "id": "tonenote-slide-to-confirm",
+    "name": "Slide To Confirm",
+    "nameCn": "滑动确认滑块",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/slide-to-confirm",
+    "status": "collected",
+    "description": "触感弹簧滑动确认控件，防止误触高危操作。",
+    "tags": [
+      "Motion",
+      "Button",
+      "BaseUI"
+    ],
+    "componentKey": "tonenote-slide-to-confirm-demo"
+  },
+  {
+    "id": "tonenote-stateful-button",
+    "name": "Stateful Button",
+    "nameCn": "多态加载按钮",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/stateful-button",
+    "status": "collected",
+    "description": "内置 Idle / Loading / Done 流畅形变的异步状态按钮。",
+    "tags": [
+      "Button",
+      "Async",
+      "Motion"
+    ],
+    "componentKey": "tonenote-stateful-button-demo"
+  },
+  {
+    "id": "tonenote-arc-slider",
+    "name": "Arc Slider",
+    "nameCn": "弧形刻度滑块",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/arc-slider",
+    "status": "collected",
+    "description": "弧形物理仪表盘滑块，支持精细拖拽调参。",
+    "tags": [
+      "Slider",
+      "Input",
+      "Physics"
+    ],
+    "componentKey": "tonenote-arc-slider-demo"
+  },
+  {
+    "id": "tonenote-glass-pill",
+    "name": "Glass Pill",
+    "nameCn": "纯 CSS 玻璃胶囊",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/glass-pill",
+    "status": "collected",
+    "description": "纯 CSS 打造的折射磨砂玻璃胶囊容器。",
+    "tags": [
+      "Glass",
+      "Badge",
+      "Visual"
+    ],
+    "componentKey": "tonenote-glass-pill-demo"
+  },
+  {
+    "id": "tonenote-segmented-control",
+    "name": "Segmented Control",
+    "nameCn": "弹簧分段控制器",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/segmented-control",
+    "status": "collected",
+    "description": "基于 layoutId 的高响应分段导航切换器。",
+    "tags": [
+      "Navigation",
+      "Tabs",
+      "Segmented"
+    ],
+    "componentKey": "tonenote-segmented-control-demo"
+  },
+  {
+    "id": "tonenote-dynamic-pill",
+    "name": "Dynamic Pill",
+    "nameCn": "灵动扩展胶囊",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/dynamic-pill",
+    "status": "collected",
+    "description": "支持平滑展开与收起的动态交互胶囊。",
+    "tags": [
+      "DynamicIsland",
+      "Motion",
+      "Pill"
+    ],
+    "componentKey": "tonenote-dynamic-pill-demo"
+  },
+  {
+    "id": "tonenote-fluid-tray",
+    "name": "Fluid Tray",
+    "nameCn": "流体多步托盘",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/fluid-tray",
+    "status": "collected",
+    "description": "多步骤平滑形变过渡的底部/浮层操作托盘。",
+    "tags": [
+      "Overlay",
+      "Tray",
+      "Motion"
+    ],
+    "componentKey": "tonenote-fluid-tray-demo"
+  },
+  {
+    "id": "tonenote-prompt-composer",
+    "name": "Prompt Composer",
+    "nameCn": "AI 提示词编辑器",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/prompt-composer",
+    "status": "collected",
+    "description": "支持 @上下文引用与模型切换的 AI Prompt 作曲栏。",
+    "tags": [
+      "AI",
+      "Prompt",
+      "Input"
+    ],
+    "componentKey": "tonenote-prompt-composer-demo"
+  },
+  {
+    "id": "tonenote-reasoning-panel",
+    "name": "Reasoning Panel",
+    "nameCn": "AI 推理思维链面板",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/reasoning-panel",
+    "status": "collected",
+    "description": "可折叠的 AI 思考过程与步骤耗时追踪面板。",
+    "tags": [
+      "AI",
+      "Reasoning",
+      "Agent"
+    ],
+    "componentKey": "tonenote-reasoning-panel-demo"
+  },
+  {
+    "id": "tonenote-tool-trace",
+    "name": "Tool Trace",
+    "nameCn": "工具调用追踪条",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/tool-trace",
+    "status": "collected",
+    "description": "可视化展示 AI Agent 函数调用入参、耗时与结果。",
+    "tags": [
+      "AI",
+      "Agent",
+      "ToolCall"
+    ],
+    "componentKey": "tonenote-tool-trace-demo"
+  },
+  {
+    "id": "tonenote-approval-card",
+    "name": "Approval Card",
+    "nameCn": "HITL 人机审批卡",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/approval-card",
+    "status": "collected",
+    "description": "AI 执行敏感操作前的人机协同授权审批卡片。",
+    "tags": [
+      "AI",
+      "HITL",
+      "Agent"
+    ],
+    "componentKey": "tonenote-approval-card-demo"
+  },
+  {
+    "id": "tonenote-diff-viewer",
+    "name": "Diff Viewer",
+    "nameCn": "代码差异对比器",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/diff-viewer",
+    "status": "collected",
+    "description": "清晰高亮增删行的代码 Diff 审阅组件。",
+    "tags": [
+      "AI",
+      "Code",
+      "Diff"
+    ],
+    "componentKey": "tonenote-diff-viewer-demo"
+  },
+  {
+    "id": "tonenote-token-meter",
+    "name": "Token Meter",
+    "nameCn": "上下文 Token 计量条",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/token-meter",
+    "status": "collected",
+    "description": "实时可视化展示 LLM 上下文窗口占用进度。",
+    "tags": [
+      "AI",
+      "Token",
+      "Metric"
+    ],
+    "componentKey": "tonenote-token-meter-demo"
+  },
+  {
+    "id": "tonenote-sources-bar",
+    "name": "Sources Bar",
+    "nameCn": "RAG 引用来源栏",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/sources-bar",
+    "status": "collected",
+    "description": "紧凑的参考链接与编号徽章引用条。",
+    "tags": [
+      "AI",
+      "Citations",
+      "RAG"
+    ],
+    "componentKey": "tonenote-sources-bar-demo"
+  },
+  {
+    "id": "tonenote-model-switcher",
+    "name": "Model Switcher",
+    "nameCn": "大模型切换器",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/model-switcher",
+    "status": "collected",
+    "description": "在 Gemini / Claude / GPT 等模型间快速切换的胶囊控件。",
+    "tags": [
+      "AI",
+      "Model",
+      "Select"
+    ],
+    "componentKey": "tonenote-model-switcher-demo"
+  },
+  {
+    "id": "tonenote-artifact-canvas",
+    "name": "Artifact Canvas",
+    "nameCn": "AI 产物预览画布",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/artifact-canvas",
+    "status": "collected",
+    "description": "支持 Preview 与 Code 实时切换的 AI 产物分屏容器。",
+    "tags": [
+      "AI",
+      "Artifact",
+      "Canvas"
+    ],
+    "componentKey": "tonenote-artifact-canvas-demo"
+  },
+  {
+    "id": "tonenote-agent-graph",
+    "name": "Agent Graph",
+    "nameCn": "多智能体编排拓扑",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/agent-graph",
+    "status": "collected",
+    "description": "展示 Planner → Coder → Verifier 多智能体流转节点图。",
+    "tags": [
+      "AI",
+      "Agent",
+      "Workflow"
+    ],
+    "componentKey": "tonenote-agent-graph-demo"
+  },
+  {
+    "id": "tonenote-scroll-header",
+    "name": "Scroll Header",
+    "nameCn": "滚动玻璃导航顶栏",
+    "category": "block",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/scroll-header",
+    "status": "collected",
+    "description": "随页面滚动平滑切换透明与磨砂玻璃质感的导航栏。",
+    "tags": [
+      "Navigation",
+      "Navbar",
+      "Header"
+    ],
+    "componentKey": "tonenote-scroll-header-demo"
+  },
+  {
+    "id": "tonenote-sidebar-nav",
+    "name": "Sidebar Nav",
+    "nameCn": "应用侧边导航栏",
+    "category": "block",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/sidebar-nav",
+    "status": "collected",
+    "description": "面向工作台与文档站的层级侧边栏导航组件。",
+    "tags": [
+      "Navigation",
+      "Sidebar",
+      "Layout"
+    ],
+    "componentKey": "tonenote-sidebar-nav-demo"
+  },
+  {
+    "id": "tonenote-bottom-tab-bar",
+    "name": "Bottom Tab Bar",
+    "nameCn": "移动端底部导航栏",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/bottom-tab-bar",
+    "status": "collected",
+    "description": "贴合原生体验的移动端底部图标标签导航。",
+    "tags": [
+      "Navigation",
+      "Mobile",
+      "Tabs"
+    ],
+    "componentKey": "tonenote-bottom-tab-bar-demo"
+  },
+  {
+    "id": "tonenote-floating-dock",
+    "name": "Floating Dock",
+    "nameCn": "悬浮交互 Dock 坞",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/floating-dock",
+    "status": "collected",
+    "description": "桌面级微缩放悬浮交互快捷坞。",
+    "tags": [
+      "Navigation",
+      "Dock",
+      "Motion"
+    ],
+    "componentKey": "tonenote-floating-dock-demo"
+  },
+  {
+    "id": "tonenote-rolling-number",
+    "name": "Rolling Number",
+    "nameCn": "数字滚动计数器",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/rolling-number",
+    "status": "collected",
+    "description": "平滑垂直翻滚过渡的等宽数字指标组件。",
+    "tags": [
+      "Text",
+      "Counter",
+      "Metric"
+    ],
+    "componentKey": "tonenote-rolling-number-demo"
+  },
+  {
+    "id": "tonenote-copy-button",
+    "name": "Copy Button",
+    "nameCn": "CLI 一键复制按钮",
+    "category": "component",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/copy-button",
+    "status": "collected",
+    "description": "带即时成功反馈的命令与代码复制按钮。",
+    "tags": [
+      "Button",
+      "Copy",
+      "DX"
+    ],
+    "componentKey": "tonenote-copy-button-demo"
+  },
+  {
+    "id": "tonenote-ai-workspace-block",
+    "name": "AI Workspace Block",
+    "nameCn": "AI 协同工作台区块",
+    "category": "template",
+    "siteId": "tonenote",
+    "siteName": "Tone UI",
+    "siteUrl": "https://tonenote.chendahuang.com/en/components",
+    "originUrl": "https://tonenote.chendahuang.com/en/components/ai-workspace-block",
+    "status": "collected",
+    "description": "集成会话线程、推理流与产物画布的完整 AI 工作台模板。",
+    "tags": [
+      "AI",
+      "Workspace",
+      "Template"
+    ],
+    "componentKey": "tonenote-ai-workspace-block-demo"
+  }
 ];

@@ -373,6 +373,17 @@ export const ECOSYSTEM_28_GROUPS: EcosystemGroup[] = [
         icon: <Cpu className="h-4 w-4" />,
       },
       {
+        id: "tonenote",
+        title: "Tone UI",
+        href: "/sites/tonenote",
+        originUrl: "https://tonenote.chendahuang.com/en/components",
+        badge: "BaseUI+AI",
+        badgeEn: "BaseUI+AI",
+        desc: "基于 Base UI & Tailwind v4 的 L1–L4 触感弹簧与 AI Agent 套件",
+        descEn: "L1–L4 React component system on Base UI & Tailwind v4 with AI primitives",
+        icon: <Bot className="h-4 w-4" />,
+      },
+      {
         id: "boardui",
         title: "BoardUI",
         href: "/sites/boardui",

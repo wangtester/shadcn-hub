@@ -102,6 +102,9 @@ import { WAVE1_PREVIEWS } from "@/components/previews/wave1-previews";
 import { WAVE2_PREVIEWS } from "@/components/previews/wave2-previews";
 import { WAVE3_PREVIEWS } from "@/components/previews/wave3-previews";
 import { WAVE4_PREVIEWS } from "@/components/previews/wave4-previews";
+import { TONENOTE_PREVIEWS } from "@/components/previews/tonenote-previews";
+import { WAVE5_PREVIEWS } from "@/components/previews/wave5-previews";
+import { WAVE6_PREVIEWS } from "@/components/previews/wave6-previews";
 
 interface LivePreviewProps {
   componentKey: string;
@@ -590,6 +593,12 @@ function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
       if (Wave3Preview) return <Wave3Preview />;
       const Wave4Preview = WAVE4_PREVIEWS[componentKey];
       if (Wave4Preview) return <Wave4Preview />;
+      const ToneNotePreview = TONENOTE_PREVIEWS[componentKey];
+      if (ToneNotePreview) return <ToneNotePreview />;
+      const Wave5Preview = WAVE5_PREVIEWS[componentKey];
+      if (Wave5Preview) return <Wave5Preview />;
+      const Wave6Preview = WAVE6_PREVIEWS[componentKey];
+      if (Wave6Preview) return <Wave6Preview />;
       // Panelo UI 的 28 个免费（MIT）条目各自有独立实机预览
       const PaneloPreview = PANELO_PREVIEWS[componentKey];
       if (PaneloPreview) return <PaneloPreview />;

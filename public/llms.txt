@@ -1,23 +1,23 @@
 # shadcn-hub
 
-> Panoramic shadcn/ui ecosystem workbench and AI UI Spec generator. Indexes 3,064 live interactive components, blocks, and templates across 51 curated libraries (303 AI & Agent UI primitives), built on Next.js 16, React 19, Tailwind CSS v4, and Base UI.
+> Panoramic shadcn/ui ecosystem workbench and AI UI Spec generator. Indexes 3,088 live interactive components, blocks, and templates across 52 curated libraries (314 AI & Agent UI primitives), built on Next.js 16, React 19, Tailwind CSS v4, and Base UI.
 
 ## Machine-Readable Index
 
-- [Full JSON Registry (3,064 items)](https://wangtester.github.io/shadcn-hub/registry-index.json): Complete structured index of all 51 libraries and 3,064 items with tags, descriptions, and official reference URLs.
+- [Full JSON Registry (3,088 items)](https://wangtester.github.io/shadcn-hub/registry-index.json): Complete structured index of all 52 libraries and 3,088 items with tags, descriptions, and official reference URLs.
 - [Live Panorama Gallery](https://wangtester.github.io/shadcn-hub/gallery): Interactive filterable workbench with 1-click AI Prompt copy and UI-SPEC.md export.
-- [AI & Agent UI Collection](https://wangtester.github.io/shadcn-hub/gallery?scene=ai): Curated 303 components for chat interfaces, reasoning chains, HITL approvals, voice orbs, and prompt inputs.
+- [AI & Agent UI Collection](https://wangtester.github.io/shadcn-hub/gallery?scene=ai): Curated 314 components for chat interfaces, reasoning chains, HITL approvals, voice orbs, and prompt inputs.
 - [Official shadcn/ui Core Matrix (64)](https://wangtester.github.io/shadcn-hub/shadcn): All 64 official shadcn/ui core components.
 - [9 Design Language Benchmarks](https://wangtester.github.io/shadcn-hub/sites/refero/styles): Linear, Vercel Geist, Apple, Stripe, Supabase, Raycast, Notion, Perplexity, Neo-Brutalism.
 - [Designer Toolbox](https://wangtester.github.io/shadcn-hub/tools): Curated color, typography, shadow, motion, and accessibility utilities.
 
 ## How AI Coding Agents Should Use This Site
 
-1. Fetch `https://wangtester.github.io/shadcn-hub/registry-index.json` to search across all 3,064 components by `name`, `tags`, `category` (`component` | `block` | `template`), `siteId`, or `ai: true`.
+1. Fetch `https://wangtester.github.io/shadcn-hub/registry-index.json` to search across all 3,088 components by `name`, `tags`, `category` (`component` | `block` | `template`), `siteId`, or `ai: true`.
 2. Prefer semantic Tailwind CSS v4 tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border`) with full Light/Dark parity.
 3. Pair chosen components with one of the 9 design style directions (e.g., Linear Minimal, Vercel Geist, Apple Smooth, Perplexity AI) to avoid generic AI-slop styling.
 
-## Indexed Ecosystem Libraries (51)
+## Indexed Ecosystem Libraries (52)
 
 - [ui.shadcn.com](https://ui.shadcn.com) (64 items · core) — 全量 64 款基础与复合组件，包含表单、布局、浮层、数据展示、导航与反馈。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcn
 - [magicui.design](https://magicui.design/docs/components) (77 items · motion) — 现代前端高级动效库，涵盖跑马灯、Animated Beam 节点光束与交互 Bento 网格。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/magicui
@@ -70,8 +70,9 @@
 - [paceui.com](https://paceui.com) (180 items · system) — Motion + shadcn 的付费组件库：142 个动效组件、374 个后台与营销区块、8 套整站模板，同时支持 Next.js 与 TanStack Start。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/paceui
 - [bklit.com](https://bklit.com) (25 items · system) — Bklit UI：23 套基于 shadcn/ui 的动效图表组件（面积/柱线/蜡烛/桑基/漏斗等），另含图表区块与样式配方，可复制代码或装到 v0。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/bklit
 - [paneloui.com](https://www.paneloui.com) (28 items · system) — 整页级 shadcn/Base UI 仪表盘库：分析页、表格、日历排班、档案、登录、侧边栏与 8 款图表，全部以源码安装；本仓收录其 28 个免费（MIT）条目，17 个 Pro 整页按授权不收录。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/panelo
+- [Tone UI](https://tonenote.chendahuang.com/en/components) (24 items · system) — 基于 @base-ui/react 与 Tailwind CSS v4 的 L1–L4 React 组件体系，含触感弹簧、精致玻璃与全套 AI Agent 原语。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/tonenote
 
-## Highlighted AI & Agent UI Components (showing 40 of 303)
+## Highlighted AI & Agent UI Components (showing 40 of 314)
 
 - [Dynamic Dock Capsule](https://21st.dev/community/components/s/dock) (21st.dev · component): 由社区创作者提交的高精度微交互坞，内置动态提示词与弹性气泡反馈。
 - [AI Accessibility Checker](https://www.shadcn.io/blocks/ai-accessibility-checker) (shadcn.io · block): 实时检测页面色彩对比度、ARIA 属性缺失与键盘导航陷阱的诊断面板。
