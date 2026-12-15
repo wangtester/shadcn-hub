@@ -187,6 +187,18 @@ export function cleanCnSubtitle(name: string, nameCn: string): string {
   return trimmedCn;
 }
 
+const WIDE_PREVIEW_PATTERN =
+  /\b(navbar|nav[\s-]?bar|navigation[\s-]?menu|menubar|sidebar|sidebars|hero|pricing|datatable|data[\s-]?grid|bento|kanban|gantt|dashboard|footer|resizable|timeline|compare|testimonials|marquee|carousel|client[\s-]?wall|feature[\s-]?grid|onboarding|workspace|template)\b/i;
+
+/**
+ * Returns true when a component/block/template needs full horizontal space (1 card per row)
+ * to display its real-world layout without squishing.
+ */
+export function isWidePreviewItem(item: RegistryItem): boolean {
+  if (item.category === "template") return true;
+  return WIDE_PREVIEW_PATTERN.test(`${item.id} ${item.name}`);
+}
+
 export function getDesignStyle(styleId?: DesignStyleId): DesignStylePreset {
   return AI_DESIGN_STYLES.find((s) => s.id === styleId) ?? AI_DESIGN_STYLES[0];
 }

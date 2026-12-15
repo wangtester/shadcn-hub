@@ -97,6 +97,7 @@ import { MAGICUI_PREVIEWS } from "@/components/magicui";
 import { PANELO_PREVIEWS } from "@/components/panelo";
 import { SHADCN_CHARTS_PREVIEWS } from "@/components/previews/shadcn-charts-previews";
 import { SHADCN_CORE_PREVIEWS } from "@/components/previews/shadcn-core-previews";
+import { ACETERNITY_PREVIEWS } from "@/components/previews/aceternity-previews";
 
 interface LivePreviewProps {
   componentKey: string;
@@ -575,6 +576,8 @@ function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
       if (ShadcnCorePreview) return <ShadcnCorePreview />;
       const ShadcnChartPreview = SHADCN_CHARTS_PREVIEWS[componentKey];
       if (ShadcnChartPreview) return <ShadcnChartPreview />;
+      const AceternityPreview = ACETERNITY_PREVIEWS[componentKey];
+      if (AceternityPreview) return <AceternityPreview />;
       // Panelo UI 的 28 个免费（MIT）条目各自有独立实机预览
       const PaneloPreview = PANELO_PREVIEWS[componentKey];
       if (PaneloPreview) return <PaneloPreview />;

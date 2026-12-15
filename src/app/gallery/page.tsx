@@ -33,6 +33,7 @@ import {
   downloadMarkdownFile,
   getAiRelevanceScore,
   isAiAgentItem,
+  isWidePreviewItem,
   STARTER_RECIPES,
   type DesignStyleId,
 } from "@/lib/ai-prompt";
@@ -88,6 +89,7 @@ export default function GalleryPage() {
   const [accentId, setAccentId] = useState<string>("cobalt");
   const [radiusId, setRadiusId] = useState<string>("10");
   const [stageMode, setStageMode] = useState<StageMode>("dots");
+  const [layoutMode, setLayoutMode] = useState<"auto" | "single" | "grid">("auto");
   const [replayCounts, setReplayCounts] = useState<Record<string, number>>({});
 
   const activeAccent = LIVE_ACCENTS.find((a) => a.id === accentId) ?? LIVE_ACCENTS[0];
@@ -638,29 +640,53 @@ export default function GalleryPage() {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={shareStackUrl}
-            title={
-              isEn
-                ? "Copy a shareable URL for your current shortlist + design style"
-                : "复制可分享的配方链接（包含当前收藏与设计风格）"
-            }
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] px-3 font-mono text-[12px] text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground dark:border-white/10"
-          >
-            {shareCopied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-500" />
-            ) : (
-              <Share2 className="h-3.5 w-3.5" />
-            )}
-            {shareCopied
-              ? isEn
-                ? "Link Copied"
-                : "链接已复制"
-              : isEn
-                ? "Share Stack"
-                : "分享配方"}
-          </button>
+            <button
+              type="button"
+              onClick={shareStackUrl}
+              title={
+                isEn
+                  ? "Copy a shareable URL for your current shortlist + design style"
+                  : "复制可分享的配方链接（包含当前收藏与设计风格）"
+              }
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] px-3 font-mono text-[12px] text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground dark:border-white/10"
+            >
+              {shareCopied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
+              ) : (
+                <Share2 className="h-3.5 w-3.5" />
+              )}
+              {shareCopied
+                ? isEn
+                  ? "Link Copied"
+                  : "链接已复制"
+                : isEn
+                  ? "Share Stack"
+                  : "分享配方"}
+            </button>
+
+            <div className="inline-flex h-9 items-center gap-0.5 rounded-lg border border-border bg-card p-0.5 font-mono text-[11px]">
+              {(
+                [
+                  { id: "auto", label: isEn ? "Smart" : "智能宽幅" },
+                  { id: "single", label: isEn ? "1-Col" : "单列大图" },
+                  { id: "grid", label: isEn ? "Grid" : "3列网格" },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={layoutMode === m.id}
+                  onClick={() => setLayoutMode(m.id)}
+                  className={`h-full cursor-pointer rounded-md px-2 transition-colors ${
+                    layoutMode === m.id
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
         </div>
       </div>
 
@@ -692,7 +718,7 @@ export default function GalleryPage() {
         </div>
       ) : (
         <div
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+          className={`grid grid-cols-1 gap-6 ${layoutMode === "single" ? "" : "md:grid-cols-2 xl:grid-cols-3"}`}
           style={
             {
               "--primary": activeAccent.color,
@@ -705,10 +731,17 @@ export default function GalleryPage() {
           {visibleItems.map((item) => {
             const saved = favorites.has(item.id);
             const replayKey = replayCounts[item.id] ?? 0;
+            const spanWide =
+              layoutMode === "single" ||
+              (layoutMode === "auto" &&
+                hasRealLivePreview(item.componentKey) &&
+                isWidePreviewItem(item));
             return (
               <div
                 key={item.id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-brand/40 hover:shadow-[0_4px_16px_rgba(37,99,235,0.06)] dark:shadow-none"
+                className={`group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-brand/40 hover:shadow-[0_4px_16px_rgba(37,99,235,0.06)] dark:shadow-none ${
+                  spanWide ? "md:col-span-2 xl:col-span-3" : ""
+                }`}
               >
                 {/* 卡片头部 */}
                 <div className="space-y-2.5 border-b border-border/70 p-4">

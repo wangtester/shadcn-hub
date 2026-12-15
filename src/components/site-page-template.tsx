@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 import { useFavorites } from "@/lib/favorites";
-import { buildItemAiPrompt, cleanCnSubtitle, copyToClipboard } from "@/lib/ai-prompt";
+import { buildItemAiPrompt, cleanCnSubtitle, copyToClipboard, isWidePreviewItem } from "@/lib/ai-prompt";
 
 import { useSidebarContext } from "@/components/sidebar-layout";
 import { cn } from "@/lib/utils";
@@ -50,6 +50,7 @@ export function SitePageTemplate({
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [liveOnly, setLiveOnly] = useState(false);
+  const [layoutMode, setLayoutMode] = useState<"auto" | "single" | "grid">("auto");
   const [visibleCount, setVisibleCount] = useState(72);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [replayCounts, setReplayCounts] = useState<Record<string, number>>({});
@@ -256,6 +257,29 @@ export function SitePageTemplate({
                 <span className="opacity-75">{liveCountInSite}</span>
               </button>
             )}
+            <div className="mb-1.5 inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-border bg-card p-0.5 font-mono text-[10px]">
+              {(
+                [
+                  { id: "auto", label: isEn ? "Smart" : "智能" },
+                  { id: "single", label: isEn ? "1-Col" : "单列" },
+                  { id: "grid", label: isEn ? "Grid" : "3列" },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={layoutMode === m.id}
+                  onClick={() => setLayoutMode(m.id)}
+                  className={`cursor-pointer rounded px-2 py-0.5 transition-colors ${
+                    layoutMode === m.id
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -277,13 +301,20 @@ export function SitePageTemplate({
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className={`grid grid-cols-1 gap-6 ${layoutMode === "single" ? "" : "md:grid-cols-2 xl:grid-cols-3"}`}>
           {filteredItems.slice(0, visibleCount).map((item) => {
             const replayKey = replayCounts[item.id] ?? 0;
+            const spanWide =
+              layoutMode === "single" ||
+              (layoutMode === "auto" &&
+                hasRealLivePreview(item.componentKey) &&
+                isWidePreviewItem(item));
             return (
             <div
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-brand/40 dark:shadow-none"
+              className={`group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-brand/40 dark:shadow-none ${
+                spanWide ? "md:col-span-2 xl:col-span-3" : ""
+              }`}
             >
               {/* 卡片头部 */}
               <div className="space-y-2.5 border-b border-border/70 p-4">
