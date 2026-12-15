@@ -78,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground max-w-full overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-background text-foreground max-w-full overflow-x-clip">
         <I18nProvider>
           <TooltipProvider>
             <TopNav />

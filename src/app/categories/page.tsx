@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { REGISTRY_DATA, SITES_METADATA } from "@/data/components-registry";
 import { hasRealLivePreview } from "@/data/live-preview-keys";
@@ -29,6 +29,7 @@ import {
   Copy,
   Check,
   ArrowLeft,
+  ArrowUp,
   Layers,
   ShieldCheck,
   Table2,
@@ -88,6 +89,20 @@ export default function CategoriesPage() {
   const [layoutMode, setLayoutMode] = useState<"auto" | "single" | "grid">("auto");
   const [replayCounts, setReplayCounts] = useState<Record<string, number>>({});
   const [visibleState, setVisibleState] = useState({ key: "", count: PAGE_SIZE });
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 360);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Precompute items and source counts per taxonomy category once
   const taxonomyBuckets = useMemo(() => {
@@ -179,9 +194,9 @@ export default function CategoriesPage() {
   return (
     <div className="mx-auto w-full max-w-[1360px] px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-        {/* 左侧粘性类型导航（桌面端） */}
-        <aside className="hidden w-60 shrink-0 lg:sticky lg:top-[73px] lg:block">
-          <div className="rounded-xl border border-border bg-card p-3">
+        {/* 左侧粘性类型导航（桌面端固定跟随，小屏视口内可独立滚动） */}
+        <aside className="hidden w-60 shrink-0 lg:sticky lg:top-[76px] lg:block lg:max-h-[calc(100vh-96px)] lg:overflow-y-auto lg:pr-0.5">
+          <div className="rounded-xl border border-border bg-card p-3 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-none">
             <div className="mb-2 flex items-center justify-between px-2 py-1">
               <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                 {isEn ? "Component Types" : "组件功能分类"}
@@ -240,8 +255,8 @@ export default function CategoriesPage() {
           </div>
         </aside>
 
-        {/* 移动端横向类型切换条 */}
-        <div className="lg:hidden">
+        {/* 移动端横向粘性类型切换条 */}
+        <div className="sticky top-[57px] z-20 -mx-5 border-b border-border/60 bg-background/92 px-5 py-2.5 backdrop-blur-md md:-mx-8 md:px-8 lg:hidden">
           <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1">
             <button
               type="button"
@@ -741,6 +756,22 @@ export default function CategoriesPage() {
           )}
         </div>
       </div>
+
+      {/* 滚动后浮现的回到顶部按钮 */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label={isEn ? "Back to top" : "回到顶部"}
+        title={isEn ? "Back to top" : "回到顶部"}
+        className={`fixed right-6 bottom-6 z-40 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card/95 px-3.5 py-2.5 text-[12px] font-medium text-foreground shadow-lg backdrop-blur-md transition-all duration-200 hover:border-brand/50 hover:text-brand ${
+          showBackToTop
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "translate-y-3 opacity-0 pointer-events-none"
+        }`}
+      >
+        <ArrowUp className="h-4 w-4" />
+        <span className="hidden sm:inline">{isEn ? "Top" : "回到顶部"}</span>
+      </button>
     </div>
   );
 }
