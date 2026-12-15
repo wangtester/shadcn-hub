@@ -766,6 +766,30 @@ export function TopNav() {
               </span>
             </Link>
 
+            {/* 按组件类型分类展示 */}
+            <Link
+              href="/categories"
+              className={cn(
+                "px-2.5 lg:px-3 py-1.5 rounded-lg transition-all font-medium flex items-center gap-1.5 shrink-0",
+                pathname.startsWith("/categories")
+                  ? "bg-brand/[0.08] text-brand font-semibold"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              <Layers className="h-3.5 w-3.5 shrink-0" />
+              <span>{t("nav.categories")}</span>
+              <span
+                className={cn(
+                  "text-[10px] px-1.5 py-0.2 rounded-full font-mono font-semibold transition-colors",
+                  pathname.startsWith("/categories")
+                    ? "bg-brand/15 text-brand"
+                    : "bg-muted text-muted-foreground"
+                )}
+              >
+                {t("nav.categoriesBadge")}
+              </span>
+            </Link>
+
             {/* 生态扩展：28 大源站全景 Mega-Menu 浮层 */}
             <div
               onMouseEnter={handleMouseEnter}
@@ -992,6 +1016,23 @@ export function TopNav() {
                       )}
                     >
                       Live
+                    </Badge>
+                  </Link>
+
+                  <Link
+                    href="/categories"
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "flex items-center justify-between p-2.5 rounded-xl text-xs font-medium transition-colors",
+                      pathname.startsWith("/categories") ? "bg-brand/[0.08] text-brand font-semibold" : "hover:bg-muted"
+                    )}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Layers className="h-4 w-4" />
+                      <span>{isEn ? "Browse by Component Type" : "按组件类型分类"}</span>
+                    </span>
+                    <Badge variant="outline" className="text-[10px]">
+                      12
                     </Badge>
                   </Link>
 
