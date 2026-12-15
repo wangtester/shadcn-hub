@@ -5,13 +5,13 @@ import { LayoutDashboard, Sparkles, Box, LayoutGrid } from "lucide-react";
 
 const menuGroups: MenuGroup[] = [
   {
-    groupTitle: "精选",
+    groupTitle: "全部收录",
     items: [
-      { title: "总览", href: "/sites/magicui", icon: <LayoutDashboard /> },
+      { title: "总览", href: "/sites/magicui", badge: "77款", icon: <LayoutDashboard /> },
     ],
   },
   {
-    groupTitle: "组件",
+    groupTitle: "精选专题",
     items: [
       { title: "动效组件", href: "/sites/magicui/components", badge: "5款", icon: <Sparkles /> },
       { title: "文本动效", href: "/sites/magicui/text", badge: "6款", icon: <Box /> },

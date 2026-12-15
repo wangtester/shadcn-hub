@@ -27,8 +27,10 @@ import {
   AI_DESIGN_STYLES,
   buildItemAiPrompt,
   buildUiSpecMarkdown,
+  cleanCnSubtitle,
   copyToClipboard,
   downloadMarkdownFile,
+  getAiRelevanceScore,
   isAiAgentItem,
   STARTER_RECIPES,
   type DesignStyleId,
@@ -115,6 +117,9 @@ export default function GalleryPage() {
     if (isStackView) {
       const order = new Map(stackIds.map((id, i) => [id, i]));
       return [...matched].sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
+    }
+    if (aiSceneOnly) {
+      return [...matched].sort((a, b) => getAiRelevanceScore(b) - getAiRelevanceScore(a));
     }
     return matched;
   }, [search, selectedSite, selectedCategory, favoritesOnly, aiSceneOnly, isStackView, stackSet, stackIds, favorites.set]);
@@ -231,66 +236,64 @@ export default function GalleryPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
-      {/* 顶部标题区 */}
-      <section className="pt-16 md:pt-20">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-            <span>{t("gallery.badge")}</span>
-          </span>
-          <span className="font-mono text-[12px] text-muted-foreground/70">{t("gallery.sub")}</span>
-        </p>
-
-        <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      {/* 顶部标题区（紧凑首屏，保证第一排实机组件预览首屏可见） */}
+      <section className="pt-6 md:pt-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <h1 className="text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                <span>{t("gallery.badge")}</span>
+              </span>
+              <span className="font-mono text-[11px] text-muted-foreground/70">{t("gallery.sub")}</span>
+            </p>
+            <h1 className="mt-2 text-[clamp(1.625rem,2.4vw,2.125rem)] leading-[1.15] font-medium tracking-[-0.03em]">
               {t("gallery.title")}
             </h1>
-            <p className="mt-4 max-w-2xl text-[16px] leading-[1.6] text-muted-foreground">
-              {t("gallery.desc")}
-            </p>
           </div>
 
-          <dl className="grid shrink-0 grid-cols-3 gap-8 border-t border-black/[0.08] pt-5 dark:border-white/10">
+          <dl className="flex shrink-0 items-center gap-6 text-[12px] text-muted-foreground">
             {[
               { label: isEn ? "Sources" : "来源站点", value: String(SITES_METADATA.length) },
               { label: isEn ? "Live" : "原地收录", value: REGISTRY_DATA.length.toLocaleString("en-US") },
               { label: isEn ? "Shortlisted" : "已收藏", value: String(favorites.ids.length) },
             ].map((fact) => (
-              <div key={fact.label}>
-                <dd className="font-mono text-[15px] tabular-nums">{fact.value}</dd>
-                <dt className="mt-1 text-[12px] text-muted-foreground">{fact.label}</dt>
+              <div key={fact.label} className="flex items-baseline gap-1.5">
+                <dd className="font-mono text-[14px] font-medium tabular-nums text-foreground">
+                  {fact.value}
+                </dd>
+                <dt>{fact.label}</dt>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* 筛选与搜索 */}
-      <section className="mt-12 border-y border-black/[0.08] py-6 dark:border-white/10">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative w-full max-w-md">
+      {/* 筛选与搜索（紧凑单屏控制区） */}
+      <section className="mt-5 border-y border-border py-3.5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full lg:max-w-xs xl:max-w-sm">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
               onChange={(e) => setQuery({ q: e.target.value || null })}
               placeholder={t("gallery.searchPlaceholder")}
-              className="h-11 rounded-lg border-black/10 bg-transparent pl-9 text-[14px] dark:border-white/15"
+              className="h-9 rounded-lg border-border bg-card pl-9 text-[13px]"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setQuery({ q: null })}
                 aria-label="clear"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer p-1 text-[13px] text-muted-foreground hover:text-foreground"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer p-1 text-[12px] text-muted-foreground hover:text-foreground"
               >
                 ✕
               </button>
             )}
           </div>
 
-          {/* 类别切换 + AI / Agent 专区 */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {/* 类别切换 + AI / Agent 专区（同行不孤立换行） */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 xl:gap-x-5">
             {categoryTabs.map((tab) => {
               const active = selectedCategory === tab.id;
               return (
@@ -299,14 +302,14 @@ export default function GalleryPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setQuery({ cat: tab.id })}
-                  className={`shrink-0 cursor-pointer border-b-2 pb-2.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`shrink-0 cursor-pointer border-b-2 pb-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
                     active
                       ? "border-foreground text-foreground"
                       : "border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {tab.label}
-                  <span className="ml-1.5 font-mono text-[12px] tabular-nums text-muted-foreground">
+                  <span className="ml-1 font-mono text-[11px] tabular-nums text-muted-foreground">
                     {tab.count}
                   </span>
                 </button>
@@ -317,14 +320,14 @@ export default function GalleryPage() {
               type="button"
               aria-pressed={aiSceneOnly}
               onClick={() => setQuery({ scene: aiSceneOnly ? null : "ai" })}
-              className={`mb-2 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
+              className={`mb-1 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] whitespace-nowrap transition-colors ${
                 aiSceneOnly
                   ? "border-transparent bg-brand text-white"
                   : "border-brand/25 bg-brand/[0.06] text-brand hover:bg-brand/15"
               }`}
             >
               <Sparkles className="h-3 w-3" />
-              <span>{isEn ? "AI & Agent UI" : "AI / Agent 专区"}</span>
+              <span>{isEn ? "AI & Agent" : "AI 专区"}</span>
               <span className={aiSceneOnly ? "text-white/80" : "text-brand/70"}>
                 {aiCount}
               </span>
@@ -332,64 +335,64 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        {/* 源站筛选 */}
-        <div className="mt-6 space-y-3 border-t border-black/[0.06] pt-5 dark:border-white/[0.08]">
-          <div className="flex items-center justify-between gap-4 text-[13px] text-muted-foreground">
-            <span>
-              {isEn
-                ? `Filter by source (${SITES_METADATA.length})`
-                : `按来源站点筛选（${SITES_METADATA.length}）`}
-            </span>
-            {isFiltered && (
+        {/* 源站筛选（隐藏原生滚动条 + 右侧渐隐遮罩） */}
+        <div className="mt-3 flex items-center gap-2 border-t border-border/60 pt-3">
+          <div className="relative min-w-0 flex-1">
+            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pr-8">
               <button
                 type="button"
-                onClick={resetFilters}
-                className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+                onClick={() => setQuery({ site: null })}
+                className={`shrink-0 cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors ${
+                  selectedSite === "all"
+                    ? "border-transparent bg-foreground text-background"
+                    : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
+                }`}
               >
-                <RotateCcw className="h-3 w-3" />
-                {t("gallery.reset")}
+                {isEn ? `All (${REGISTRY_DATA.length})` : `全部站点 (${REGISTRY_DATA.length})`}
               </button>
-            )}
+
+              {SITES_METADATA.map((site) => {
+                const isSelected = selectedSite === site.id;
+                const count = REGISTRY_DATA.filter((i) => i.siteId === site.id).length;
+                return (
+                  <button
+                    key={site.id}
+                    type="button"
+                    onClick={() => setQuery({ site: site.id })}
+                    className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors ${
+                      isSelected
+                        ? "border-transparent bg-foreground text-background"
+                        : "border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
+                    }`}
+                  >
+                    <span>{site.name}</span>
+                    <span className={isSelected ? "text-background/60" : "text-muted-foreground/60"}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-0 right-0 bottom-0 w-10 bg-gradient-to-l from-background to-transparent"
+            />
           </div>
 
-          <div className="scrollbar-thin flex items-center gap-1.5 overflow-x-auto pb-1.5">
+          {isFiltered && (
             <button
               type="button"
-              onClick={() => setQuery({ site: null })}
-              className={`shrink-0 cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
-                selectedSite === "all"
-                  ? "border-transparent bg-foreground text-background"
-                  : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
-              }`}
+              onClick={resetFilters}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
             >
-              {isEn ? `All sources (${REGISTRY_DATA.length})` : `全部站点 (${REGISTRY_DATA.length})`}
+              <RotateCcw className="h-3 w-3" />
+              {t("gallery.reset")}
             </button>
+          )}
+        </div>
 
-            {SITES_METADATA.map((site) => {
-              const isSelected = selectedSite === site.id;
-              const count = REGISTRY_DATA.filter((i) => i.siteId === site.id).length;
-              return (
-                <button
-                  key={site.id}
-                  type="button"
-                  onClick={() => setQuery({ site: site.id })}
-                  className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
-                    isSelected
-                      ? "border-transparent bg-foreground text-background"
-                      : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
-                  }`}
-                >
-                  <span>{site.name}</span>
-                  <span className={isSelected ? "text-background/60" : "text-muted-foreground/60"}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* 开箱 AI 配方快选 + 设计师实时试穿控制条 */}
-          <div className="mt-4 flex flex-col gap-3 border-t border-border/70 pt-4 lg:flex-row lg:items-center lg:justify-between">
+        {/* 开箱 AI 配方快选 + 设计师实时试穿控制条 */}
+        <div className="mt-3 flex flex-col gap-2.5 border-t border-border/60 pt-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
                 <Layers className="h-3.5 w-3.5 text-brand" />
@@ -491,7 +494,6 @@ export default function GalleryPage() {
               </div>
             </div>
           </div>
-        </div>
       </section>
 
       {/* 分享配方提示条 */}
@@ -526,7 +528,7 @@ export default function GalleryPage() {
       )}
 
       {/* 结果工具条：计数 · 收藏 · 设计风格 · 导出 UI-SPEC.md · 分享配方 */}
-      <div className="flex flex-wrap items-center justify-between gap-4 py-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
         <div className="min-w-0 text-[13px] text-muted-foreground">
           <span className="font-mono tabular-nums text-foreground">{filteredItems.length}</span>{" "}
           {isEn ? "live items" : "个原地可交互组件与区块"}
@@ -741,9 +743,11 @@ export default function GalleryPage() {
                   <div>
                     <div className="flex items-baseline gap-2">
                       <h3 className="text-[16px] font-medium tracking-[-0.01em]">{item.name}</h3>
-                      <span className="truncate text-[12px] text-muted-foreground">
-                        {isEn ? "" : item.nameCn}
-                      </span>
+                      {!isEn && cleanCnSubtitle(item.name, item.nameCn) && (
+                        <span className="truncate text-[12px] text-muted-foreground">
+                          {cleanCnSubtitle(item.name, item.nameCn)}
+                        </span>
+                      )}
                     </div>
                     <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.55] text-muted-foreground">
                       {item.description}

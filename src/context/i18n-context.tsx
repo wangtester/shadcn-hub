@@ -237,7 +237,7 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Home Page
     "home.badge": "51 个生态库 · 一键复制 AI Prompt 与 UI-SPEC.md",
-    "home.title": "把整个 shadcn 生态，做成 AI 编程的审美外挂。",
+    "home.title": "shadcn 全生态，AI 编程的审美外挂。",
     "home.desc": "收录 51 个主流生态库、3,064 个原地实机渲染组件。并排对比交互、选定设计风格，一键导出给 Cursor / Claude Code / v0。",
     "home.ctaGallery": "进入全景画廊",
     "home.ctaAi": "AI / Agent 专区",

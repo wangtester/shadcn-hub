@@ -255,3 +255,12 @@
     linear-gradient(to right, oklch(0.623 0.214 259.8 / 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, oklch(0.623 0.214 259.8 / 0.08) 1px, transparent 1px);
 }
+
+/* Hide raw OS horizontal scrollbars on chip strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

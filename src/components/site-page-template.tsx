@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 import { useFavorites } from "@/lib/favorites";
-import { buildItemAiPrompt, copyToClipboard } from "@/lib/ai-prompt";
+import { buildItemAiPrompt, cleanCnSubtitle, copyToClipboard } from "@/lib/ai-prompt";
 
 import { useSidebarContext } from "@/components/sidebar-layout";
 import { cn } from "@/lib/utils";
@@ -284,9 +284,11 @@ export function SitePageTemplate({
                 <div>
                   <div className="flex items-baseline gap-2">
                     <h3 className="text-[16px] font-medium tracking-[-0.01em]">{item.name}</h3>
-                    <span className="truncate text-[12px] text-muted-foreground">
-                      {isEn ? "" : item.nameCn}
-                    </span>
+                    {!isEn && cleanCnSubtitle(item.name, item.nameCn) && (
+                      <span className="truncate text-[12px] text-muted-foreground">
+                        {cleanCnSubtitle(item.name, item.nameCn)}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.55] text-muted-foreground">
                     {item.description}

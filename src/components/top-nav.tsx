@@ -700,7 +700,7 @@ export function TopNav() {
           </Link>
 
           {/* 桌面端导航 */}
-          <nav className="hidden xl:flex items-center gap-0.5 lg:gap-1 text-xs lg:text-sm">
+          <nav className="hidden lg:flex items-center gap-0.5 text-xs xl:gap-1 xl:text-sm">
             <Link
               href="/"
               className={cn(
@@ -937,7 +937,7 @@ export function TopNav() {
               aria-label={t("nav.mobileMenu")}
               className={cn(
                 buttonVariants({ variant: "outline", size: "icon-sm" }),
-                "xl:hidden h-8 w-8 rounded-lg cursor-pointer"
+                "lg:hidden h-8 w-8 rounded-lg cursor-pointer"
               )}
             >
               <Menu className="h-4 w-4" />

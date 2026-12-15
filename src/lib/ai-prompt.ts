@@ -147,6 +147,46 @@ export function isAiAgentItem(item: RegistryItem): boolean {
   return AI_AGENT_PATTERN.test(haystack) || AI_AGENT_ZH_PATTERN.test(`${item.nameCn} ${item.description}`);
 }
 
+/**
+ * Ranks genuinely AI-native primitives (prompt input, streaming response, thinking chain,
+ * citations, HITL approval, voice orb, chat bubble) at the top of the AI & Agent UI view.
+ */
+export function getAiRelevanceScore(item: RegistryItem): number {
+  const nameAndId = `${item.id} ${item.name}`.toLowerCase();
+  const full = `${nameAndId} ${item.description} ${item.tags.join(" ")}`.toLowerCase();
+  let score = 0;
+
+  if (/\b(prompt[\s-]?input|ai[\s-]?input|streaming[\s-]?response|thinking|reasoning|thought[\s-]?chain|hitl|citation|citations|voice[\s-]?orb|token[\s-]?monitor|chat[\s-]?app)\b/.test(nameAndId)) {
+    score += 100;
+  }
+  if (/\b(ai|agent|agentic|chat|prompt|copilot|assistant|llm|bubble|stream|orb|tool[\s-]?chip|context[\s-]?chunk|message)\b/.test(nameAndId)) {
+    score += 50;
+  }
+  if (/(智能体|思维链|人机协同|提示词|流式|语音球|对话)/.test(`${item.nameCn} ${item.description}`)) {
+    score += 30;
+  }
+  if (/\b(ai|agent|llm|chat|prompt)\b/.test(full)) {
+    score += 10;
+  }
+  return score;
+}
+
+/**
+ * Removes redundant English title prefixes from Chinese subtitles
+ * (e.g. name="beUI Prompt Input", nameCn="beUI Prompt Input 动效交互组件" -> "动效交互组件").
+ */
+export function cleanCnSubtitle(name: string, nameCn: string): string {
+  if (!nameCn) return "";
+  const trimmedCn = nameCn.trim();
+  const trimmedName = name.trim();
+  if (!trimmedName) return trimmedCn;
+  if (trimmedCn.toLowerCase() === trimmedName.toLowerCase()) return "";
+  if (trimmedCn.toLowerCase().startsWith(trimmedName.toLowerCase())) {
+    return trimmedCn.slice(trimmedName.length).replace(/^[\s·\-—:：]+/, "").trim();
+  }
+  return trimmedCn;
+}
+
 export function getDesignStyle(styleId?: DesignStyleId): DesignStylePreset {
   return AI_DESIGN_STYLES.find((s) => s.id === styleId) ?? AI_DESIGN_STYLES[0];
 }
