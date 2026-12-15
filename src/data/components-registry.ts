@@ -605,7 +605,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "aceternity",
     "siteName": "ui.aceternity.com",
     "siteUrl": "https://ui.aceternity.com",
-    "originUrl": "https://ui.aceternity.com/components/lamp",
+    "originUrl": "https://ui.aceternity.com/components/lamp-effect",
     "status": "collected",
     "description": "对称梯形锥形光束投影效果，形成强烈的极客视觉聚焦感。",
     "tags": [
@@ -1798,7 +1798,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "aceternity",
     "siteName": "Aceternity UI",
     "siteUrl": "https://ui.aceternity.com",
-    "originUrl": "https://ui.aceternity.com/components/wobbly-card",
+    "originUrl": "https://ui.aceternity.com/components",
     "status": "collected",
     "description": "基于弹簧物理学，跟随鼠标悬停加速度产生生动果冻形变响应。",
     "tags": [
@@ -9232,7 +9232,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "kibo",
     "siteName": "Kibo UI",
     "siteUrl": "https://www.kibo-ui.com",
-    "originUrl": "https://www.kibo-ui.com/components/command",
+    "originUrl": "https://www.kibo-ui.com/components",
     "status": "collected",
     "description": "源自 Kibo UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -9394,7 +9394,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "kibo",
     "siteName": "Kibo UI",
     "siteUrl": "https://www.kibo-ui.com",
-    "originUrl": "https://www.kibo-ui.com/components/pagination",
+    "originUrl": "https://www.kibo-ui.com/components",
     "status": "collected",
     "description": "源自 Kibo UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -9592,7 +9592,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "kibo",
     "siteName": "Kibo UI",
     "siteUrl": "https://www.kibo-ui.com",
-    "originUrl": "https://www.kibo-ui.com/components/tabs",
+    "originUrl": "https://www.kibo-ui.com/components",
     "status": "collected",
     "description": "源自 Kibo UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -12292,7 +12292,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "animate-ui",
     "siteName": "Animate UI",
     "siteUrl": "https://animate-ui.com",
-    "originUrl": "https://animate-ui.com/docs/components/code",
+    "originUrl": "https://animate-ui.com/docs/components",
     "status": "collected",
     "description": "源自 Animate UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -12346,7 +12346,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "animate-ui",
     "siteName": "Animate UI",
     "siteUrl": "https://animate-ui.com",
-    "originUrl": "https://animate-ui.com/docs/components/github-stars-wheel",
+    "originUrl": "https://animate-ui.com/docs/components",
     "status": "collected",
     "description": "源自 Animate UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -15082,7 +15082,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "shadcnspace",
     "siteName": "shadcnspace.com",
     "siteUrl": "https://shadcnspace.com",
-    "originUrl": "https://shadcnspace.com/components/command-bar",
+    "originUrl": "https://shadcnspace.com",
     "status": "collected",
     "description": "源自 shadcnspace.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -15136,7 +15136,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "shadcnspace",
     "siteName": "shadcnspace.com",
     "siteUrl": "https://shadcnspace.com",
-    "originUrl": "https://shadcnspace.com/components/dock-menu",
+    "originUrl": "https://shadcnspace.com",
     "status": "collected",
     "description": "源自 shadcnspace.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -15172,7 +15172,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "shadcnspace",
     "siteName": "shadcnspace.com",
     "siteUrl": "https://shadcnspace.com",
-    "originUrl": "https://shadcnspace.com/components/hero-header",
+    "originUrl": "https://shadcnspace.com",
     "status": "collected",
     "description": "源自 shadcnspace.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -15226,7 +15226,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "shadcnspace",
     "siteName": "shadcnspace.com",
     "siteUrl": "https://shadcnspace.com",
-    "originUrl": "https://shadcnspace.com/components/sidebar-nav",
+    "originUrl": "https://shadcnspace.com",
     "status": "collected",
     "description": "源自 shadcnspace.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -15262,7 +15262,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "shadcnspace",
     "siteName": "shadcnspace.com",
     "siteUrl": "https://shadcnspace.com",
-    "originUrl": "https://shadcnspace.com/components/tabs-switcher",
+    "originUrl": "https://shadcnspace.com",
     "status": "collected",
     "description": "源自 shadcnspace.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17026,7 +17026,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/agentic-workflow",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17044,7 +17044,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/metrics-grid",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17062,7 +17062,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/data-analytics",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17080,7 +17080,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/revenue-funnel",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17098,7 +17098,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/cohort-matrix",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17116,7 +17116,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/activity-feed",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17134,7 +17134,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/task-kanban",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17152,7 +17152,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/server-health",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17170,7 +17170,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/latency-chart",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17188,7 +17188,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/team-capacity",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17206,7 +17206,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/audit-logs",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17224,7 +17224,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/event-stream",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17242,7 +17242,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/budget-allocation",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17260,7 +17260,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "boardui",
     "siteName": "BoardUI",
     "siteUrl": "https://www.boardui.com",
-    "originUrl": "https://www.boardui.com/zh-hans/components/risk-heatmap",
+    "originUrl": "https://www.boardui.com/zh-hans/components",
     "status": "collected",
     "description": "源自 BoardUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17494,7 +17494,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/3d-hover-card",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17512,7 +17512,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/fluid-tabs",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17530,7 +17530,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/morphing-search",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17548,7 +17548,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/infinite-slider",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17566,7 +17566,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/glowing-badge",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17584,7 +17584,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/tilt-box",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17602,7 +17602,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/particle-burst",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17620,7 +17620,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/interactive-stepper",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17638,7 +17638,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/audio-visualizer",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17656,7 +17656,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/floating-pill",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17674,7 +17674,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/glitch-text",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17692,7 +17692,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/mesh-gradient",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17710,7 +17710,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/animated-counter",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17728,7 +17728,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "skiper",
     "siteName": "Skiper UI",
     "siteUrl": "https://skiper-ui.com",
-    "originUrl": "https://skiper-ui.com/components/spotlight-beam",
+    "originUrl": "https://skiper-ui.com/components",
     "status": "collected",
     "description": "源自 Skiper UI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17962,7 +17962,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/morphing-badge",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17980,7 +17980,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/staggered-list",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -17998,7 +17998,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/spring-modal",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18016,7 +18016,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/layout-fade",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18034,7 +18034,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/shared-element-card",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18052,7 +18052,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/sliding-tabs",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18070,7 +18070,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/bouncy-drawer",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18088,7 +18088,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/scale-pop",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18106,7 +18106,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/flip-number",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18124,7 +18124,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/wave-reveal",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18142,7 +18142,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/elastic-toggle",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18160,7 +18160,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "transitions",
     "siteName": "Transitions.dev",
     "siteUrl": "https://transitions.dev",
-    "originUrl": "https://transitions.dev/library/liquid-swipe",
+    "originUrl": "https://transitions.dev/library.html",
     "status": "collected",
     "description": "源自 Transitions.dev 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18178,7 +18178,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/aurora-flow",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18196,7 +18196,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/rag-citations",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18214,7 +18214,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/hitl-approval",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18232,7 +18232,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/agentic-prompt",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18250,7 +18250,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/glassmorphic-stats",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18268,7 +18268,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/fluid-pricing",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18286,7 +18286,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/interactive-bento",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18304,7 +18304,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/testimonial-slider",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18322,7 +18322,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/animated-navbar",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -18340,7 +18340,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "beautifului",
     "siteName": "BeautifulUI",
     "siteUrl": "https://www.beautifului.dev",
-    "originUrl": "https://www.beautifului.dev/components/gradient-hero",
+    "originUrl": "https://www.beautifului.dev",
     "status": "collected",
     "description": "源自 BeautifulUI 的高质量 业务复合区块，已完成代码适配并支持原地交互预览。",
     "tags": [
@@ -22480,7 +22480,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "uiarc",
     "siteName": "Arc UI",
     "siteUrl": "https://uiarc.dev",
-    "originUrl": "https://uiarc.dev/components/action-group",
+    "originUrl": "https://uiarc.dev",
     "status": "collected",
     "description": "专为 AI Agent 和现代 SaaS 打造的带微动效状态反馈操作按钮编组，支持即插即用。",
     "tags": [
@@ -22537,7 +22537,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "uiarc",
     "siteName": "Arc UI",
     "siteUrl": "https://uiarc.dev",
-    "originUrl": "https://uiarc.dev/blocks/schedule",
+    "originUrl": "https://uiarc.dev",
     "status": "collected",
     "description": "用于会议排程、日程预定与时间槽匹配的端到端预约流程复合区块。",
     "tags": [
@@ -22613,7 +22613,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "uiarc",
     "siteName": "Arc UI",
     "siteUrl": "https://uiarc.dev",
-    "originUrl": "https://uiarc.dev/components/search-input",
+    "originUrl": "https://uiarc.dev",
     "status": "collected",
     "description": "支持焦点平滑展开、快捷键呼出与清空按钮的全局搜索输入框。",
     "tags": [
@@ -22670,7 +22670,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "uiarc",
     "siteName": "Arc UI",
     "siteUrl": "https://uiarc.dev",
-    "originUrl": "https://uiarc.dev/blocks/triage",
+    "originUrl": "https://uiarc.dev",
     "status": "collected",
     "description": "面向新用户接入与意图识别的多向分支分流卡片，支持流畅步进。",
     "tags": [
@@ -22708,7 +22708,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "uiarc",
     "siteName": "Arc UI",
     "siteUrl": "https://uiarc.dev",
-    "originUrl": "https://uiarc.dev/components/password",
+    "originUrl": "https://uiarc.dev",
     "status": "collected",
     "description": "实时计算熵值并展示动态颜色渐变进度条的安全密码输入框。",
     "tags": [
@@ -22746,7 +22746,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "uiarc",
     "siteName": "Arc UI",
     "siteUrl": "https://uiarc.dev",
-    "originUrl": "https://uiarc.dev/templates/agent-console",
+    "originUrl": "https://uiarc.dev",
     "status": "collected",
     "description": "专为大模型智能体设计的全套工作台布局，内置提示词区与执行面板。",
     "tags": [
@@ -22765,7 +22765,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "uiarc",
     "siteName": "Arc UI",
     "siteUrl": "https://uiarc.dev",
-    "originUrl": "https://uiarc.dev/blocks/metric-card",
+    "originUrl": "https://uiarc.dev",
     "status": "collected",
     "description": "带有环比增幅百分比、正负色温标识与微缩图的高保真指标卡片。",
     "tags": [
@@ -22784,7 +22784,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/dynamic-island",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "支持在 Idle、航班、音乐播放与来电等多种态势下流畅形变的灵动胶囊。",
     "tags": [
@@ -22803,7 +22803,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/magnetic-select",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "拥有光标引力吸附与物理弹性胶囊跟随的次时代选项切换器。",
     "tags": [
@@ -22822,7 +22822,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/slosh-slider",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "带有液体流动惯性与阻尼手感回弹的物理滑块控制器。",
     "tags": [
@@ -22841,7 +22841,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/liquid-toggle",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "切换时产生果冻拉伸黏滞效应的拟真物理开关组件。",
     "tags": [
@@ -22860,7 +22860,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/radial-menu",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "点击中心展开环形扇面子菜单，带有角度交错飞入动画与声音触觉反馈。",
     "tags": [
@@ -22879,7 +22879,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/wake-slider",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "滑动游标时向两侧持续产生水波物理干涉微波纹的滑块容器。",
     "tags": [
@@ -22898,7 +22898,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/flight-island",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "展示起落地点、航行进度百分比与剩余时间的常驻监控灵动胶囊。",
     "tags": [
@@ -22917,7 +22917,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/music-island",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "包含实时跳跃频谱柱状波形与快捷暂停/切歌的桌面级灵动岛控件。",
     "tags": [
@@ -22936,7 +22936,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/dot-matrix",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "鼠标划过时周边点阵朝光标产生引力偏移与高亮泛光的交互背景。",
     "tags": [
@@ -22955,7 +22955,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/elastic-button",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "按压时向内凹陷形变、释放时带有阻尼多重反弹的弹性按键。",
     "tags": [
@@ -22974,7 +22974,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/budget-slider",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "专为财务与预算场景打造的带有关键数值刻度磁吸停靠的滑块。",
     "tags": [
@@ -22993,7 +22993,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/call-island",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "来电震动波纹提示、通话计时与麦克风静音切换的灵动岛区块。",
     "tags": [
@@ -23012,7 +23012,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/magnetic-card",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "基于视差算法在 3D 空间内随光标朝向动态俯仰的高奢卡片容器。",
     "tags": [
@@ -23031,7 +23031,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/counter",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "滚轮翻转过渡动画与数字平滑变动的现代计数器控件。",
     "tags": [
@@ -23050,7 +23050,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/components/morph-dock",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "根据鼠标悬停热区动态形变展开子功能的浮动胶囊底栏。",
     "tags": [
@@ -23069,7 +23069,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "bencho",
     "siteName": "Bencho",
     "siteUrl": "https://bencho.dev",
-    "originUrl": "https://bencho.dev/templates/workspace",
+    "originUrl": "https://bencho.dev",
     "status": "collected",
     "description": "支持实时调节物理阻尼系数、引力半径与流动速度的可视化测试工作台。",
     "tags": [
@@ -23088,7 +23088,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/accordion",
+    "originUrl": "https://coss.com/ui/docs/components/accordion",
     "status": "collected",
     "description": "基于 Base UI 无样式基元打造的极简工业风折叠面板，支持键盘导航与微渐变指示。",
     "tags": [
@@ -23107,7 +23107,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/blocks/auth",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "结合 Passkey 硬件密钥、Magic Link 邮件登录与社会化 SSO 的现代认证区块。",
     "tags": [
@@ -23126,7 +23126,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/filter-pills",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "支持多条件交并集过滤、快捷清空与计数指示的 Base UI 高阶标签栏。",
     "tags": [
@@ -23145,7 +23145,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/stepper",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "清晰展示完成度打勾状态、当前激活步与跳步校验的流程向导控件。",
     "tags": [
@@ -23164,7 +23164,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/command",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "Cmd+K 呼出的低延迟键盘导航全局命令菜单，支持分组与快捷键绑定。",
     "tags": [
@@ -23183,7 +23183,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/segmented-control",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "带有底层活动滑块动画与严格可访问性焦点的模式切换胶囊组。",
     "tags": [
@@ -23202,7 +23202,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/alert",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "提供 Info、Success、Warning、Destructive 语义的纤细边框通告卡片。",
     "tags": [
@@ -23221,7 +23221,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/dialog",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "基于 Base UI 焦点陷阱与无障碍规范的现代模态框与操作确认窗。",
     "tags": [
@@ -23240,7 +23240,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/slider",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "支持区间上下限同时调节的高精度双游标滑轨组件。",
     "tags": [
@@ -23259,7 +23259,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/button",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "包含 Primary、Secondary、Ghost 与 Destructive 多维变体的原子按钮集合。",
     "tags": [
@@ -23278,7 +23278,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/blocks/metrics",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "涵盖 MRR、净保留率与客单价等典型 SaaS 指标的高密度聚合面板。",
     "tags": [
@@ -23297,7 +23297,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/avatar",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "负间距紧凑堆叠与悬停头像分离提示的团队成员头像编组。",
     "tags": [
@@ -23316,7 +23316,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/blocks/pricing",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "支持按月/按年付 20% 折扣即时计算与功能点对勾对比的高转化定价区块。",
     "tags": [
@@ -23335,7 +23335,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/tooltip",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "带有箭头指向、快捷键指示与富文本图文排版的高性能悬停卡片。",
     "tags": [
@@ -23354,7 +23354,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/templates/dashboard",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "源自 Cal.com 生产环境沉淀的现代化日程安排与排班中后台布局模板。",
     "tags": [
@@ -23373,7 +23373,7 @@ export const REGISTRY_DATA: RegistryItem[] = [
     "siteId": "coss",
     "siteName": "Coss UI",
     "siteUrl": "https://coss.com/ui",
-    "originUrl": "https://coss.com/ui/components/dropdown",
+    "originUrl": "https://coss.com/ui",
     "status": "collected",
     "description": "支持横向级联子菜单、图标对齐与快捷热键标签指示的企业级菜单。",
     "tags": [

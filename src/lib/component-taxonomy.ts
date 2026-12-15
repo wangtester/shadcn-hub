@@ -1,4 +1,5 @@
 import type { RegistryItem } from "@/data/components-registry";
+import { hasRealLivePreview } from "@/data/live-preview-keys";
 import { getAiRelevanceScore, isAiAgentItem } from "@/lib/ai-prompt";
 
 export type TaxonomyId =
@@ -42,14 +43,20 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     desc: "导航栏、侧边栏、页脚、Dock 坞、面包屑、标签页、分页与 ⌘K 命令面板。",
     descEn: "Navbars, sidebars, headers, footers, macOS docks, tabs, breadcrumbs, pagination, and ⌘K command menus.",
     examples: ["Navbar", "Sidebar", "Dock", "Tabs", "Command ⌘K"],
-    match: (item) =>
-      /\b(nav|navbar|navigation|sidebar|header|footer|breadcrumb|menu|menubar|dock|tabs|tab|pagination|stepper|command)\b|导航|菜单|侧边栏|页脚|标签页|分页|胶囊坞/.test(
-        haystackPrimary(item)
-      ),
+    match: (item) => {
+      const idName = `${item.id} ${item.name} ${item.nameCn}`.toLowerCase();
+      // Exclude non-navigation false positives (e.g. Lamp Header, Dynamic Island, FAQ Tabs, Number Stepper)
+      if (/\b(lamp|dynamic[\s-]?island|faq|accordion|adaptive[\s-]?stepper|pricing|hero|spotlight|globe|meteor)\b/.test(idName)) {
+        return false;
+      }
+      return /\b(nav|navbar|navigation|sidebar|footer|breadcrumb|menu|menubar|dock|tabs|pagination|command|dropdown[\s-]?menu|context[\s-]?menu)\b|导航|菜单|侧边栏|页脚|标签页|分页|胶囊坞/.test(
+        idName
+      );
+    },
     rank: (item) => {
-      const p = haystackPrimary(item);
-      if (/\b(navbar|navigation|header|sidebar|dock)\b/.test(p)) return 100;
-      if (/\b(tabs|menu|command|footer|breadcrumb)\b/.test(p)) return 60;
+      const p = `${item.id} ${item.name}`.toLowerCase();
+      if (/\b(navbar|navigation|sidebar|dock)\b/.test(p)) return 100;
+      if (/\b(menubar|menu|command|breadcrumb|tabs|pagination|footer)\b/.test(p)) return 60;
       return 20;
     },
   },
@@ -198,8 +205,10 @@ export function getItemsForTaxonomy(
   category: TaxonomyCategory
 ): RegistryItem[] {
   const matched = items.filter(category.match);
-  if (category.rank) {
-    return [...matched].sort((a, b) => (category.rank!(b) - category.rank!(a)));
-  }
-  return matched;
+  return [...matched].sort((a, b) => {
+    const liveDiff = (hasRealLivePreview(b.componentKey) ? 1 : 0) - (hasRealLivePreview(a.componentKey) ? 1 : 0);
+    if (liveDiff !== 0) return liveDiff;
+    if (category.rank) return category.rank(b) - category.rank(a);
+    return 0;
+  });
 }

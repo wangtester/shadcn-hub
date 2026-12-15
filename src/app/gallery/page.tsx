@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { REGISTRY_DATA, SITES_METADATA } from "@/data/components-registry";
+import { hasRealLivePreview, REAL_LIVE_PREVIEW_KEYS } from "@/data/live-preview-keys";
 import { RegistryLivePreview } from "@/components/registry-live-preview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,6 +68,7 @@ export default function GalleryPage() {
   const selectedCategory = params.get("cat") ?? "all";
   const favoritesOnly = params.get("fav") === "1";
   const aiSceneOnly = params.get("scene") === "ai";
+  const liveOnly = params.get("live") === "1";
   const stackParam = params.get("stack") ?? "";
   const stackIds = useMemo(
     () =>
@@ -103,6 +105,7 @@ export default function GalleryPage() {
   const filteredItems = useMemo(() => {
     const matched = REGISTRY_DATA.filter((item) => {
       if (isStackView && !stackSet.has(item.id)) return false;
+      if (liveOnly && !hasRealLivePreview(item.componentKey)) return false;
       if (favoritesOnly && !favorites.set.has(item.id)) return false;
       if (aiSceneOnly && !isAiAgentItem(item)) return false;
       if (selectedSite !== "all" && item.siteId !== selectedSite) return false;
@@ -119,12 +122,18 @@ export default function GalleryPage() {
       return [...matched].sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
     }
     if (aiSceneOnly) {
-      return [...matched].sort((a, b) => getAiRelevanceScore(b) - getAiRelevanceScore(a));
+      return [...matched].sort((a, b) => {
+        const liveDiff = (hasRealLivePreview(b.componentKey) ? 1 : 0) - (hasRealLivePreview(a.componentKey) ? 1 : 0);
+        if (liveDiff !== 0) return liveDiff;
+        return getAiRelevanceScore(b) - getAiRelevanceScore(a);
+      });
     }
-    return matched;
-  }, [search, selectedSite, selectedCategory, favoritesOnly, aiSceneOnly, isStackView, stackSet, stackIds, favorites.set]);
+    return [...matched].sort(
+      (a, b) => (hasRealLivePreview(b.componentKey) ? 1 : 0) - (hasRealLivePreview(a.componentKey) ? 1 : 0)
+    );
+  }, [search, selectedSite, selectedCategory, favoritesOnly, aiSceneOnly, liveOnly, isStackView, stackSet, stackIds, favorites.set]);
 
-  const filterKey = `${search}|${selectedSite}|${selectedCategory}|${favoritesOnly}|${aiSceneOnly}|${stackParam}`;
+  const filterKey = `${search}|${selectedSite}|${selectedCategory}|${favoritesOnly}|${aiSceneOnly}|${liveOnly}|${stackParam}`;
   const [visible, setVisible] = useState({ key: filterKey, count: PAGE_SIZE });
   const visibleCount = visible.key === filterKey ? visible.count : PAGE_SIZE;
   const visibleItems = filteredItems.slice(0, visibleCount);
@@ -155,7 +164,7 @@ export default function GalleryPage() {
   }, [hasMore, filterKey, visibleItems.length]);
 
   const resetFilters = () => {
-    setQuery({ q: null, site: null, cat: null, fav: null, scene: null, stack: null });
+    setQuery({ q: null, site: null, cat: null, fav: null, scene: null, stack: null, live: null });
   };
 
   const categoryStats = useMemo(
@@ -181,6 +190,7 @@ export default function GalleryPage() {
     !!search ||
     favoritesOnly ||
     aiSceneOnly ||
+    liveOnly ||
     isStackView;
 
   const flashCopy = (id: string) => {
@@ -538,6 +548,21 @@ export default function GalleryPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={liveOnly}
+            onClick={() => setQuery({ live: liveOnly ? null : "1" })}
+            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 font-mono text-[12px] transition-colors ${
+              liveOnly
+                ? "border-transparent bg-brand text-white"
+                : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
+            }`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${liveOnly ? "bg-white" : "bg-emerald-500"}`} />
+            {isEn ? "Live only" : "仅看实机"}
+            <span className="tabular-nums opacity-75">{REAL_LIVE_PREVIEW_KEYS.size}</span>
+          </button>
+
           <button
             type="button"
             aria-pressed={favoritesOnly}

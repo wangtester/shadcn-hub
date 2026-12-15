@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { REGISTRY_DATA, SITES_METADATA } from "@/data/components-registry";
+import { hasRealLivePreview } from "@/data/live-preview-keys";
 import { RegistryLivePreview } from "@/components/registry-live-preview";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,7 @@ export default function CategoriesPage() {
   const activeTypeId = params.get("type");
   const activeSite = params.get("site") ?? "all";
   const search = params.get("q") ?? "";
+  const liveOnly = params.get("live") === "1";
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [specCopied, setSpecCopied] = useState(false);
@@ -106,9 +108,15 @@ export default function CategoriesPage() {
       .sort((a, b) => b.count - a.count);
   }, [activeBucket]);
 
+  const liveCountInCategory = useMemo(() => {
+    if (!activeBucket) return 0;
+    return activeBucket.items.filter((i) => hasRealLivePreview(i.componentKey)).length;
+  }, [activeBucket]);
+
   const filteredItems = useMemo(() => {
     if (!activeBucket) return [];
     return activeBucket.items.filter((item) => {
+      if (liveOnly && !hasRealLivePreview(item.componentKey)) return false;
       if (activeSite !== "all" && item.siteId !== activeSite) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -117,9 +125,9 @@ export default function CategoriesPage() {
       }
       return true;
     });
-  }, [activeBucket, activeSite, search]);
+  }, [activeBucket, liveOnly, activeSite, search]);
 
-  const viewKey = `${activeTypeId ?? "overview"}|${activeSite}|${search}`;
+  const viewKey = `${activeTypeId ?? "overview"}|${liveOnly}|${activeSite}|${search}`;
   const visibleCount = visibleState.key === viewKey ? visibleState.count : PAGE_SIZE;
   const visibleItems = filteredItems.slice(0, visibleCount);
   const hasMore = visibleItems.length < filteredItems.length;
@@ -387,15 +395,26 @@ export default function CategoriesPage() {
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-4 font-mono text-[12px] text-muted-foreground">
+                  <div className="flex shrink-0 items-center gap-3 font-mono text-[12px] text-muted-foreground">
+                    <button
+                      type="button"
+                      aria-pressed={liveOnly}
+                      onClick={() => setQuery({ live: liveOnly ? null : "1" })}
+                      className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] transition-colors ${
+                        liveOnly
+                          ? "border-transparent bg-brand text-white"
+                          : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${liveOnly ? "bg-white" : "bg-emerald-500"}`}
+                      />
+                      <span>{isEn ? "Live interactive" : "仅看实机预览"}</span>
+                      <span className="opacity-75">{liveCountInCategory}</span>
+                    </button>
                     <span>
                       <strong className="text-foreground">{filteredItems.length}</strong>{" "}
-                      {isEn ? "items" : "个实机组件"}
-                    </span>
-                    <span className="text-muted-foreground/30">·</span>
-                    <span>
-                      <strong className="text-foreground">{sitesInCategory.length}</strong>{" "}
-                      {isEn ? "libraries" : "个生态库"}
+                      {isEn ? "items" : "个条目"}
                     </span>
                   </div>
                 </div>
@@ -488,6 +507,22 @@ export default function CategoriesPage() {
                           <div className="space-y-2 border-b border-border/70 p-4">
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                                <span
+                                  title={
+                                    hasRealLivePreview(item.componentKey)
+                                      ? isEn
+                                        ? "Real interactive preview"
+                                        : "实机交互组件"
+                                      : isEn
+                                        ? "External source index"
+                                        : "原站外链索引"
+                                  }
+                                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                                    hasRealLivePreview(item.componentKey)
+                                      ? "bg-emerald-500"
+                                      : "bg-muted-foreground/35"
+                                  }`}
+                                />
                                 <span className="truncate">{item.siteName}</span>
                                 <span aria-hidden className="text-muted-foreground/30">/</span>
                                 <span className="shrink-0 capitalize">{item.category}</span>
