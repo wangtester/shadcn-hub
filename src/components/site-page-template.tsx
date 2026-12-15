@@ -17,6 +17,7 @@ import {
   Copy,
   Check,
   Star,
+  RotateCw,
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 import { useFavorites } from "@/lib/favorites";
@@ -49,7 +50,12 @@ export function SitePageTemplate({
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(72);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [replayCounts, setReplayCounts] = useState<Record<string, number>>({});
   const favorites = useFavorites();
+
+  const replayCard = (id: string) => {
+    setReplayCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
 
   const handleCopyPrompt = async (item: RegistryItem) => {
     const ok = await copyToClipboard(buildItemAiPrompt(item));
@@ -140,7 +146,7 @@ export function SitePageTemplate({
       <div>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] text-muted-foreground">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
             <span className="text-foreground">{site.badge}</span>
           </span>
           <span aria-hidden className="text-muted-foreground/30">
@@ -241,25 +247,38 @@ export function SitePageTemplate({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredItems.slice(0, visibleCount).map((item) => (
+          {filteredItems.slice(0, visibleCount).map((item) => {
+            const replayKey = replayCounts[item.id] ?? 0;
+            return (
             <div
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-black/[0.08] transition-colors hover:border-foreground/25 dark:border-white/10"
+              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-brand/40 dark:shadow-none"
             >
               {/* 卡片头部 */}
-              <div className="space-y-2.5 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
-                <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-muted-foreground">
-                  <span className="truncate">{item.siteName}</span>
-                  <span aria-hidden className="text-muted-foreground/30">
-                    /
-                  </span>
-                  <span className="shrink-0">
-                    {item.category === "component"
-                      ? "Component"
-                      : item.category === "block"
-                        ? "Block"
-                        : "Template"}
-                  </span>
+              <div className="space-y-2.5 border-b border-border/70 p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                    <span className="truncate">{item.siteName}</span>
+                    <span aria-hidden className="text-muted-foreground/30">
+                      /
+                    </span>
+                    <span className="shrink-0">
+                      {item.category === "component"
+                        ? "Component"
+                        : item.category === "block"
+                          ? "Block"
+                          : "Template"}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={isEn ? "Replay animation" : "重播动效"}
+                    title={isEn ? "Replay preview" : "重播动效"}
+                    onClick={() => replayCard(item.id)}
+                    className="cursor-pointer p-1 text-muted-foreground transition-colors hover:text-brand"
+                  >
+                    <RotateCw className="h-3.5 w-3.5" />
+                  </button>
                 </div>
 
                 <div>
@@ -275,13 +294,17 @@ export function SitePageTemplate({
                 </div>
               </div>
 
-              {/* 卡片主体：原地真实交互渲染 */}
-              <div className="flex flex-1 flex-col justify-center p-4">
-                <RegistryLivePreview componentKey={item.componentKey} originUrl={item.originUrl} />
+              {/* 卡片主体：Figma 点阵展台 + 原地真实交互渲染 */}
+              <div className="stage-dots flex flex-1 flex-col justify-center bg-background/60 p-4">
+                <RegistryLivePreview
+                  key={`${item.id}-${replayKey}`}
+                  componentKey={item.componentKey}
+                  originUrl={item.originUrl}
+                />
               </div>
 
               {/* 卡片底部 */}
-              <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] px-4 py-2.5 text-[11px] text-muted-foreground dark:border-white/[0.08]">
+              <div className="flex items-center justify-between gap-3 border-t border-border/70 px-4 py-2.5 text-[11px] text-muted-foreground">
                 <div className="flex min-w-0 items-center gap-2 overflow-hidden font-mono text-[10px] text-muted-foreground/80">
                   {item.tags.slice(0, 3).map((tag) => (
                     <span key={tag} className="truncate">
@@ -299,7 +322,7 @@ export function SitePageTemplate({
                     className="cursor-pointer p-0.5 text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <Star
-                      className={`h-3 w-3 ${favorites.has(item.id) ? "fill-emerald-500 text-emerald-500" : ""}`}
+                      className={`h-3 w-3 ${favorites.has(item.id) ? "fill-brand text-brand" : ""}`}
                     />
                   </button>
                   <button
@@ -310,11 +333,11 @@ export function SitePageTemplate({
                         ? "Copy structured AI prompt for Cursor / Claude Code / v0"
                         : "复制结构化 AI Prompt"
                     }
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-black/[0.08] px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground dark:border-white/10"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground"
                   >
                     {copiedId === item.id ? (
                       <>
-                        <Check className="h-2.5 w-2.5 text-emerald-500" />
+                        <Check className="h-2.5 w-2.5 text-brand" />
                         <span className="text-foreground">{isEn ? "Copied" : "已复制"}</span>
                       </>
                     ) : (
@@ -337,7 +360,8 @@ export function SitePageTemplate({
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

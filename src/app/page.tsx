@@ -765,12 +765,16 @@ export default function HomeHubPage() {
   return (
     <div className="w-full">
       {/* Hero */}
-      <section className="border-b border-black/[0.07] dark:border-white/10">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
+      <section className="hero-grid relative border-b border-border">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,transparent_20%,var(--background)_100%)]"
+        />
+        <div className="relative mx-auto w-full max-w-[1280px] px-6 md:px-10">
           <div className="grid min-h-[calc(100svh_-_57px)] grid-cols-1 items-center gap-12 py-14 md:min-h-0 md:py-20 lg:min-h-[calc(100svh_-_57px)] lg:grid-cols-12 lg:gap-12 lg:py-16">
             <div className="flex flex-col justify-center lg:col-span-6">
-              <p className="m-enter flex items-center gap-2 text-[13px] text-muted-foreground">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <p className="m-enter inline-flex w-fit items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3 py-1 text-[12px] font-medium text-brand">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                 {t("home.badge")}
               </p>
 
@@ -785,21 +789,21 @@ export default function HomeHubPage() {
               <div className="m-enter mt-9 flex flex-wrap items-center gap-3 [animation-delay:180ms]">
                 <Link
                   href="/gallery"
-                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-[15px] font-medium text-background transition-colors hover:bg-foreground/90 active:translate-y-px"
+                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-[15px] font-medium text-white shadow-[0_1px_2px_rgba(37,99,235,0.25)] transition-all hover:bg-brand/90 active:translate-y-px"
                 >
                   <span>{t("home.ctaGallery")}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/gallery?scene=ai"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-black/10 px-4 text-[15px] font-medium transition-colors hover:border-black/25 hover:bg-muted/60 active:translate-y-px dark:border-white/15 dark:hover:border-white/30"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-[15px] font-medium transition-colors hover:border-brand/40 hover:text-brand active:translate-y-px"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 text-brand" />
                   <span>{t("home.ctaAi")}</span>
                 </Link>
                 <Link
                   href="/shadcn"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-black/10 px-4 text-[14px] font-medium text-muted-foreground transition-colors hover:border-black/25 hover:text-foreground active:translate-y-px dark:border-white/15 dark:hover:border-white/30"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card/70 px-4 text-[14px] font-medium text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground active:translate-y-px"
                 >
                   <Box className="h-4 w-4" />
                   <span>{t("home.ctaOfficial")}</span>

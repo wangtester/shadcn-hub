@@ -17,6 +17,8 @@ import {
   Download,
   Share2,
   Layers,
+  RotateCw,
+  Palette,
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 import { useQueryString, setQuery } from "@/lib/query-state";
@@ -33,6 +35,24 @@ import {
 } from "@/lib/ai-prompt";
 
 const PAGE_SIZE = 72;
+
+const LIVE_ACCENTS = [
+  { id: "cobalt", label: "Cobalt", color: "#2563EB" },
+  { id: "vermilion", label: "Vermilion", color: "#E54D2E" },
+  { id: "emerald", label: "Emerald", color: "#10B981" },
+  { id: "indigo", label: "Indigo", color: "#4F46E5" },
+  { id: "amber", label: "Amber", color: "#D97706" },
+  { id: "ink", label: "Mono", color: "#18181B" },
+] as const;
+
+const LIVE_RADII = [
+  { id: "0", label: "0px", value: "0rem" },
+  { id: "6", label: "6px", value: "0.375rem" },
+  { id: "10", label: "10px", value: "0.625rem" },
+  { id: "16", label: "16px", value: "1rem" },
+] as const;
+
+type StageMode = "dots" | "clean" | "dark";
 
 export default function GalleryPage() {
   const { isEn, t } = useI18n();
@@ -61,6 +81,17 @@ export default function GalleryPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [listCopied, setListCopied] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [accentId, setAccentId] = useState<string>("cobalt");
+  const [radiusId, setRadiusId] = useState<string>("10");
+  const [stageMode, setStageMode] = useState<StageMode>("dots");
+  const [replayCounts, setReplayCounts] = useState<Record<string, number>>({});
+
+  const activeAccent = LIVE_ACCENTS.find((a) => a.id === accentId) ?? LIVE_ACCENTS[0];
+  const activeRadius = LIVE_RADII.find((r) => r.id === radiusId) ?? LIVE_RADII[2];
+
+  const replayCard = (id: string) => {
+    setReplayCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
 
   const aiCount = useMemo(
     () => REGISTRY_DATA.filter((item) => isAiAgentItem(item)).length,
@@ -204,7 +235,7 @@ export default function GalleryPage() {
       <section className="pt-16 md:pt-20">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
             <span>{t("gallery.badge")}</span>
           </span>
           <span className="font-mono text-[12px] text-muted-foreground/70">{t("gallery.sub")}</span>
@@ -288,13 +319,13 @@ export default function GalleryPage() {
               onClick={() => setQuery({ scene: aiSceneOnly ? null : "ai" })}
               className={`mb-2 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
                 aiSceneOnly
-                  ? "border-transparent bg-foreground text-background"
-                  : "border-black/10 text-muted-foreground hover:border-foreground/30 hover:text-foreground dark:border-white/15"
+                  ? "border-transparent bg-brand text-white"
+                  : "border-brand/25 bg-brand/[0.06] text-brand hover:bg-brand/15"
               }`}
             >
               <Sparkles className="h-3 w-3" />
               <span>{isEn ? "AI & Agent UI" : "AI / Agent 专区"}</span>
-              <span className={aiSceneOnly ? "text-background/70" : "text-muted-foreground/70"}>
+              <span className={aiSceneOnly ? "text-white/80" : "text-brand/70"}>
                 {aiCount}
               </span>
             </button>
@@ -357,39 +388,108 @@ export default function GalleryPage() {
             })}
           </div>
 
-          {/* 开箱 AI 配方快选 */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-              <Layers className="h-3.5 w-3.5" />
-              {isEn ? "Starter Stacks:" : "开箱配方:"}
-            </span>
-            {STARTER_RECIPES.map((recipe) => {
-              const active = stackParam === recipe.itemIds.join(",");
-              return (
-                <button
-                  key={recipe.id}
-                  type="button"
-                  onClick={() =>
-                    setQuery({
-                      stack: active ? null : recipe.itemIds.join(","),
-                      style: active ? null : recipe.styleId,
-                      fav: null,
-                      site: null,
-                      cat: null,
-                      scene: null,
-                      q: null,
-                    })
-                  }
-                  className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                    active
-                      ? "border-transparent bg-foreground text-background"
-                      : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
-                  }`}
-                >
-                  {isEn ? recipe.label : recipe.labelZh}
-                </button>
-              );
-            })}
+          {/* 开箱 AI 配方快选 + 设计师实时试穿控制条 */}
+          <div className="mt-4 flex flex-col gap-3 border-t border-border/70 pt-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                <Layers className="h-3.5 w-3.5 text-brand" />
+                {isEn ? "Starter Stacks:" : "开箱配方:"}
+              </span>
+              {STARTER_RECIPES.map((recipe) => {
+                const active = stackParam === recipe.itemIds.join(",");
+                return (
+                  <button
+                    key={recipe.id}
+                    type="button"
+                    onClick={() =>
+                      setQuery({
+                        stack: active ? null : recipe.itemIds.join(","),
+                        style: active ? null : recipe.styleId,
+                        fav: null,
+                        site: null,
+                        cat: null,
+                        scene: null,
+                        q: null,
+                      })
+                    }
+                    className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                      active
+                        ? "border-transparent bg-brand text-white"
+                        : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground"
+                    }`}
+                  >
+                    {isEn ? recipe.label : recipe.labelZh}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Live Theme Playground Bar */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1">
+                <Palette className="h-3.5 w-3.5 text-muted-foreground" />
+                <div className="flex items-center gap-1">
+                  {LIVE_ACCENTS.map((a) => (
+                    <button
+                      key={a.id}
+                      type="button"
+                      title={a.label}
+                      aria-label={`Accent ${a.label}`}
+                      aria-pressed={accentId === a.id}
+                      onClick={() => setAccentId(a.id)}
+                      className={`h-4 w-4 cursor-pointer rounded-full transition-transform ${
+                        accentId === a.id
+                          ? "scale-110 ring-2 ring-foreground ring-offset-2 ring-offset-card"
+                          : "opacity-75 hover:opacity-100"
+                      }`}
+                      style={{ backgroundColor: a.color }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-0.5 rounded-lg border border-border bg-card p-0.5 font-mono text-[11px]">
+                {LIVE_RADII.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    aria-pressed={radiusId === r.id}
+                    onClick={() => setRadiusId(r.id)}
+                    className={`cursor-pointer rounded-md px-2 py-0.5 transition-colors ${
+                      radiusId === r.id
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex items-center gap-0.5 rounded-lg border border-border bg-card p-0.5 font-mono text-[11px]">
+                {(
+                  [
+                    { id: "dots", label: isEn ? "Dots" : "点阵" },
+                    { id: "clean", label: isEn ? "Clean" : "纯色" },
+                    { id: "dark", label: isEn ? "Dark" : "暗台" },
+                  ] as const
+                ).map((mode) => (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    aria-pressed={stageMode === mode.id}
+                    onClick={() => setStageMode(mode.id)}
+                    className={`cursor-pointer rounded-md px-2 py-0.5 transition-colors ${
+                      stageMode === mode.id
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {mode.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -564,16 +664,27 @@ export default function GalleryPage() {
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+          style={
+            {
+              "--primary": activeAccent.color,
+              "--brand": activeAccent.color,
+              "--ring": activeAccent.color,
+              "--radius": activeRadius.value,
+            } as React.CSSProperties
+          }
+        >
           {visibleItems.map((item) => {
             const saved = favorites.has(item.id);
+            const replayKey = replayCounts[item.id] ?? 0;
             return (
               <div
                 key={item.id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-black/[0.08] transition-colors hover:border-foreground/25 dark:border-white/10"
+                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-brand/40 hover:shadow-[0_4px_16px_rgba(37,99,235,0.06)] dark:shadow-none"
               >
                 {/* 卡片头部 */}
-                <div className="space-y-2.5 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
+                <div className="space-y-2.5 border-b border-border/70 p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-muted-foreground">
                       <span className="truncate">{item.siteName}</span>
@@ -592,13 +703,22 @@ export default function GalleryPage() {
                     <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
+                        aria-label={isEn ? "Replay animation" : "重播动效"}
+                        title={isEn ? "Replay preview" : "重播动效"}
+                        onClick={() => replayCard(item.id)}
+                        className="cursor-pointer p-1 text-muted-foreground transition-colors hover:text-brand"
+                      >
+                        <RotateCw className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
                         aria-pressed={saved}
                         aria-label={isEn ? "Save to shortlist" : "加入收藏"}
                         onClick={() => favorites.toggle(item.id)}
                         className="cursor-pointer p-1 text-muted-foreground transition-colors hover:text-foreground"
                       >
                         <Star
-                          className={`h-3.5 w-3.5 ${saved ? "fill-emerald-500 text-emerald-500" : ""}`}
+                          className={`h-3.5 w-3.5 ${saved ? "fill-brand text-brand" : ""}`}
                         />
                       </button>
                       <a
@@ -631,9 +751,21 @@ export default function GalleryPage() {
                   </div>
                 </div>
 
-                {/* 卡片主体：原地真实交互渲染 */}
-                <div className="flex flex-1 flex-col justify-center p-4">
-                  <RegistryLivePreview componentKey={item.componentKey} originUrl={item.originUrl} />
+                {/* 卡片主体：Figma 点阵展台 + 原地真实交互渲染 */}
+                <div
+                  className={`flex flex-1 flex-col justify-center p-4 transition-colors ${
+                    stageMode === "dark"
+                      ? "dark stage-dots bg-[#0B0E14] text-[#F3F6FA]"
+                      : stageMode === "dots"
+                        ? "stage-dots bg-background/60"
+                        : "bg-card"
+                  }`}
+                >
+                  <RegistryLivePreview
+                    key={`${item.id}-${replayKey}`}
+                    componentKey={item.componentKey}
+                    originUrl={item.originUrl}
+                  />
                 </div>
 
                 {/* 卡片底部 */}
