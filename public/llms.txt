@@ -84,7 +84,7 @@
 - [Verified Customer Reviews Wall](https://www.shadcnblocks.com/blocks/testimonial) (Shadcnblocks · block): 真实头像、公司 Logo、五星好评与推特实名推介引言流式排版。
 - [Expanding Morphing Card to Dialog Modal](https://motion-primitives.com/docs/morphing-dialog) (Motion Primitives · component): 利用 layoutId 共享元素形变，点击卡片直接原地展开为全功能详情对话框。
 - [Event Stream Timeline with Status Badges](https://www.kibo-ui.com/components/timeline) (Kibo UI · block): 垂直时间轴线串联 Git 提交、部署构建与安全报警通知节点。
-- [Auto-expanding AI Prompt Bar with Model Picker](https://kokonutui.com/components/ai-input) (Kokonut UI · component): 自适应高度多行输入，支持切换 GPT-4o / Claude 3.5 / DeepSeek 及附带快捷指令胶囊。
+- [Auto-expanding AI Prompt Bar with Model Picker](https://kokonutui.com/docs/ai/ai-prompt) (Kokonut UI · component): 自适应高度多行输入，支持切换 GPT-4o / Claude 3.5 / DeepSeek 及附带快捷指令胶囊。
 - [Morphing Search Expandable Bar](https://beui.dev/components/blocks/morphing-search) (beui.dev · block): 静止状态为一个轻量搜索图标，点击后向两侧延展并弹出快捷推荐标签。
 - [Voice Orb Real-time Audio Visualizer](https://beui.dev/components/agents/voice-orb) (beui.dev · component): 仿 Siri / Gemini Live 的多层彩色流体能量球，随麦克风音量动态波荡起伏。
 - [Tool Approval Human-in-the-Loop Card](https://beui.dev/components/agents/approval-card) (beui.dev · block): 展示 Agent 计划调用的 Bash 命令行与文件修改 Diff，由工程师授权或驳回。

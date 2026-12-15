@@ -696,9 +696,14 @@ export default function CategoriesPage() {
                                 href={item.originUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                title={
+                                  isEn
+                                    ? `Open ${item.name} directly: ${item.originUrl}`
+                                    : `直达原站组件页：${item.originUrl}`
+                                }
                                 className="flex items-center gap-0.5 font-mono text-[10px] transition-colors hover:text-foreground"
                               >
-                                <span>{item.siteId}</span>
+                                <span>{isEn ? "Source" : "原站组件页"}</span>
                                 <ExternalLink className="h-2.5 w-2.5" />
                               </a>
                             </div>
