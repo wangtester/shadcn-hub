@@ -124,13 +124,13 @@ const VERIFIED_CATEGORY_OVERRIDE: Record<string, TaxonomyId> = {
 };
 
 const NAV_EXCLUSIONS =
-  /\b(lamp|dynamic[\s-]?island|flight[\s-]?island|music[\s-]?island|call[\s-]?island|faq|accordion|adaptive[\s-]?stepper|wizard[\s-]?stepper|pricing|hero|spotlight|globe|meteor|dock[\s-]?text|command[\s-]?center)\b/;
+  /\b(lamp|dynamic[\s-]?island|flight[\s-]?island|music[\s-]?island|call[\s-]?island|faq|accordion|adaptive[\s-]?stepper|wizard[\s-]?stepper|pricing|hero|spotlight|globe|meteor|dock[\s-]?text|command[\s-]?center|card[\s-]?headers?|section[\s-]?headers?|chat[\s-]?header)\b/;
 
 function matchNavigationStrict(item: RegistryItem): boolean {
   if (item.siteId === "refero") return false;
   const s = idNameText(item);
   if (NAV_EXCLUSIONS.test(s)) return false;
-  return /\b(navbar|nav[\s-]?bar|navigation[\s-]?menu|navigation[\s-]?pill|segmented[\s-]?nav|sidebar|sidebars|breadcrumb|menubar|pagination|command[\s-]?palette|command[\s-]?menu|command[\s-]?bar|dropdown[\s-]?menu|context[\s-]?menu|radial[\s-]?menu|radial[\s-]?nav|action[\s-]?menu|profile[\s-]?dropdown|dropdown[\s-]?atomic|segmented[\s-]?control|footer|dock|tabs)\b|\b(nav|command|menu)\b/.test(
+  return /\b(navbar|navbars|nav[\s-]?bar|navigation[\s-]?menu|navigation[\s-]?pill|segmented[\s-]?nav|topbar|topbars|top[\s-]?bar|scroll[\s-]?header|app[\s-]?headers?|dashboard[\s-]?header|sidebar|sidebars|preview[\s-]?rail|nav[\s-]?rail|breadcrumb|breadcrumbs|menubar|pagination|command[\s-]?palette|command[\s-]?menu|command[\s-]?bar|dropdown|dropdown[\s-]?menu|context[\s-]?menu|radial[\s-]?menu|radial[\s-]?nav|action[\s-]?menu|profile[\s-]?dropdown|dropdown[\s-]?atomic|segmented[\s-]?control|footer|footers|dock|tabs|tab[\s-]?bar|floating[\s-]?toc|scrollspy)\b|\b(nav|command|menu)\b|^mynaui-header\b/.test(
     s
   );
 }
@@ -148,13 +148,16 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
         id: "navbar",
         label: "顶部导航栏",
         labelEn: "Navbar",
-        match: (i) => /\b(navbar|nav[\s-]?bar|navigation[\s-]?menu|navigation[\s-]?pill|segmented[\s-]?nav|radial[\s-]?nav)\b/.test(idNameText(i)),
+        match: (i) =>
+          /\b(navbar|navbars|nav[\s-]?bar|navigation[\s-]?menu|navigation[\s-]?pill|segmented[\s-]?nav|radial[\s-]?nav|topbar|topbars|top[\s-]?bar|scroll[\s-]?header|app[\s-]?headers?|dashboard[\s-]?header)\b|^mynaui-header\b/.test(
+            idNameText(i)
+          ),
       },
       {
         id: "sidebar",
         label: "侧边栏",
         labelEn: "Sidebar",
-        match: (i) => /\b(sidebar|sidebars)\b/.test(idNameText(i)),
+        match: (i) => /\b(sidebar|sidebars|preview[\s-]?rail|nav[\s-]?rail|floating[\s-]?toc|scrollspy)\b/.test(idNameText(i)),
       },
       {
         id: "dock",
@@ -166,7 +169,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
         id: "tabs",
         label: "标签页 Tabs",
         labelEn: "Tabs",
-        match: (i) => /\b(tabs|segmented[\s-]?control|animated[\s-]?bg)\b/.test(idNameText(i)),
+        match: (i) => /\b(tabs|tab[\s-]?bar|segmented[\s-]?control|animated[\s-]?bg)\b/.test(idNameText(i)),
       },
       {
         id: "command",
@@ -199,8 +202,8 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     },
     rank: (item) => {
       const p = idNameText(item);
-      if (/\b(navbar|navigation|sidebar)\b/.test(p)) return 100;
-      if (/\b(dock|tabs|segmented)\b/.test(p)) return 80;
+      if (/\b(navbar|navbars|navigation|topbar|topbars|scroll[\s-]?header|app[\s-]?headers?|dashboard[\s-]?header|sidebar|sidebars)\b|^mynaui-header\b/.test(p)) return 100;
+      if (/\b(dock|tabs|tab[\s-]?bar|segmented|floating[\s-]?toc|scrollspy|preview[\s-]?rail)\b/.test(p)) return 80;
       if (/\b(command|menubar|dropdown|menu)\b/.test(p)) return 60;
       return 30;
     },
