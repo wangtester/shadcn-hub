@@ -218,7 +218,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "ai";
       const s = idNameText(item);
-      return /\b(ai|agent|agentic|prompt[\s-]?input|chat|chatbot|thinking|reasoning|thought[\s-]?chain|hitl|citation|citations|streaming[\s-]?response|voice[\s-]?orb|token[\s-]?monitor|copilot|llm|rag|bubble|message[\s-]?scroller|tool[\s-]?approval)\b/.test(
+      return /\b(ai|agent|agentic|prompt|prompts|composer|chat|chatbot|thinking|reasoning|thought[\s-]?chain|hitl|citation|citations|streaming|stream|voice|speech|orb|token|tokens|copilot|assistant|llm|rag|bubble|message|messages|tool[\s-]?(approval|call|result|use)|model[\s-]?(picker|selector|switcher)|approval|artifact|artifacts|context[\s-]?window|memory|mcp|workflow|branch[\s-]?switcher)\b/.test(
         s
       );
     },
@@ -234,7 +234,10 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "buttons";
       const s = idNameText(item);
-      return /\b(button|buttons|btn|toggle|toggler|switch|badge|badges|action[\s-]?group|action[\s-]?swap)\b/.test(s);
+      if (/\b(navbar|sidebar|footer)\b/.test(s)) return false;
+      return /\b(button|buttons|btn|toggle|toggles|toggler|switch|switches|badge|badges|pill|pills|chip|chips|kbd|shortcut|action[\s-]?group|action[\s-]?swap|action[\s-]?bar|hold[\s-]?to|slide[\s-]?to|copy|share|like|bookmark|reaction|reactions|fab)\b/.test(
+        s
+      );
     },
     rank: (item) => (/\b(button|btn)\b/.test(idNameText(item)) ? 100 : 50),
   },
@@ -248,7 +251,8 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "forms";
       const s = idNameText(item);
-      return /\b(input|form|select|checkbox|radio|slider|otp|upload|dropzone|date[\s-]?picker|time[\s-]?picker|color[\s-]?picker|color[\s-]?selector|wheel[\s-]?picker|arc[\s-]?picker|textarea|field|combobox|search[\s-]?input|morphing[\s-]?search|autocomplete|stepper|filter[\s-]?pills)\b/.test(
+      if (/\b(navbar|sidebar|footer)\b/.test(s)) return false;
+      return /\b(input|inputs|form|forms|select|selects|checkbox|checkboxes|radio|radios|slider|sliders|otp|pin[\s-]?input|upload|dropzone|picker|pickers|date|time[\s-]?picker|color[\s-]?selector|textarea|field|fields|combobox|search|autocomplete|stepper|filter|filters|rating|ratings|stars|mention|attachment|attachments|number[\s-]?field|currency|phone|signature|label|csv[\s-]?import|questionnaire|survey)\b/.test(
         s
       );
     },
@@ -263,7 +267,9 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "auth";
       const s = idNameText(item);
-      return /\b(auth|login|signin|sign[\s-]?in|signup|sign[\s-]?up|2fa|password|access[\s-]?tokens|rbac|security)\b/.test(s);
+      return /\b(auth|login|signin|sign[\s-]?in|signup|sign[\s-]?up|register|registration|forgot[\s-]?password|reset[\s-]?password|2fa|mfa|sso|oauth|passkey|password|verify|verification|access[\s-]?tokens|api[\s-]?keys?|rbac|permission|permissions|security|session|sessions|locked|invite)\b/.test(
+        s
+      );
     },
   },
   {
@@ -277,7 +283,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "cards";
       const s = idNameText(item);
       if (/\b(pricing|faq|auth|metric|approval|hover[\s-]?card|card[\s-]?nav|credit[\s-]?card)\b/.test(s)) return false;
-      return /\b(bento|card|cards|3dpin|3d[\s-]?pin|accordion|collapsible|carousel|sortable[\s-]?stack|folder|spotlight|tilt|wobbly|glare[\s-]?hover)\b/.test(
+      return /\b(bento|card|cards|3dpin|3d[\s-]?pin|accordion|accordions|collapsible|carousel|carousels|sortable[\s-]?stack|stack|deck|masonry|folder|spotlight|tilt|wobbly|glare[\s-]?hover|animated[\s-]?list|list|lists|panel|panels|resizable|scroll[\s-]?area|separator|divider|book|flip|expandable|disclosure|gallery|item)\b/.test(
         s
       );
     },
@@ -294,7 +300,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "charts";
       const s = idNameText(item);
       if (/\b(radial[\s-]?(menu|nav))\b/.test(s)) return false;
-      return /\b(chart|charts|graph|heatmap|sparkline|donut|radar|radial|sales[\s-]?trend|revenue[\s-]?chart|trends[\s-]?chart|balance[\s-]?chart|circular[\s-]?progress)\b/.test(
+      return /\b(chart|charts|graph|heatmap|sparkline|donut|radar|radial|gauge|gauges|meter|meters|funnel|sankey|sunburst|waterfall|candlestick|box[\s-]?plot|choropleth|scatter|treemap|world[\s-]?map|dotted[\s-]?map|map|sales[\s-]?trend|revenue[\s-]?chart|trends[\s-]?chart|balance[\s-]?chart|circular[\s-]?progress|activity[\s-]?grid|contribution)\b/.test(
         s
       );
     },
@@ -310,7 +316,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "tables-boards";
       const s = idNameText(item);
       if (/\bpricing\b/.test(s)) return false;
-      return /\b(datatable|data[\s-]?grid|table|tables|kanban|gantt|calendar|calendars|agenda|schedule|scheduler|timeline|metric|metrics|stats|stat|ab[\s-]?testing)\b/.test(
+      return /\b(datatable|data[\s-]?grid|table|tables|kanban|board|boards|gantt|calendar|calendars|agenda|schedule|scheduler|timeline|roadmap|changelog|changelogs|activity[\s-]?log|audit[\s-]?logs?|logs|metric|metrics|stats|stat|kpi|kpis|leaderboard|matrix|tree|todo|todos|task|tasks|checklist|ab[\s-]?testing)\b/.test(
         s
       );
     },
@@ -325,7 +331,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "overlay";
       const s = idNameText(item);
-      return /\b(dialog|modal|drawer|sheet|popover|tooltip|hover[\s-]?card|alert|toast|notification|skeleton|spinner|empty|feedback[\s-]?widget|achievement)\b/.test(
+      return /\b(dialog|dialogs|modal|modals|drawer|drawers|sheet|sheets|popover|popovers|tooltip|tooltips|hover[\s-]?card|link[\s-]?preview|alert|alerts|toast|toasts|sonner|notification|notifications|banner|banners|announcement|announcements|callout|callouts|skeleton|spinner|loader|loaders|loading|progress|pull[\s-]?to[\s-]?refresh|empty|status|feedback|achievement|confirm|confirmation|snackbar|error|404|not[\s-]?found|cookie)\b/.test(
         s
       );
     },
@@ -340,7 +346,9 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "hero";
       const s = idNameText(item);
-      return /\b(hero|marquee|infinite[\s-]?slider|client[\s-]?wall|logo[\s-]?cloud|cta|marketing|feature[\s-]?grid)\b/.test(s);
+      return /\b(hero|heroes|marquee|infinite[\s-]?slider|client[\s-]?wall|logo[\s-]?(cloud|wall|timeline)|logos|cta|marketing|feature|features|integrations?|social[\s-]?proof|brands|partners|awards|waitlist|newsletter|contact|about|team|blog|articles|portfolio|how[\s-]?it[\s-]?works)\b/.test(
+        s
+      );
     },
   },
   {
@@ -354,7 +362,9 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "commerce";
       const s = idNameText(item);
       if (/\b(navbar|sidebar|footer)\b/.test(s)) return false;
-      return /\b(pricing|checkout|cart|billing|payment|ecommerce|shop|product|testimonial|testimonials|faq)\b/.test(s);
+      return /\b(pricing|checkout|cart|billing|payment|payments|invoice|invoices|order|orders|subscription|subscriptions|credit[\s-]?card|wallet|ecommerce|e[\s-]?commerce|shop|store|storefront|product|products|plan|plans|testimonial|testimonials|review|reviews|faq|faqs|coupon)\b/.test(
+        s
+      );
     },
   },
   {
@@ -367,7 +377,8 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "text-fx";
       const s = idNameText(item);
-      return /\b(text|typewriter|typing|word[\s-]?rotate|number[\s-]?ticker|smooth[\s-]?counter|counter|odometer|highlighter|typography|glyph|dock[\s-]?text)\b/.test(
+      if (/\b(textarea|context[\s-]?menu)\b/.test(s)) return false;
+      return /\b(text|typewriter|typing|word|words|letter|letters|font|heading|headline|number|numbers|number[\s-]?ticker|smooth[\s-]?counter|counter|countdown|clock|timer|odometer|highlighter|typography|glyph|scramble|decrypt|encrypt|glitch|wavy|shimmer|kinetic|dock[\s-]?text)\b/.test(
         s
       );
     },
@@ -382,7 +393,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "backgrounds";
       const s = idNameText(item);
-      return /\b(background|beam|beams|border[\s-]?trail|shine[\s-]?border|particle|particles|meteor|meteors|aurora|grid[\s-]?pattern|dot[\s-]?pattern|dot[\s-]?matrix|hexagon|striped|retro[\s-]?grid|flickering|ripple|globe|lamp|sparkles|light[\s-]?rays|noise[\s-]?texture|warp|confetti|orbiting)\b/.test(
+      return /\b(background|backgrounds|bg|beam|beams|border[\s-]?trail|shine[\s-]?border|border|borders|particle|particles|meteor|meteors|aurora|shader|shaders|gradient|gradients|mesh|grid[\s-]?pattern|dot[\s-]?pattern|dot[\s-]?matrix|grid|dots|hexagon|striped|retro[\s-]?grid|flickering|ripple|globe|lamp|sparkles|light[\s-]?rays|noise|grain|warp|confetti|orbiting|orbit|vortex|waves|wave|fireworks|blob|blobs|liquid|prism|hologram|hacker|photon|effect|effects|parallax|scroll|morph|morphing|transition|transitions|trail|trails|3d|cube|sphere|rings|canvas)\b/.test(
         s
       );
     },
@@ -397,7 +408,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "media-device";
       const s = idNameText(item);
-      return /\b(iphone|android|safari|mockup|device|terminal|code[\s-]?block|code[\s-]?snippet|code[\s-]?comparison|file[\s-]?tree|audio[\s-]?player|image[\s-]?compare|pixel[\s-]?image|lens|aspect[\s-]?ratio|avatar|cursor|dynamic[\s-]?island|island)\b/.test(
+      return /\b(iphone|ipad|macbook|watch|keyboard|display|android|safari|browser|window|mockup|device|terminal|console|cli|code|diff|snippet|editor|file[\s-]?tree|file|files|audio|music|waveform|visualizer|video|videos|player|image|images|photo|compare|lightbox|zoom|crop|cropper|lens|aspect[\s-]?ratio|avatar|avatars|cursor|cursors|pointer|dynamic[\s-]?island|island|qr)\b/.test(
         s
       );
     },
@@ -415,7 +426,9 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
       const s = idNameCnText(item);
       return (
         item.category === "template" ||
-        /\b(template|dashboard[\s-]?pages|profile[\s-]?pages|workspace|onboarding|settings)\b/.test(s)
+        /\b(template|templates|dashboard|dashboards|workspace|onboarding|settings|profile[\s-]?pages?|application|applications|app|apps|crm|admin|saas|landing|portal|inbox|mail|layout|layouts|account)\b/.test(
+          s
+        )
       );
     },
   },
