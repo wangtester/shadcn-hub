@@ -1,5 +1,5 @@
 import type { RegistryItem } from "@/data/components-registry";
-import { hasRealLivePreview } from "@/data/live-preview-keys";
+import { hasRealLivePreview, isBespokeLivePreview } from "@/data/live-preview-keys";
 import { getAiRelevanceScore } from "@/lib/ai-prompt";
 
 export type TaxonomyId =
@@ -127,6 +127,7 @@ const NAV_EXCLUSIONS =
   /\b(lamp|dynamic[\s-]?island|flight[\s-]?island|music[\s-]?island|call[\s-]?island|faq|accordion|adaptive[\s-]?stepper|wizard[\s-]?stepper|pricing|hero|spotlight|globe|meteor|dock[\s-]?text|command[\s-]?center)\b/;
 
 function matchNavigationStrict(item: RegistryItem): boolean {
+  if (item.siteId === "refero") return false;
   const s = idNameText(item);
   if (NAV_EXCLUSIONS.test(s)) return false;
   return /\b(navbar|nav[\s-]?bar|navigation[\s-]?menu|navigation[\s-]?pill|segmented[\s-]?nav|sidebar|sidebars|breadcrumb|menubar|pagination|command[\s-]?palette|command[\s-]?menu|command[\s-]?bar|dropdown[\s-]?menu|context[\s-]?menu|radial[\s-]?menu|radial[\s-]?nav|action[\s-]?menu|profile[\s-]?dropdown|dropdown[\s-]?atomic|segmented[\s-]?control|footer|dock|tabs)\b|\b(nav|command|menu)\b/.test(
@@ -272,7 +273,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "cards";
       const s = idNameText(item);
-      if (/\b(pricing|faq|auth|metric|approval)\b/.test(s)) return false;
+      if (/\b(pricing|faq|auth|metric|approval|hover[\s-]?card|card[\s-]?nav|credit[\s-]?card)\b/.test(s)) return false;
       return /\b(bento|card|cards|3dpin|3d[\s-]?pin|accordion|collapsible|carousel|sortable[\s-]?stack|folder|spotlight|tilt|wobbly|glare[\s-]?hover)\b/.test(
         s
       );
@@ -289,6 +290,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "charts";
       const s = idNameText(item);
+      if (/\b(radial[\s-]?(menu|nav))\b/.test(s)) return false;
       return /\b(chart|charts|graph|heatmap|sparkline|donut|radar|radial|sales[\s-]?trend|revenue[\s-]?chart|trends[\s-]?chart|balance[\s-]?chart|circular[\s-]?progress)\b/.test(
         s
       );
@@ -304,6 +306,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "tables-boards";
       const s = idNameText(item);
+      if (/\bpricing\b/.test(s)) return false;
       return /\b(datatable|data[\s-]?grid|table|tables|kanban|gantt|calendar|calendars|agenda|schedule|scheduler|timeline|metric|metrics|stats|stat|ab[\s-]?testing)\b/.test(
         s
       );
@@ -347,6 +350,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "commerce";
       const s = idNameText(item);
+      if (/\b(navbar|sidebar|footer)\b/.test(s)) return false;
       return /\b(pricing|checkout|cart|billing|payment|ecommerce|shop|product|testimonial|testimonials|faq)\b/.test(s);
     },
   },
@@ -404,6 +408,7 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     examples: ["SaaS Template", "Dashboard", "CRM Page", "Onboarding", "Settings"],
     match: (item) => {
       if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "templates";
+      if (item.siteId === "refero") return true;
       const s = idNameCnText(item);
       return (
         item.category === "template" ||
@@ -431,6 +436,10 @@ export function getItemsForTaxonomy(
     }
   }
   return [...matched].sort((a, b) => {
+    const bespokeDiff =
+      (isBespokeLivePreview(b.componentKey) ? 1 : 0) -
+      (isBespokeLivePreview(a.componentKey) ? 1 : 0);
+    if (bespokeDiff !== 0) return bespokeDiff;
     const liveDiff =
       (hasRealLivePreview(b.componentKey) ? 1 : 0) -
       (hasRealLivePreview(a.componentKey) ? 1 : 0);

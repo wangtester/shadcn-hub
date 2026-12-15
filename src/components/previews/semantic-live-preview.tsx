@@ -256,6 +256,52 @@ function SemCommand({ label }: { label: string }) {
   );
 }
 
+/* ── Pattern 5b: Interactive Dropdown / Action / Slash / Radial Menu ── */
+function SemMenu({ label, accent }: { label: string; accent: string }) {
+  const [open, setOpen] = useState(true);
+  const [picked, setPicked] = useState("New Document");
+  const actions = [
+    { name: "New Document", kbd: "⌘N" },
+    { name: "Duplicate Block", kbd: "⌘D" },
+    { name: "Share Workspace", kbd: "⌘S" },
+    { name: "Archive", kbd: "⌫" },
+  ];
+  return (
+    <div className="w-full max-w-[300px] space-y-1.5">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-zinc-900 dark:text-zinc-100"
+      >
+        <span className="truncate">{label}</span>
+        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-1 shadow-md space-y-0.5">
+          {actions.map((a) => (
+            <button
+              key={a.name}
+              type="button"
+              onClick={() => setPicked(a.name)}
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
+                picked === a.name
+                  ? "bg-zinc-100 dark:bg-zinc-900 font-semibold text-zinc-900 dark:text-zinc-100"
+                  : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
+              }`}
+            >
+              <span className="flex items-center gap-1.5">
+                {picked === a.name && <Check className="w-3 h-3" style={{ color: accent }} />}
+                {a.name}
+              </span>
+              <kbd className="text-[9px] font-mono text-zinc-400">{a.kbd}</kbd>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ── Pattern 6: Breadcrumb / Pagination / Stepper ── */
 function SemBreadcrumb() {
   const [cur, setCur] = useState("Components");
@@ -787,13 +833,14 @@ export function SemanticLivePreview({
   // 1. Navigation patterns
   if (/sidebar|drawer-nav|app-shell|rail/.test(slug)) return <SemSidebar label={label} accent={accent} />;
   if (/dock|floating-nav|floating-bar/.test(slug)) return <SemDock accent={accent} />;
-  if (/navbar|header|topbar|menubar|navigation-menu|nav-menu|mega-menu/.test(slug)) return <SemNavbar label={label} accent={accent} />;
+  if (/navbar|header|topbar|menubar|navigation-menu|nav-menu|mega-menu|card-nav|radial-nav|-nav$/.test(slug)) return <SemNavbar label={label} accent={accent} />;
   if (/breadcrumb/.test(slug)) return <SemBreadcrumb />;
   if (/pagination|pager/.test(slug)) return <SemPagination accent={accent} />;
   if (/stepper|wizard|steps/.test(slug)) return <SemStepper accent={accent} />;
   if (/tabs|segmented|switcher/.test(slug)) return <SemTabs label={label} accent={accent} />;
   if (/command|spotlight-search|palette|search-bar|autocomplete/.test(slug)) return <SemCommand label={label} />;
   if (/footer/.test(slug)) return <SemFooter label={label} />;
+  if (/menu/.test(slug)) return <SemMenu label={label} accent={accent} />;
 
   // 2. Charts & Data Viz
   if (/chart|graph|plot|sparkline|gauge|heatmap|radar|sankey|funnel|metric|kpi|stats|analytics/.test(slug)) {
