@@ -2,7 +2,7 @@
 
 # 🌌 shadcn-hub
 ### The Panoramic shadcn/ui Workbench & AI UI-Spec Studio
-**Compare 3,064 live components across 51 shadcn ecosystem libraries — and export structured AI Prompts & `UI-SPEC.md` directly to Cursor, Claude Code, v0, and Windsurf.**
+**Compare 3,088 100%-live interactive components across 52 shadcn ecosystem libraries (including Tone UI, Bklit Charts, Refero Styles, Origin UI, Magic UI, Aceternity UI) — and export structured AI Prompts & `UI-SPEC.md` directly to Cursor, Claude Code, v0, and Windsurf.**
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
@@ -20,7 +20,7 @@
 
 <p align="center">
   <b>Stop shipping generic AI-slop UI.</b><br/>
-  51 libraries · 3,064 live interactive items · 303 AI &amp; Agent UI primitives · 1-click AI Prompt &amp; <code>UI-SPEC.md</code> export · built-in <code>llms.txt</code>.
+  52 libraries · 3,088 100%-live interactive items (819 bespoke + full semantic live engine, zero fake stubs) · 314 AI &amp; Agent UI primitives · 15 functional categories (<code>/categories</code>) · smart 1-per-row wide layout · 1-click AI Prompt &amp; <code>UI-SPEC.md</code> export · built-in <code>llms.txt</code>.
 </p>
 
 <!-- 12 Ecosystem Quick Navigation Index -->

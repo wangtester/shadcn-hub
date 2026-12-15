@@ -2,7 +2,7 @@
 
 # 🌌 shadcn-hub
 ### shadcn 生态全景画廊 & AI 编程审美外挂
-**收录 51 个主流 shadcn 生态库、3,064 个原地实机渲染组件 —— 支持一键复制结构化 AI Prompt、导出 `UI-SPEC.md` 与 `llms.txt`，直连 Cursor / Claude Code / v0 / Windsurf。**
+**收录 52 个主流 shadcn 生态库、3,088 个 100% 原地实机渲染组件（含 Tone UI、Bklit Charts、Refero Styles、Origin UI、Magic UI、Aceternity UI 等，零假占位盒）—— 支持按 15 大功能类型分类浏览、智能宽组件单列展台、一键复制结构化 AI Prompt、导出 `UI-SPEC.md` 与 `llms.txt`，直连 Cursor / Claude Code / v0 / Windsurf。**
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
@@ -19,8 +19,8 @@
 </p>
 
 <p align="center">
-  <b>告别千篇一律的 AI 紫蓝渐变：51 大生态库 · 3,064 个实机组件 · 303 个 AI/Agent UI 原语 · 24+ 设计师百宝箱</b><br/>
-  100% 原地实时交互渲染，支持一键复制 AI Prompt、收藏夹打包导出 <code>UI-SPEC.md</code>，并提供标准 <code>llms.txt</code> 与 JSON 索引。
+  <b>告别千篇一律的 AI 紫蓝渐变：52 大生态库 · 3,088 个 100% 实机组件（819 个手写定制 + 全量语义实机渲染，零假占位盒） · 314 个 AI/Agent UI 原语 · 15 大功能分类 · 24+ 设计师百宝箱</b><br/>
+  100% 原地实时交互渲染，支持智能宽组件单列展示、一键复制 AI Prompt、收藏夹打包导出 <code>UI-SPEC.md</code>，并提供标准 <code>llms.txt</code> 与 JSON 索引。
 </p>
 
 <!-- 12 大生态直达标牌与 SEO 关键词直显 -->
