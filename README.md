@@ -1,8 +1,8 @@
 <div align="center">
 
 # 🌌 shadcn-hub
-### The Panoramic Component Benchmark & Multi-Ecosystem Workbench for shadcn/ui
-**Compare, inspect, and benchmark 64 official core components, 11 curated ecosystem libraries, and 24+ Designer Toolbox resources side-by-side.**
+### The Panoramic shadcn/ui Workbench & AI UI-Spec Studio
+**Compare 3,064 live components across 51 shadcn ecosystem libraries — and export structured AI Prompts & `UI-SPEC.md` directly to Cursor, Claude Code, v0, and Windsurf.**
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
@@ -19,8 +19,8 @@
 </p>
 
 <p align="center">
-  <b>An all-in-one, zero-omission design system workbench.</b><br/>
-  100% interactive running code, strict 1:1 parity between displayed counts and actual rendered components, zero build errors.
+  <b>Stop shipping generic AI-slop UI.</b><br/>
+  51 libraries · 3,064 live interactive items · 303 AI &amp; Agent UI primitives · 1-click AI Prompt &amp; <code>UI-SPEC.md</code> export · built-in <code>llms.txt</code>.
 </p>
 
 <!-- 12 Ecosystem Quick Navigation Index -->
@@ -86,6 +86,19 @@ In modern frontend and full-stack development, headless UI powered by [shadcn/ui
 Switching between a dozen disparate websites is tedious. Moreover, many showcase galleries suffer from **fake numbers or static placeholder mockups** that don't actually run. Crucially, the newest **shadcn base-nova** architecture has migrated to `@base-ui/react`, introducing significant API shifts compared to legacy Radix conventions.
 
 **`shadcn-hub`** solves this completely — it aggregates the **official 64 core components**, **11 leading ecosystem libraries**, and a **curated 24+ Designer Toolbox directory** into a unified, high-fidelity workbench with **dual-layer navigation, global `⌘ + K` search, 100% interactive running code, and strict 1:1 count parity**.
+
+---
+
+## 🤖 Built for AI Developers (Cursor · Claude Code · v0 · Windsurf)
+
+- **1-Click `AI Prompt` Copy**: Every component card in `/gallery` and all 51 ecosystem pages includes a structured **AI Prompt** button with reference URL, Tailwind v4 semantic token rules, light/dark parity, and anti-slop guardrails.
+- **Shortlist + Design Style → `UI-SPEC.md` Export**: Star the components you like, pick one of the 9 design directions (Linear, Vercel Geist, Apple, Stripe, Supabase, Raycast, Notion, Perplexity, Neo-Brutalism), and copy or download a complete `UI-SPEC.md` for your coding agent.
+- **Curated AI & Agent UI Collection (`/gallery?scene=ai`)**: Instant filter for **303 AI-native primitives** — chat bubbles, reasoning chains, HITL approvals, voice orbs, token monitors, prompt inputs, and streaming interfaces.
+- **Shareable UI Stack URLs & Starter Recipes**: Click **Share Stack** in `/gallery` to share a curated shortlist + design style via URL (`?stack=...&style=linear`), or load one-click starter stacks (Perplexity AI Search, Linear Agent Dashboard, SaaS Launch Landing).
+- **Zero-Dependency MCP Server ([`mcp/`](mcp/README.md))**: Connect `shadcn-hub` directly to Cursor / Claude Code / Windsurf via `npx -y shadcn-hub-mcp` (or `node mcp/bin/shadcn-hub-mcp.mjs`) for `search_components`, `list_libraries`, `get_component_prompt`, and `generate_ui_spec`.
+- **Agent-Readable Endpoints**:
+  - [`/llms.txt`](https://wangtester.github.io/shadcn-hub/llms.txt) — `llmstxt.org`-compatible directory for AI agents
+  - [`/registry-index.json`](https://wangtester.github.io/shadcn-hub/registry-index.json) — full machine-readable JSON index of all 51 libraries and 3,064 items (auto-generated on build via `npm run gen:ai`)
 
 ---
 

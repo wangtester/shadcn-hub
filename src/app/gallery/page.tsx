@@ -1,10 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import {
-  REGISTRY_DATA,
-  SITES_METADATA,
-} from "@/data/components-registry";
+import { REGISTRY_DATA, SITES_METADATA } from "@/data/components-registry";
 import { RegistryLivePreview } from "@/components/registry-live-preview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,71 +10,95 @@ import {
   ExternalLink,
   RotateCcw,
   ArrowUpRight,
-  Tag,
+  Star,
+  Copy,
+  Check,
+  Sparkles,
+  Download,
+  Share2,
+  Layers,
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
+import { useQueryString, setQuery } from "@/lib/query-state";
+import { useFavorites } from "@/lib/favorites";
+import {
+  AI_DESIGN_STYLES,
+  buildItemAiPrompt,
+  buildUiSpecMarkdown,
+  copyToClipboard,
+  downloadMarkdownFile,
+  isAiAgentItem,
+  STARTER_RECIPES,
+  type DesignStyleId,
+} from "@/lib/ai-prompt";
 
 const PAGE_SIZE = 72;
 
 export default function GalleryPage() {
   const { isEn, t } = useI18n();
-  const [search, setSearch] = useState("");
-  const [selectedSite, setSelectedSite] = useState<string>("all");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedStatus, setSelectedStatus] = useState<string>("all");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const queryString = useQueryString();
+  const params = useMemo(() => new URLSearchParams(queryString), [queryString]);
+  const favorites = useFavorites();
+
+  const search = params.get("q") ?? "";
+  const selectedSite = params.get("site") ?? "all";
+  const selectedCategory = params.get("cat") ?? "all";
+  const favoritesOnly = params.get("fav") === "1";
+  const aiSceneOnly = params.get("scene") === "ai";
+  const stackParam = params.get("stack") ?? "";
+  const stackIds = useMemo(
+    () =>
+      stackParam
+        .split(",")
+        .map((id) => id.trim())
+        .filter(Boolean),
+    [stackParam]
+  );
+  const stackSet = useMemo(() => new Set(stackIds), [stackIds]);
+  const isStackView = stackIds.length > 0;
+  const selectedStyle = (params.get("style") as DesignStyleId) || "none";
+
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [listCopied, setListCopied] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  const aiCount = useMemo(
+    () => REGISTRY_DATA.filter((item) => isAiAgentItem(item)).length,
+    []
+  );
 
   const filteredItems = useMemo(() => {
-    return REGISTRY_DATA.filter((item) => {
-      // 1. Site filter
-      if (selectedSite !== "all" && item.siteId !== selectedSite) {
-        return false;
-      }
-      // 2. Category filter
-      if (selectedCategory !== "all" && item.category !== selectedCategory) {
-        return false;
-      }
-      // 3. Status filter
-      if (selectedStatus !== "all" && item.status !== selectedStatus) {
-        return false;
-      }
-      // 4. Search query
+    const matched = REGISTRY_DATA.filter((item) => {
+      if (isStackView && !stackSet.has(item.id)) return false;
+      if (favoritesOnly && !favorites.set.has(item.id)) return false;
+      if (aiSceneOnly && !isAiAgentItem(item)) return false;
+      if (selectedSite !== "all" && item.siteId !== selectedSite) return false;
+      if (selectedCategory !== "all" && item.category !== selectedCategory) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
-        const matchTitle = item.name.toLowerCase().includes(q);
-        const matchCn = item.nameCn.toLowerCase().includes(q);
-        const matchDesc = item.description.toLowerCase().includes(q);
-        const matchSite = item.siteName.toLowerCase().includes(q);
-        const matchTags = item.tags.some((tag) => tag.toLowerCase().includes(q));
-        if (!matchTitle && !matchCn && !matchDesc && !matchSite && !matchTags) {
-          return false;
-        }
+        const haystack = `${item.name} ${item.nameCn} ${item.description} ${item.siteName} ${item.tags.join(" ")}`;
+        if (!haystack.toLowerCase().includes(q)) return false;
       }
       return true;
     });
-  }, [search, selectedSite, selectedCategory, selectedStatus]);
+    if (isStackView) {
+      const order = new Map(stackIds.map((id, i) => [id, i]));
+      return [...matched].sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
+    }
+    return matched;
+  }, [search, selectedSite, selectedCategory, favoritesOnly, aiSceneOnly, isStackView, stackSet, stackIds, favorites.set]);
 
-  const resetFilters = () => {
-    setSearch("");
-    setSelectedSite("all");
-    setSelectedCategory("all");
-    setSelectedStatus("all");
-  };
-
-  // 筛选条件变化后回到第一批，避免用户在新结果里停在很靠后的位置
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [search, selectedSite, selectedCategory, selectedStatus]);
-
-  const visibleItems = useMemo(
-    () => filteredItems.slice(0, visibleCount),
-    [filteredItems, visibleCount]
-  );
-
+  const filterKey = `${search}|${selectedSite}|${selectedCategory}|${favoritesOnly}|${aiSceneOnly}|${stackParam}`;
+  const [visible, setVisible] = useState({ key: filterKey, count: PAGE_SIZE });
+  const visibleCount = visible.key === filterKey ? visible.count : PAGE_SIZE;
+  const visibleItems = filteredItems.slice(0, visibleCount);
   const hasMore = visibleItems.length < filteredItems.length;
 
-  // 滚动到底部附近自动加载下一批，同时保留手动按钮兜底
+  const loadMore = () =>
+    setVisible({ key: filterKey, count: Math.min(visibleCount + PAGE_SIZE, filteredItems.length) });
+
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!hasMore) return;
     const el = sentinelRef.current;
@@ -85,23 +106,31 @@ export default function GalleryPage() {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setVisibleCount((n) => n + PAGE_SIZE);
+          setVisible((prev) => {
+            const base = prev.key === filterKey ? prev.count : PAGE_SIZE;
+            return { key: filterKey, count: base + PAGE_SIZE };
+          });
         }
       },
       { rootMargin: "800px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [hasMore, visibleItems.length]);
+  }, [hasMore, filterKey, visibleItems.length]);
 
-  const categoryStats = useMemo(() => {
-    return {
+  const resetFilters = () => {
+    setQuery({ q: null, site: null, cat: null, fav: null, scene: null, stack: null });
+  };
+
+  const categoryStats = useMemo(
+    () => ({
       all: REGISTRY_DATA.length,
       component: REGISTRY_DATA.filter((i) => i.category === "component").length,
       block: REGISTRY_DATA.filter((i) => i.category === "block").length,
       template: REGISTRY_DATA.filter((i) => i.category === "template").length,
-    };
-  }, []);
+    }),
+    []
+  );
 
   const categoryTabs = [
     { id: "all", label: isEn ? "All" : "全部", count: categoryStats.all },
@@ -110,7 +139,64 @@ export default function GalleryPage() {
     { id: "template", label: isEn ? "Templates" : "页面模板", count: categoryStats.template },
   ];
 
-  const isFiltered = selectedSite !== "all" || selectedCategory !== "all" || !!search;
+  const isFiltered =
+    selectedSite !== "all" ||
+    selectedCategory !== "all" ||
+    !!search ||
+    favoritesOnly ||
+    aiSceneOnly ||
+    isStackView;
+
+  const flashCopy = (id: string) => {
+    setCopiedId(id);
+    window.setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 1600);
+  };
+
+  const copyItemPrompt = async (item: (typeof REGISTRY_DATA)[number]) => {
+    const prompt = buildItemAiPrompt(item, selectedStyle);
+    const ok = await copyToClipboard(prompt);
+    if (ok) flashCopy(item.id);
+  };
+
+  const getExportSource = () => {
+    if (isStackView) return filteredItems;
+    return favorites.ids.length
+      ? REGISTRY_DATA.filter((item) => favorites.set.has(item.id))
+      : filteredItems.slice(0, 20);
+  };
+
+  const copyUiSpec = async () => {
+    const source = getExportSource();
+    const spec = buildUiSpecMarkdown(source, { styleId: selectedStyle });
+    const ok = await copyToClipboard(spec);
+    if (ok) {
+      setListCopied(true);
+      window.setTimeout(() => setListCopied(false), 1800);
+    }
+  };
+
+  const downloadUiSpec = () => {
+    const source = getExportSource();
+    const spec = buildUiSpecMarkdown(source, { styleId: selectedStyle });
+    downloadMarkdownFile("UI-SPEC.md", spec);
+  };
+
+  const shareStackUrl = async () => {
+    const source = getExportSource().slice(0, 24);
+    const next = new URLSearchParams();
+    if (source.length > 0) {
+      next.set("stack", source.map((i) => i.id).join(","));
+    }
+    if (selectedStyle !== "none") {
+      next.set("style", selectedStyle);
+    }
+    const url = `${window.location.origin}${window.location.pathname}?${next.toString()}`;
+    const ok = await copyToClipboard(url);
+    if (ok) {
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 1800);
+    }
+  };
 
   return (
     <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
@@ -138,7 +224,7 @@ export default function GalleryPage() {
             {[
               { label: isEn ? "Sources" : "来源站点", value: String(SITES_METADATA.length) },
               { label: isEn ? "Live" : "原地收录", value: REGISTRY_DATA.length.toLocaleString("en-US") },
-              { label: isEn ? "Official links" : "直达外链", value: "100%" },
+              { label: isEn ? "Shortlisted" : "已收藏", value: String(favorites.ids.length) },
             ].map((fact) => (
               <div key={fact.label}>
                 <dd className="font-mono text-[15px] tabular-nums">{fact.value}</dd>
@@ -156,14 +242,14 @@ export default function GalleryPage() {
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => setQuery({ q: e.target.value || null })}
               placeholder={t("gallery.searchPlaceholder")}
               className="h-11 rounded-lg border-black/10 bg-transparent pl-9 text-[14px] dark:border-white/15"
             />
             {search && (
               <button
                 type="button"
-                onClick={() => setSearch("")}
+                onClick={() => setQuery({ q: null })}
                 aria-label="clear"
                 className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer p-1 text-[13px] text-muted-foreground hover:text-foreground"
               >
@@ -172,7 +258,7 @@ export default function GalleryPage() {
             )}
           </div>
 
-          {/* 类别切换：与首页一致的下划线式 tab */}
+          {/* 类别切换 + AI / Agent 专区 */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {categoryTabs.map((tab) => {
               const active = selectedCategory === tab.id;
@@ -181,8 +267,8 @@ export default function GalleryPage() {
                   key={tab.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setSelectedCategory(tab.id)}
-                  className={`shrink-0 border-b-2 pb-2.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  onClick={() => setQuery({ cat: tab.id })}
+                  className={`shrink-0 cursor-pointer border-b-2 pb-2.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
                     active
                       ? "border-foreground text-foreground"
                       : "border-transparent text-muted-foreground hover:text-foreground"
@@ -195,6 +281,23 @@ export default function GalleryPage() {
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              aria-pressed={aiSceneOnly}
+              onClick={() => setQuery({ scene: aiSceneOnly ? null : "ai" })}
+              className={`mb-2 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
+                aiSceneOnly
+                  ? "border-transparent bg-foreground text-background"
+                  : "border-black/10 text-muted-foreground hover:border-foreground/30 hover:text-foreground dark:border-white/15"
+              }`}
+            >
+              <Sparkles className="h-3 w-3" />
+              <span>{isEn ? "AI & Agent UI" : "AI / Agent 专区"}</span>
+              <span className={aiSceneOnly ? "text-background/70" : "text-muted-foreground/70"}>
+                {aiCount}
+              </span>
+            </button>
           </div>
         </div>
 
@@ -221,7 +324,7 @@ export default function GalleryPage() {
           <div className="scrollbar-thin flex items-center gap-1.5 overflow-x-auto pb-1.5">
             <button
               type="button"
-              onClick={() => setSelectedSite("all")}
+              onClick={() => setQuery({ site: null })}
               className={`shrink-0 cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
                 selectedSite === "all"
                   ? "border-transparent bg-foreground text-background"
@@ -238,7 +341,7 @@ export default function GalleryPage() {
                 <button
                   key={site.id}
                   type="button"
-                  onClick={() => setSelectedSite(site.id)}
+                  onClick={() => setQuery({ site: site.id })}
                   className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
                     isSelected
                       ? "border-transparent bg-foreground text-background"
@@ -253,35 +356,204 @@ export default function GalleryPage() {
               );
             })}
           </div>
+
+          {/* 开箱 AI 配方快选 */}
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+              <Layers className="h-3.5 w-3.5" />
+              {isEn ? "Starter Stacks:" : "开箱配方:"}
+            </span>
+            {STARTER_RECIPES.map((recipe) => {
+              const active = stackParam === recipe.itemIds.join(",");
+              return (
+                <button
+                  key={recipe.id}
+                  type="button"
+                  onClick={() =>
+                    setQuery({
+                      stack: active ? null : recipe.itemIds.join(","),
+                      style: active ? null : recipe.styleId,
+                      fav: null,
+                      site: null,
+                      cat: null,
+                      scene: null,
+                      q: null,
+                    })
+                  }
+                  className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                    active
+                      ? "border-transparent bg-foreground text-background"
+                      : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
+                  }`}
+                >
+                  {isEn ? recipe.label : recipe.labelZh}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 结果计数 */}
-      <div className="flex items-center justify-between gap-4 py-5 text-[13px] text-muted-foreground">
-        <div className="min-w-0">
-          {isEn ? (
-            <>
-              <span className="font-mono tabular-nums text-foreground">{filteredItems.length}</span>{" "}
-              live items
-              {selectedSite !== "all" && <span> · {selectedSite}</span>}
-              {selectedCategory !== "all" && <span> · {selectedCategory}</span>}
-            </>
-          ) : (
-            <>
-              <span className="font-mono tabular-nums text-foreground">{filteredItems.length}</span>{" "}
-              个原地可交互组件与区块
-              {selectedSite !== "all" && <span> · {selectedSite}</span>}
-              {selectedCategory !== "all" && <span> · {selectedCategory}</span>}
-            </>
-          )}
+      {/* 分享配方提示条 */}
+      {isStackView && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-muted/30 px-4 py-3 text-[13px] dark:border-white/10">
+          <div className="flex items-center gap-2 text-foreground">
+            <Layers className="h-4 w-4 text-muted-foreground" />
+            <span>
+              {isEn
+                ? `Viewing shared UI Stack (${filteredItems.length} items)`
+                : `正在查看 UI 配方组合（共 ${filteredItems.length} 个组件）`}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => favorites.addMany(filteredItems.map((i) => i.id))}
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] bg-background px-3 font-mono text-[11px] text-foreground transition-colors hover:border-foreground/30 dark:border-white/10"
+            >
+              <Star className="h-3 w-3" />
+              {isEn ? "Save all to Shortlist" : "全部加入收藏"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setQuery({ stack: null })}
+              className="inline-flex h-8 cursor-pointer items-center rounded-lg px-2.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {isEn ? "Exit stack" : "退出配方"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 结果工具条：计数 · 收藏 · 设计风格 · 导出 UI-SPEC.md · 分享配方 */}
+      <div className="flex flex-wrap items-center justify-between gap-4 py-5">
+        <div className="min-w-0 text-[13px] text-muted-foreground">
+          <span className="font-mono tabular-nums text-foreground">{filteredItems.length}</span>{" "}
+          {isEn ? "live items" : "个原地可交互组件与区块"}
+          {aiSceneOnly && <span className="font-mono"> · AI &amp; Agent</span>}
+          {selectedSite !== "all" && <span className="font-mono"> · {selectedSite}</span>}
+          {selectedCategory !== "all" && <span className="font-mono"> · {selectedCategory}</span>}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={favoritesOnly}
+            onClick={() => setQuery({ fav: favoritesOnly ? null : "1" })}
+            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 font-mono text-[12px] transition-colors ${
+              favoritesOnly
+                ? "border-transparent bg-foreground text-background"
+                : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
+            }`}
+          >
+            <Star
+              className={`h-3.5 w-3.5 ${favorites.ids.length ? "fill-emerald-500 text-emerald-500" : ""}`}
+            />
+            {isEn ? "Shortlist" : "收藏"}
+            <span className="tabular-nums">{favorites.ids.length}</span>
+          </button>
+
+          <label className="sr-only" htmlFor="ai-style-select">
+            {isEn ? "Design style for AI export" : "AI 导出视觉风格"}
+          </label>
+          <select
+            id="ai-style-select"
+            value={selectedStyle}
+            onChange={(e) =>
+              setQuery({ style: e.target.value === "none" ? null : e.target.value })
+            }
+            title={
+              isEn
+                ? "Attach a design system style to AI Prompt & UI-SPEC.md exports"
+                : "为 AI Prompt 与 UI-SPEC.md 导出附加视觉风格规范"
+            }
+            className="h-9 cursor-pointer rounded-lg border border-black/[0.08] bg-background px-2.5 font-mono text-[12px] text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground focus:outline-none dark:border-white/10"
+          >
+            {AI_DESIGN_STYLES.map((style) => (
+              <option key={style.id} value={style.id}>
+                {isEn ? `Style: ${style.label}` : `风格: ${style.labelZh}`}
+              </option>
+            ))}
+          </select>
+
+          <div className="inline-flex items-center overflow-hidden rounded-lg border border-black/[0.08] dark:border-white/10">
+            <button
+              type="button"
+              onClick={copyUiSpec}
+              title={
+                isEn
+                  ? "Copy UI-SPEC.md for Cursor / Claude Code / v0"
+                  : "复制可直接发给 Cursor / Claude Code / v0 的 UI-SPEC.md"
+              }
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 px-3 font-mono text-[12px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+            >
+              {listCopied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5" />
+              )}
+              {listCopied
+                ? isEn
+                  ? "UI-SPEC Copied"
+                  : "已复制 UI-SPEC"
+                : isEn
+                  ? "Copy UI-SPEC.md"
+                  : "复制 UI-SPEC.md"}
+            </button>
+            <button
+              type="button"
+              onClick={downloadUiSpec}
+              aria-label={isEn ? "Download UI-SPEC.md" : "下载 UI-SPEC.md"}
+              title={isEn ? "Download UI-SPEC.md" : "下载 UI-SPEC.md"}
+              className="inline-flex h-9 cursor-pointer items-center border-l border-black/[0.08] px-2.5 text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground dark:border-white/10"
+            >
+              <Download className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={shareStackUrl}
+            title={
+              isEn
+                ? "Copy a shareable URL for your current shortlist + design style"
+                : "复制可分享的配方链接（包含当前收藏与设计风格）"
+            }
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] px-3 font-mono text-[12px] text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground dark:border-white/10"
+          >
+            {shareCopied ? (
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
+            ) : (
+              <Share2 className="h-3.5 w-3.5" />
+            )}
+            {shareCopied
+              ? isEn
+                ? "Link Copied"
+                : "链接已复制"
+              : isEn
+                ? "Share Stack"
+                : "分享配方"}
+          </button>
         </div>
       </div>
 
       {/* 原地渲染卡片网格 */}
       {filteredItems.length === 0 ? (
         <div className="border-t border-black/[0.08] py-20 text-center dark:border-white/10">
-          <p className="text-[16px] font-medium">{t("gallery.emptyTitle")}</p>
-          <p className="mt-2 text-[14px] text-muted-foreground">{t("gallery.emptyDesc")}</p>
+          <p className="text-[16px] font-medium">
+            {favoritesOnly && !favorites.ids.length
+              ? isEn
+                ? "Your shortlist is empty"
+                : "收藏夹还是空的"
+              : t("gallery.emptyTitle")}
+          </p>
+          <p className="mt-2 text-[14px] text-muted-foreground">
+            {favoritesOnly && !favorites.ids.length
+              ? isEn
+                ? "Star any card to keep it here — the list survives a reload."
+                : "点卡片上的星标就能收进来，刷新也不会丢。"
+              : t("gallery.emptyDesc")}
+          </p>
           <Button
             size="sm"
             variant="outline"
@@ -293,85 +565,124 @@ export default function GalleryPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {visibleItems.map((item) => (
-            <div
-              key={item.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-black/[0.08] transition-colors hover:border-foreground/25 dark:border-white/10"
-            >
-              {/* 卡片头部：来源、类别与原站直达 */}
-              <div className="space-y-2.5 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-muted-foreground">
-                    <span className="truncate">{item.siteName}</span>
-                    <span aria-hidden className="text-muted-foreground/30">
-                      /
-                    </span>
-                    <span className="shrink-0">
-                      {item.category === "component"
-                        ? "Component"
-                        : item.category === "block"
-                          ? "Block"
-                          : "Template"}
-                    </span>
+          {visibleItems.map((item) => {
+            const saved = favorites.has(item.id);
+            return (
+              <div
+                key={item.id}
+                className="group flex flex-col overflow-hidden rounded-xl border border-black/[0.08] transition-colors hover:border-foreground/25 dark:border-white/10"
+              >
+                {/* 卡片头部 */}
+                <div className="space-y-2.5 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                      <span className="truncate">{item.siteName}</span>
+                      <span aria-hidden className="text-muted-foreground/30">
+                        /
+                      </span>
+                      <span className="shrink-0">
+                        {item.category === "component"
+                          ? "Component"
+                          : item.category === "block"
+                            ? "Block"
+                            : "Template"}
+                      </span>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        aria-pressed={saved}
+                        aria-label={isEn ? "Save to shortlist" : "加入收藏"}
+                        onClick={() => favorites.toggle(item.id)}
+                        className="cursor-pointer p-1 text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <Star
+                          className={`h-3.5 w-3.5 ${saved ? "fill-emerald-500 text-emerald-500" : ""}`}
+                        />
+                      </button>
+                      <a
+                        href={item.originUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={
+                          isEn
+                            ? `View ${item.name} on ${item.originUrl}`
+                            : `在原站查看 ${item.name} (${item.originUrl})`
+                        }
+                        className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <span className="hidden sm:inline">{t("gallery.sourceDetails")}</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    </div>
                   </div>
 
-                  <a
-                    href={item.originUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={
-                      isEn
-                        ? `View ${item.name} on ${item.originUrl}`
-                        : `在原站查看 ${item.name} (${item.originUrl})`
-                    }
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <span>{t("gallery.sourceDetails")}</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                </div>
-
-                <div>
-                  <div className="flex items-baseline gap-2">
-                    <h3 className="text-[16px] font-medium tracking-[-0.01em]">{item.name}</h3>
-                    <span className="truncate text-[12px] text-muted-foreground">
-                      {isEn ? "" : item.nameCn}
-                    </span>
+                  <div>
+                    <div className="flex items-baseline gap-2">
+                      <h3 className="text-[16px] font-medium tracking-[-0.01em]">{item.name}</h3>
+                      <span className="truncate text-[12px] text-muted-foreground">
+                        {isEn ? "" : item.nameCn}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.55] text-muted-foreground">
+                      {item.description}
+                    </p>
                   </div>
-                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.55] text-muted-foreground">
-                    {item.description}
-                  </p>
                 </div>
-              </div>
 
-              {/* 卡片主体：原地真实交互渲染 */}
-              <div className="flex flex-1 flex-col justify-center p-4">
-                <RegistryLivePreview componentKey={item.componentKey} originUrl={item.originUrl} />
-              </div>
+                {/* 卡片主体：原地真实交互渲染 */}
+                <div className="flex flex-1 flex-col justify-center p-4">
+                  <RegistryLivePreview componentKey={item.componentKey} originUrl={item.originUrl} />
+                </div>
 
-              {/* 卡片底部：技术标签与原站标识别 */}
-              <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] px-4 py-2.5 text-[11px] text-muted-foreground dark:border-white/[0.08]">
-                <div className="flex min-w-0 items-center gap-1 overflow-hidden">
-                  <Tag className="h-3 w-3 shrink-0 text-muted-foreground/60" />
-                  <div className="flex gap-1.5 overflow-hidden font-mono text-[10px] text-muted-foreground/80">
-                    {item.tags.map((tag) => (
-                      <span key={tag}>#{tag}</span>
+                {/* 卡片底部 */}
+                <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] px-4 py-2.5 text-[11px] text-muted-foreground dark:border-white/[0.08]">
+                  <div className="flex min-w-0 items-center gap-1.5 overflow-hidden font-mono text-[10px] text-muted-foreground/80">
+                    {item.tags.slice(0, 3).map((tag) => (
+                      <span key={tag} className="truncate">
+                        {tag}
+                      </span>
                     ))}
                   </div>
-                </div>
 
-                <a
-                  href={item.originUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex shrink-0 items-center gap-0.5 font-mono text-[10px] transition-colors hover:text-foreground"
-                >
-                  <span>{item.siteId}</span>
-                  <ExternalLink className="h-2.5 w-2.5" />
-                </a>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => copyItemPrompt(item)}
+                      title={
+                        isEn
+                          ? "Copy structured AI prompt for Cursor / Claude Code / v0"
+                          : "一键复制结构化 AI Prompt（Cursor / Claude Code / v0 可直接粘贴）"
+                      }
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-black/[0.08] px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground dark:border-white/10"
+                    >
+                      {copiedId === item.id ? (
+                        <>
+                          <Check className="h-2.5 w-2.5 text-emerald-500" />
+                          <span className="text-foreground">{isEn ? "Copied" : "已复制"}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-2.5 w-2.5" />
+                          <span>AI Prompt</span>
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={item.originUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-0.5 font-mono text-[10px] transition-colors hover:text-foreground"
+                    >
+                      <span>{item.siteId}</span>
+                      <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -387,7 +698,7 @@ export default function GalleryPage() {
               variant="outline"
               size="sm"
               className="h-10 rounded-lg px-4 text-[13px] font-normal"
-              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+              onClick={loadMore}
             >
               {isEn ? `Load ${PAGE_SIZE} more` : `再加载 ${PAGE_SIZE} 个`}
             </Button>

@@ -1,0 +1,32 @@
+{
+  "name": "shadcn-hub-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency MCP server giving AI coding agents (Cursor, Claude Code, Windsurf) instant search and UI-SPEC.md export across 51 shadcn ecosystem libraries and 3,064+ live components.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "shadcn-hub-mcp": "./bin/shadcn-hub-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "shadcn",
+    "shadcn-ui",
+    "cursor",
+    "claude-code",
+    "ui-components",
+    "design-system"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wangtester/shadcn-hub.git",
+    "directory": "mcp"
+  }
+}

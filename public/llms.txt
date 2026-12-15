@@ -1,0 +1,115 @@
+# shadcn-hub
+
+> Panoramic shadcn/ui ecosystem workbench and AI UI Spec generator. Indexes 3,064 live interactive components, blocks, and templates across 51 curated libraries (303 AI & Agent UI primitives), built on Next.js 16, React 19, Tailwind CSS v4, and Base UI.
+
+## Machine-Readable Index
+
+- [Full JSON Registry (3,064 items)](https://wangtester.github.io/shadcn-hub/registry-index.json): Complete structured index of all 51 libraries and 3,064 items with tags, descriptions, and official reference URLs.
+- [Live Panorama Gallery](https://wangtester.github.io/shadcn-hub/gallery): Interactive filterable workbench with 1-click AI Prompt copy and UI-SPEC.md export.
+- [AI & Agent UI Collection](https://wangtester.github.io/shadcn-hub/gallery?scene=ai): Curated 303 components for chat interfaces, reasoning chains, HITL approvals, voice orbs, and prompt inputs.
+- [Official shadcn/ui Core Matrix (64)](https://wangtester.github.io/shadcn-hub/shadcn): All 64 official shadcn/ui core components.
+- [9 Design Language Benchmarks](https://wangtester.github.io/shadcn-hub/sites/refero/styles): Linear, Vercel Geist, Apple, Stripe, Supabase, Raycast, Notion, Perplexity, Neo-Brutalism.
+- [Designer Toolbox](https://wangtester.github.io/shadcn-hub/tools): Curated color, typography, shadow, motion, and accessibility utilities.
+
+## How AI Coding Agents Should Use This Site
+
+1. Fetch `https://wangtester.github.io/shadcn-hub/registry-index.json` to search across all 3,064 components by `name`, `tags`, `category` (`component` | `block` | `template`), `siteId`, or `ai: true`.
+2. Prefer semantic Tailwind CSS v4 tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border`) with full Light/Dark parity.
+3. Pair chosen components with one of the 9 design style directions (e.g., Linear Minimal, Vercel Geist, Apple Smooth, Perplexity AI) to avoid generic AI-slop styling.
+
+## Indexed Ecosystem Libraries (51)
+
+- [ui.shadcn.com](https://ui.shadcn.com) (64 items · core) — 全量 64 款基础与复合组件，包含表单、布局、浮层、数据展示、导航与反馈。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcn
+- [magicui.design](https://magicui.design/docs/components) (77 items · motion) — 现代前端高级动效库，涵盖跑马灯、Animated Beam 节点光束与交互 Bento 网格。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/magicui
+- [ui.aceternity.com](https://ui.aceternity.com) (113 items · motion) — 暗黑先锋视觉特效库，包含 Lamp Header 神灯效应、星空粒子与 3D 透视图钉。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/aceternity
+- [boardui.com](https://www.boardui.com) (97 items · system) — 工业级高密度图表卡片、决策流水线与 AI 智能体思维链展示基元。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/boardui
+- [shadcnstore.com](https://shadcnstore.com/blocks) (20 items · system) — 覆盖 39 个细分业务类目的生产级商业区块库，涵盖 Bento 网格、定价表与电商模块。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcnstore
+- [styles.refero.design](https://styles.refero.design) (31 items · system) — 顶尖产品真实风格提炼库，对比 Linear、Geist、Apple、新野兽派并导出规范。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/refero
+- [heroui.pro](https://heroui.pro/docs/react/components) (65 items · system) — 以超大圆角与 SaaS 团队应用为特色的界面库，提供工作空间与配置面板组件。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/heroui
+- [shadcnspace.com](https://shadcnspace.com) (22 items · system) — 现代 Dashboard 看板与营销落地页复合区块套件。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcnspace
+- [beui.dev](https://beui.dev) (89 items · motion) — 打字机文本流、流光按钮、鼠标光斑跟随与拖拽上传容器。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/beui
+- [rareui.com](https://www.rareui.com/components) (12 items · motion) — 流体光晕球、灵动控制岛、可展开文件夹与拟真物理微交互。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/rareui
+- [transitions.dev](https://transitions.dev/library.html) (12 items · motion) — 原生 View Transitions 与物理弹簧布局形变，提供容器展开与文本轮转。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/transitions
+- [beautifului.dev](https://www.beautifului.dev) (10 items · motion) — 极光流光背景、微渐变高光徽章、磨砂拟态与 AI 协同卡片。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/beautifului
+- [21st.dev](https://21st.dev/community/components) (30 items · community) — 全球设计师与前端开发者共建的现代化 UI 组件与高奢 Landing Page 模板平台。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/21st
+- [Shadcnblocks](https://www.shadcnblocks.com) (51 items · community) — 专为 Next.js 与 Tailwind 打造的优质商业区块与整页模板资源库。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcnblocks
+- [shadcn.io](https://www.shadcn.io/blocks) (84 items · community) — 收录 6000+ 生产级 React UI Blocks、无障碍合规模块与完整页面模板。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcn-io
+- [Tailark](https://tailark.com/blocks) (12 items · community) — 拥有极高审美造诣的深色科技风落地页区块库，专注于高转化营销组件。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/tailark
+- [velora.colorlib.com](https://velora.colorlib.com) (103 items · motion) — Velora UI 的 MIT 免费完整版：100+ 动效 shadcn/ui 组件与 5 套 SaaS 落地页模板，基于 Next.js 16 + Tailwind 4 + Motion。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/veloraui
+- [Motion Primitives](https://motion-primitives.com) (22 items · motion) — 基于 Motion 构建的轻量纯粹动效基元库，支持文本交错、光迹边框与物理形变。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/motion-primitives
+- [Skiper UI](https://skiper-ui.com/components) (14 items · motion) — 注重鼠标物理互动体验的现代化动效库，包含 3D 陀螺仪倾斜与磁吸跟随。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/skiper
+- [Eldora UI](https://www.eldoraui.site/docs/components) (34 items · system) — 高拟真硬件设备外壳渲染组件，内置 Safari、iPhone 17 Pro、MacBook Pro 容器。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/eldora
+- [Kibo UI](https://www.kibo-ui.com/components/table) (33 items · community) — 从协同多光标、头像堆叠到甘特图与看板的一站式团队生产力组件库。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/kibo
+- [Kokonut UI](https://kokonutui.com) (18 items · motion) — 结合玻璃拟态、渐变光斑与现代 AI 提示词输入框的前沿组件套件。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/kokonut
+- [Animate UI](https://animate-ui.com/docs/components) (52 items · motion) — 基于 Radix & Base UI 构建的高性能动效组件库，拥有粒子光晕与弹性浮层。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/animate-ui
+- [Origin UI](https://originui.com) (33 items · core) — 基于 Radix UI 与 Tailwind CSS 打造的超高可访问性与极简工业风组件集合。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/origin-ui
+- [ReUI](https://reui.io/components) (83 items · system) — 专为企业中后台打造的高阶 Data Grid、列冻结、活动甘特图与事件日历库。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/reui
+- [MynaUI](https://mynaui.com) (69 items · system) — 从 Figma 设计系统直出的高品质 Tailwind CSS/Radix UI 基础组件集合。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/mynaui
+- [shadcn/ui Charts](https://ui.shadcn.com/charts) (24 items · system) — 基于 Recharts 与 Tailwind CSS 深度打磨的官方主题化现代数据可视化基元。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcn-charts
+- [shadcnstudio.com](https://shadcnstudio.com/blocks) (50 items · system) — 包含 1000+ 免费与 Pro 级的深色科技商业营销区块，支持即插即用复制渲染。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/shadcnstudio
+- [Coss UI](https://coss.com/ui) (16 items · core) — Cal.com 官方开源设计系统，基于 Base UI 无样式基元与 Tailwind CSS，分为 Primitives、Particles 与 Atoms 三层架构。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/coss
+- [Arc UI](https://uiarc.dev) (16 items · motion) — 专为 Next.js 与 AI Agent (MCP) 打造的高颜值可交互动效组件与流程区块库，支持即插即用与 shadcn CLI 安装。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/uiarc
+- [Bencho](https://bencho.dev) (16 items · motion) — 专注拟真物理动效与灵动微交互，包含 Dynamic Island 灵动胶囊、Slosh/Wake 物理流体滑块与磁吸选择器。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/bencho
+- [craftui.space](https://www.craftui.space) (16 items · community) — 面向 AI Agent 产品的一站式 shadcn 区块库，覆盖审批流、对话、计费、密钥管理等真实后台场景。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/craftui
+- [prestigeui.com](https://prestigeui.com) (16 items · motion) — 强调「贵感」的动画组件库，含 8 种 Navbar、磁吸按钮、跑马灯、文字动效与图表组件。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/prestigeui
+- [designme.dev](https://designme.dev) (16 items · system) — 专为 AI Agent 产品设计的组件集，涵盖思考过程、推理链路、模型选择与多智能体并行等界面。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/designme
+- [ui.master.co](https://ui.master.co) (16 items · system) — 基于 Master CSS tokens 的原生 HTML/CSS 组件与区块库，无框架依赖、体积极小。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/masterui
+- [mintlify.design](https://www.mintlify.design) (16 items · system) — Mintlify 出品的文档与 API 界面组件体系，适合开发者文档、API 参考与更新日志页面。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/mintlify
+- [cult-ui.com](https://www.cult-ui.com) (16 items · motion) — 高产实验型 shadcn 扩展库，包含 Apple 设备拟真、AI Blob、3D 书本等强视觉组件。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/cultui
+- [uselayouts.com](https://uselayouts.com) (16 items · motion) — 聚焦滚动与布局动画的组件库，每个动画组件都可直接在卡片内悬停预览。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/uselayouts
+- [tailadmin.com](https://tailadmin.com) (1 items · system) — 老牌 Tailwind 后台模板体系，提供 500+ 可直接复用的 Dashboard 组件与 9 套 SaaS 后台模板。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/tailadmin
+- [designengineer.tools](https://designengineer.tools) (1 items · community) — Design Engineer 工具导航站，聚合设计工程方向常用的组件、动效与 AI 工具。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/designengineer
+- [showheyohtaki.github.io](https://showheyohtaki.github.io/motion-prompt) (1 items · community) — 把动效描述成提示词的轻量工具，让你用自然语言向 AI 描述并生成 Motion 动效。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/motionprompt
+- [kobra.systems](https://kobra.systems) (99 items · motion) — 120+ 基于 Base UI 与 Tailwind 的 shadcn/ui 组件，内置动效、音效、键盘操作与 RTL 适配。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/kobra
+- [evilcharts.com](https://evilcharts.com) (18 items · system) — 基于 Recharts 与 Apache ECharts 的开源动画图表组件，按 shadcn/ui 方式复制即用。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/evilcharts
+- [affectui.com](https://www.affectui.com) (186 items · system) — 面向 AI 产品与 SaaS 的 React 组件、screen 与 block，单文件零依赖，可直接交给编码 Agent 落地。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/affectui
+- [orbui.dev](https://orbui.dev) (113 items · motion) — 专攻 AI 界面的 React 动效组件：流式文本、思考态、工具调用、Agent 步骤、语音球与图像生成。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/orbui
+- [originkit.dev](https://www.originkit.dev) (826 items · motion) — 收录八百多个免费动效组件的开源库，支持复制代码、Framer 与 MCP 三种接入方式。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/originkit
+- [motion-brew.com](https://motion-brew.com) (101 items · motion) — 101 个免费动效 React 组件，以 Motion 与 GSAP 实现，单文件代码可直接由 Claude Code、Cursor 通过 MCP 安装。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/motionbrew
+- [awesmos.com](https://awesmos.com) (1 items · community) — 150 个动效组件、15 个 block 与 42 个 hero 的付费画廊，全部附源码与 AI 提示词，可经 MCP 安装。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/awesmos
+- [paceui.com](https://paceui.com) (180 items · system) — Motion + shadcn 的付费组件库：142 个动效组件、374 个后台与营销区块、8 套整站模板，同时支持 Next.js 与 TanStack Start。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/paceui
+- [bklit.com](https://bklit.com) (25 items · system) — Bklit UI：23 套基于 shadcn/ui 的动效图表组件（面积/柱线/蜡烛/桑基/漏斗等），另含图表区块与样式配方，可复制代码或装到 v0。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/bklit
+- [paneloui.com](https://www.paneloui.com) (28 items · system) — 整页级 shadcn/Base UI 仪表盘库：分析页、表格、日历排班、档案、登录、侧边栏与 8 款图表，全部以源码安装；本仓收录其 28 个免费（MIT）条目，17 个 Pro 整页按授权不收录。 | Workbench: https://wangtester.github.io/shadcn-hub/sites/panelo
+
+## Highlighted AI & Agent UI Components (showing 40 of 303)
+
+- [Dynamic Dock Capsule](https://21st.dev/community/components/s/dock) (21st.dev · component): 由社区创作者提交的高精度微交互坞，内置动态提示词与弹性气泡反馈。
+- [AI Accessibility Checker](https://www.shadcn.io/blocks/ai-accessibility-checker) (shadcn.io · block): 实时检测页面色彩对比度、ARIA 属性缺失与键盘导航陷阱的诊断面板。
+- [Kanban Agent Tasks Board](https://www.shadcn.io/blocks/kanban-agent-tasks) (shadcn.io · block): 管理待办、运行中与已完成任务流，自带智能体分配标识与优先级微标签。
+- [File Upload 3D Model Dropzone](https://www.shadcn.io/blocks/file-upload-3d-model) (shadcn.io · component): 支持 GLTF、OBJ、FBX 模型自动预检、多面体三角形数与贴图尺寸分析。
+- [Embla-powered Media Carousel](https://ui.shadcn.com/docs/components/carousel) (ui.shadcn.com · component): 支持手势滑动手感、上一张/下一张切换控制与当前索引指示点。
+- [Destructive Action Confirm Modal](https://ui.shadcn.com/docs/components/alert-dialog) (ui.shadcn.com · component): 阻断式弹出层，强制用户二次确认删除项目、重置凭证等不可逆操作。
+- [Typewriter Effect with Blinking Cursor](https://ui.aceternity.com/components/typewriter-effect) (Aceternity UI · component): 带闪烁光标与智能停顿节奏的代码/语句逐字输入动效。
+- [Verified Customer Reviews Wall](https://www.shadcnblocks.com/blocks/testimonial) (Shadcnblocks · block): 真实头像、公司 Logo、五星好评与推特实名推介引言流式排版。
+- [Expanding Morphing Card to Dialog Modal](https://motion-primitives.com/docs/morphing-dialog) (Motion Primitives · component): 利用 layoutId 共享元素形变，点击卡片直接原地展开为全功能详情对话框。
+- [Event Stream Timeline with Status Badges](https://www.kibo-ui.com/components/timeline) (Kibo UI · block): 垂直时间轴线串联 Git 提交、部署构建与安全报警通知节点。
+- [Auto-expanding AI Prompt Bar with Model Picker](https://kokonutui.com/components/ai-input) (Kokonut UI · component): 自适应高度多行输入，支持切换 GPT-4o / Claude 3.5 / DeepSeek 及附带快捷指令胶囊。
+- [Morphing Search Expandable Bar](https://beui.dev/components/blocks/morphing-search) (beui.dev · block): 静止状态为一个轻量搜索图标，点击后向两侧延展并弹出快捷推荐标签。
+- [Voice Orb Real-time Audio Visualizer](https://beui.dev/components/agents/voice-orb) (beui.dev · component): 仿 Siri / Gemini Live 的多层彩色流体能量球，随麦克风音量动态波荡起伏。
+- [Tool Approval Human-in-the-Loop Card](https://beui.dev/components/agents/approval-card) (beui.dev · block): 展示 Agent 计划调用的 Bash 命令行与文件修改 Diff，由工程师授权或驳回。
+- [beUI Agent Activity](https://beui.dev/components/agents/agent-activity) (beui.dev · component): 源自 beui.dev 的高性能 交互基元，支持真实状态响应与微动效。
+- [beUI Ai Sidebar](https://beui.dev/components/agents/ai-sidebar) (beui.dev · block): 源自 beui.dev 的高性能 复合业务区块，支持真实状态响应与微动效。
+- [beUI Chat App](https://beui.dev/components/agents/chat-app) (beui.dev · block): 源自 beui.dev 的高性能 复合业务区块，支持真实状态响应与微动效。
+- [beUI Message Bubble](https://beui.dev/components/agents/message-bubble) (beui.dev · component): 源自 beui.dev 的高性能 交互基元，支持真实状态响应与微动效。
+- [beUI Message Scroller](https://beui.dev/components/agents/message-scroller) (beui.dev · component): 源自 beui.dev 的高性能 交互基元，支持真实状态响应与微动效。
+- [beUI Prompt Input](https://beui.dev/components/agents/prompt-input) (beui.dev · component): 源自 beui.dev 的高性能 交互基元，支持真实状态响应与微动效。
+- [beUI Streaming Response](https://beui.dev/components/agents/streaming-response) (beui.dev · component): 源自 beui.dev 的高性能 交互基元，支持真实状态响应与微动效。
+- [ui.shadcn.com Attachment](https://ui.shadcn.com/docs/components/attachment) (ui.shadcn.com · component): 源自 ui.shadcn.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [ui.shadcn.com Bubble](https://ui.shadcn.com/docs/components/bubble) (ui.shadcn.com · component): 源自 ui.shadcn.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [ui.shadcn.com Message Scroller](https://ui.shadcn.com/docs/components/message-scroller) (ui.shadcn.com · component): 源自 ui.shadcn.com 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [Terminal](https://magicui.design/docs/components/terminal) (magicui.design · component): 带标题栏的等宽终端窗口，逐字打印命令与输出，可用于安装步骤演示。
+- [Typing Animation](https://magicui.design/docs/components/typing-animation) (magicui.design · component): 逐字输入并逐字删除的循环打字机效果，带闪烁光标与可调速度。
+- [ReUI Attachment](https://reui.io/components/attachment) (ReUI · component): 源自 ReUI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [ReUI Bubble](https://reui.io/components/bubble) (ReUI · component): 源自 ReUI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [ReUI Message Scroller](https://reui.io/components/message-scroller) (ReUI · component): 源自 ReUI 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chain Of Thought](https://heroui.pro/docs/react/components/chain-of-thought) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat Attachment](https://heroui.pro/docs/react/components/chat-attachment) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat Conversation](https://heroui.pro/docs/react/components/chat-conversation) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat List View](https://heroui.pro/docs/react/components/chat-list-view) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat Loader](https://heroui.pro/docs/react/components/chat-loader) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat Message](https://heroui.pro/docs/react/components/chat-message) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat Message Actions](https://heroui.pro/docs/react/components/chat-message-actions) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat Source](https://heroui.pro/docs/react/components/chat-source) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Chat Tool](https://heroui.pro/docs/react/components/chat-tool) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Prompt Input](https://heroui.pro/docs/react/components/prompt-input) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。
+- [HeroUI Pro Prompt Suggestion](https://heroui.pro/docs/react/components/prompt-suggestion) (HeroUI Pro · component): 源自 HeroUI Pro 的高质量 前端交互组件，已完成代码适配并支持原地交互预览。

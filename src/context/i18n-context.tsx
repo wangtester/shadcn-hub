@@ -63,11 +63,12 @@ const translations: Record<Locale, Record<string, string>> = {
     "search.groupStyles": "Design Styles & Norms",
 
     // Home Page
-    "home.badge": "Live component index · zero page jumps",
-    "home.title": "Every shadcn ecosystem component, on one screen.",
-    "home.desc": "UI libraries and their components, rendered live in place. Compare them side by side, inspect the code, and open the original source.",
+    "home.badge": "51 libraries · 1-click AI Prompt & UI-SPEC.md export",
+    "home.title": "Every shadcn ecosystem component, ready for your AI.",
+    "home.desc": "3,064 live components across 51 shadcn libraries, rendered in place. Compare them side by side, pick a design style, and export directly to Cursor, Claude Code, or v0.",
     "home.ctaGallery": "Browse the gallery",
-    "home.ctaOfficial": "Official 64 components",
+    "home.ctaAi": "AI & Agent UI",
+    "home.ctaOfficial": "Official 64",
     "home.tabAll": "All",
     "home.tabMotion": "Motion & Interactivity",
     "home.tabSystem": "Blocks & Systems",
@@ -235,10 +236,11 @@ const translations: Record<Locale, Record<string, string>> = {
     "search.groupStyles": "设计流派与规范",
 
     // Home Page
-    "home.badge": "实时组件索引 · 零二级跳转",
-    "home.title": "把整个 shadcn 生态，放进一个页面。",
-    "home.desc": "各 UI 库及其组件都在原地真实渲染。可并排对比、查看源码，并直达原站。",
+    "home.badge": "51 个生态库 · 一键复制 AI Prompt 与 UI-SPEC.md",
+    "home.title": "把整个 shadcn 生态，做成 AI 编程的审美外挂。",
+    "home.desc": "收录 51 个主流生态库、3,064 个原地实机渲染组件。并排对比交互、选定设计风格，一键导出给 Cursor / Claude Code / v0。",
     "home.ctaGallery": "进入全景画廊",
+    "home.ctaAi": "AI / Agent 专区",
     "home.ctaOfficial": "官方 64 组件",
     "home.tabAll": "全部",
     "home.tabMotion": "动效与交互",

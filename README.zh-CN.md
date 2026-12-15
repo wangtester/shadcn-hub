@@ -1,8 +1,8 @@
 <div align="center">
 
 # 🌌 shadcn-hub
-### shadcn 生态组件与区块画廊
-**A Panoramic Component Workbench & Cross-Ecosystem Benchmark for shadcn/ui**
+### shadcn 生态全景画廊 & AI 编程审美外挂
+**收录 51 个主流 shadcn 生态库、3,064 个原地实机渲染组件 —— 支持一键复制结构化 AI Prompt、导出 `UI-SPEC.md` 与 `llms.txt`，直连 Cursor / Claude Code / v0 / Windsurf。**
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
@@ -19,8 +19,8 @@
 </p>
 
 <p align="center">
-  <b>一站式聚合收录 shadcn/ui 官方全量 64 款基础组件 + 11 大顶尖社区扩展库与 24+ 款前端设计师常备工具箱</b><br/>
-  杜绝虚标，全部组件 100% 实机渲染、真实可交互、零编译报错，专为企业级设计系统选型与高效开发打造。
+  <b>告别千篇一律的 AI 紫蓝渐变：51 大生态库 · 3,064 个实机组件 · 303 个 AI/Agent UI 原语 · 24+ 设计师百宝箱</b><br/>
+  100% 原地实时交互渲染，支持一键复制 AI Prompt、收藏夹打包导出 <code>UI-SPEC.md</code>，并提供标准 <code>llms.txt</code> 与 JSON 索引。
 </p>
 
 <!-- 12 大生态直达标牌与 SEO 关键词直显 -->
@@ -88,6 +88,19 @@
 **`shadcn-hub`** 彻底解决了这一切 —— 它将 **shadcn/ui 官方全量 64 款组件**、**11 大衍生生态** 以及 **24+ 款专业前端设计师百宝箱** 统一收录并全部实机运行在一个项目中，提供**双层全景导航、全局 Cmd+K 搜索、全实装真实代码、严格 1:1 数量对齐**的一站式画廊。
 
 > 🌐 **English Overview**: *shadcn-hub is an all-in-one panoramic workbench and cross-ecosystem benchmark for shadcn/ui. It collects the official 64 core components alongside 11 curated derivative libraries (Magic UI, Aceternity UI, BoardUI, ShadcnStore, Refero Styles, HeroUI Pro, beUI, RareUI, Transitions.dev, BeautifulUI, ShadcnSpace) and a curated Designer Toolbox with 100% interactive running code, dual navigation, and global Cmd+K search built on Next.js 16, Tailwind CSS v4, and @base-ui/react.*
+
+---
+
+## 🤖 为 AI 开发者打造（Cursor · Claude Code · v0 · Windsurf）
+
+- **一键复制 `AI Prompt`**：在 `/gallery` 和所有 51 个生态站点卡片上，直接点击 `AI Prompt` 即可复制包含组件来源、交互语义、Tailwind v4 暗亮色规范与 Anti-Slop 约束的结构化提示词。
+- **收藏夹 + 9 大设计风格 → 导出 `UI-SPEC.md`**：勾选心仪组件并选定视觉方向（Linear / Vercel Geist / Apple / Stripe / Supabase / Raycast / Notion / Perplexity / 新粗野主义），一键复制或下载完整的 `UI-SPEC.md` 丢进项目根目录给 Agent 执行。
+- **AI / Agent 专属场景过滤 (`/gallery?scene=ai`)**：一键筛选出 **303 个 AI 原生组件**（思维链、对话气泡、HITL 人机审批卡、Token 监控、流体光晕球、打字机流式输出等）。
+- **可分享的 UI 配方链接 & 开箱配方**：在 `/gallery` 点击 **分享配方** 生成包含收藏组件 + 视觉风格的 URL（`?stack=...&style=linear`），并内置 Perplexity AI 搜索、Linear 智能体控制台、SaaS 官网发布页 3 套开箱即用配方。
+- **零依赖 MCP Server ([`mcp/`](mcp/README.md))**：通过 `npx -y shadcn-hub-mcp`（或本地 `node mcp/bin/shadcn-hub-mcp.mjs`）直接接入 Cursor / Claude Code / Windsurf，在 IDE 内搜索全站 3,064 个组件并直接生成 `UI-SPEC.md`。
+- **AI Agent 原生可读端点**（构建时通过 `npm run gen:ai` 自动生成）：
+  - [`/llms.txt`](https://wangtester.github.io/shadcn-hub/llms.txt) — 标准 `llmstxt.org` 格式索引
+  - [`/registry-index.json`](https://wangtester.github.io/shadcn-hub/registry-index.json) — 51 个库、3,064 个条目的完整结构化 JSON 索引
 
 ---
 

@@ -15,9 +15,20 @@ import {
   Gem,
   Layers,
   Grid,
+  Sparkles,
+  FileText,
+  Copy,
+  Check,
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 import { REGISTRY_DATA, SITES_METADATA } from "@/data/components-registry";
+import {
+  copyToClipboard,
+  getDesignStyle,
+  isAiAgentItem,
+  STARTER_RECIPES,
+  type DesignStyleId,
+} from "@/lib/ai-prompt";
 
 interface SiteCard {
   id: string;
@@ -531,6 +542,7 @@ const allSites: SiteCard[] = [...curatedSites, ...autoSites];
 
 const TOTAL_ITEMS = REGISTRY_DATA.length;
 const TOTAL_SITES = allSites.length;
+const TOTAL_AI_ITEMS = REGISTRY_DATA.filter((item) => isAiAgentItem(item)).length;
 
 // 行尾的计数标签若与分类文案重复（如「Motion Components / 50+ Motion」），就不再重复显示
 function badgeAddsInfo(category: string, badge: string) {
@@ -542,72 +554,174 @@ function badgeAddsInfo(category: string, badge: string) {
     .some((word) => cat.includes(word));
 }
 
-const SPECIMEN_BARS = [38, 54, 44, 66, 58, 78, 62, 90, 72];
+const SPECIMEN_STYLES: {
+  id: DesignStyleId;
+  label: string;
+  radius: string;
+  ctaClass: string;
+  surfaceTint: string;
+  dotColor: string;
+}[] = [
+  {
+    id: "linear",
+    label: "Linear",
+    radius: "rounded-lg",
+    ctaClass: "bg-foreground text-background",
+    surfaceTint: "bg-card",
+    dotColor: "#6366f1",
+  },
+  {
+    id: "geist",
+    label: "Geist",
+    radius: "rounded-md",
+    ctaClass: "bg-foreground text-background",
+    surfaceTint: "bg-card",
+    dotColor: "#18181b",
+  },
+  {
+    id: "apple",
+    label: "Apple",
+    radius: "rounded-2xl",
+    ctaClass: "bg-foreground text-background shadow-sm",
+    surfaceTint: "bg-muted/30",
+    dotColor: "#0ea5e9",
+  },
+  {
+    id: "perplexity",
+    label: "Perplexity",
+    radius: "rounded-xl",
+    ctaClass: "bg-[#20808D] text-white",
+    surfaceTint: "bg-card",
+    dotColor: "#20808D",
+  },
+];
 
 function Specimen() {
+  const { isEn } = useI18n();
+  const [activeStyle, setActiveStyle] = useState<DesignStyleId>("linear");
+  const [copied, setCopied] = useState(false);
+
+  const visual = SPECIMEN_STYLES.find((s) => s.id === activeStyle) ?? SPECIMEN_STYLES[0];
+  const preset = getDesignStyle(activeStyle);
+  const starterRecipe = STARTER_RECIPES[0];
+
+  const handleCopyDemoPrompt = async () => {
+    const prompt = [
+      `# UI Style Direction: ${preset.label}`,
+      "",
+      preset.summary,
+      "",
+      ...preset.tokens.map((t) => `- ${t}`),
+      "",
+      `Reference workbench: https://wangtester.github.io/shadcn-hub/gallery?style=${preset.id}`,
+    ].join("\n");
+    const ok = await copyToClipboard(prompt);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-card dark:border-white/10">
       <div className="flex items-center justify-between border-b border-black/[0.08] px-4 py-2.5 dark:border-white/10">
-        <span className="font-mono text-[12px] text-muted-foreground">specimen.html</span>
-        <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          live
-        </span>
+        <span className="font-mono text-[12px] text-muted-foreground">UI-SPEC.md</span>
+        <div className="flex items-center gap-1">
+          {SPECIMEN_STYLES.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setActiveStyle(s.id)}
+              className={`cursor-pointer rounded-md px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                activeStyle === s.id
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-px bg-black/[0.08] dark:bg-white/10">
-        {/* Buttons */}
-        <div className="flex flex-col gap-4 bg-card p-6">
-          <span className="text-[12px] text-muted-foreground">Buttons</span>
+        {/* Interactive Style Preview */}
+        <div className={`flex flex-col gap-4 p-6 transition-colors ${visual.surfaceTint}`}>
+          <div className="flex items-center justify-between">
+            <span className="text-[12px] text-muted-foreground">
+              {isEn ? "Style Preview" : "风格实景"}
+            </span>
+            <span
+              className="h-2 w-2 rounded-full transition-colors"
+              style={{ background: visual.dotColor }}
+            />
+          </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-[13px] font-medium text-background">
-              Install
-            </span>
-            <span className="inline-flex h-8 items-center rounded-lg border border-black/10 px-3 text-[13px] font-medium dark:border-white/15">
-              Copy
-            </span>
-            <span className="inline-flex h-8 items-center gap-1 px-1 text-[13px] font-medium text-muted-foreground">
-              Docs
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </span>
+            <Link
+              href={`/gallery?style=${activeStyle}`}
+              className={`inline-flex h-8 items-center px-3 text-[13px] font-medium transition-all ${visual.radius} ${visual.ctaClass}`}
+            >
+              {isEn ? "Open Style" : "应用风格"}
+            </Link>
+            <button
+              type="button"
+              onClick={handleCopyDemoPrompt}
+              className={`inline-flex h-8 cursor-pointer items-center gap-1.5 border border-black/10 px-2.5 text-[12px] font-medium transition-all hover:border-foreground/30 dark:border-white/15 ${visual.radius}`}
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3 w-3 text-emerald-500" />
+                  <span>{isEn ? "Copied" : "已复制"}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3 w-3" />
+                  <span>Prompt</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Field */}
-        <div className="flex flex-col gap-4 bg-card p-6">
-          <span className="text-[12px] text-muted-foreground">Field</span>
-          <div className="flex h-9 items-center justify-between rounded-lg border border-black/10 px-3 dark:border-white/15">
-            <span className="truncate font-mono text-[12px] text-muted-foreground">acme/dashboard</span>
-            <span className="ml-2 shrink-0 rounded border border-black/10 px-1 font-mono text-[11px] text-muted-foreground dark:border-white/15">
-              ⌘K
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-[12px] text-muted-foreground">
-            <span>Type any component</span>
-            <span className="flex h-4 w-7 items-center rounded-full bg-foreground/15 p-0.5">
-              <span className="ml-auto h-3 w-3 rounded-full bg-foreground" />
-            </span>
+        {/* AI Context Snippet */}
+        <div className="flex flex-col gap-3 bg-card p-6">
+          <span className="text-[12px] text-muted-foreground">
+            {isEn ? "Export to Agent" : "导出至 Agent"}
+          </span>
+          <div className="rounded-lg border border-black/10 bg-muted/40 p-2.5 font-mono text-[11px] leading-[1.55] text-muted-foreground dark:border-white/10">
+            <div className="truncate text-foreground">## {preset.label}</div>
+            <div className="mt-0.5 line-clamp-2">{preset.summary}</div>
           </div>
         </div>
 
-        {/* Chart */}
-        <div className="flex flex-col gap-4 bg-card p-6">
+        {/* Starter AI Recipe */}
+        <div className="flex flex-col justify-between gap-3 bg-card p-6">
           <div className="flex items-baseline justify-between">
-            <span className="text-[12px] text-muted-foreground">Renders / day</span>
-            <span className="font-mono text-[13px] tabular-nums">12,480</span>
+            <span className="text-[12px] text-muted-foreground">
+              {isEn ? "Starter Recipe" : "开箱配方"}
+            </span>
+            <span className="font-mono text-[11px] text-muted-foreground">
+              {starterRecipe.itemIds.length} items
+            </span>
           </div>
-          <div className="flex h-[120px] items-end gap-1.5">
-            {SPECIMEN_BARS.map((h, i) => (
-              <span
-                key={i}
-                style={{ height: `${h}%` }}
-                className="w-full rounded-sm bg-foreground/80 last:bg-foreground"
-              />
-            ))}
+          <div>
+            <p className="text-[13px] font-medium text-foreground">
+              {isEn ? starterRecipe.label : starterRecipe.labelZh}
+            </p>
+            <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+              Prompt · Stream · Citations · Orb
+            </p>
           </div>
+          <Link
+            href={`/gallery?stack=${starterRecipe.itemIds.join(",")}&style=${starterRecipe.styleId}`}
+            className="inline-flex items-center gap-1 font-mono text-[12px] text-foreground transition-opacity hover:opacity-75"
+          >
+            <span>{isEn ? "Load stack" : "加载配方"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
-        {/* Counts */}
+        {/* Live Counts */}
         <div className="flex flex-col gap-4 bg-card p-6">
           <span className="text-[12px] text-muted-foreground">Index</span>
           <dl className="space-y-2">
@@ -622,8 +736,8 @@ function Specimen() {
               </dd>
             </div>
             <div className="flex items-baseline justify-between">
-              <dt className="text-[12px] text-muted-foreground">Page jumps</dt>
-              <dd className="font-mono text-[13px] tabular-nums">0</dd>
+              <dt className="text-[12px] text-muted-foreground">AI &amp; Agent UI</dt>
+              <dd className="font-mono text-[13px] tabular-nums">{TOTAL_AI_ITEMS}</dd>
             </div>
           </dl>
         </div>
@@ -668,7 +782,7 @@ export default function HomeHubPage() {
                 {t("home.desc")}
               </p>
 
-              <div className="m-enter mt-9 flex flex-col gap-3 sm:flex-row sm:items-center [animation-delay:180ms]">
+              <div className="m-enter mt-9 flex flex-wrap items-center gap-3 [animation-delay:180ms]">
                 <Link
                   href="/gallery"
                   className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-[15px] font-medium text-background transition-colors hover:bg-foreground/90 active:translate-y-px"
@@ -677,12 +791,42 @@ export default function HomeHubPage() {
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
+                  href="/gallery?scene=ai"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-black/10 px-4 text-[15px] font-medium transition-colors hover:border-black/25 hover:bg-muted/60 active:translate-y-px dark:border-white/15 dark:hover:border-white/30"
+                >
+                  <Sparkles className="h-4 w-4" />
+                  <span>{t("home.ctaAi")}</span>
+                </Link>
+                <Link
                   href="/shadcn"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-black/10 px-5 text-[15px] font-medium transition-colors hover:border-black/25 hover:bg-muted/60 active:translate-y-px dark:border-white/15 dark:hover:border-white/30"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-black/10 px-4 text-[14px] font-medium text-muted-foreground transition-colors hover:border-black/25 hover:text-foreground active:translate-y-px dark:border-white/15 dark:hover:border-white/30"
                 >
                   <Box className="h-4 w-4" />
                   <span>{t("home.ctaOfficial")}</span>
                 </Link>
+              </div>
+
+              <div className="m-enter mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[12px] text-muted-foreground [animation-delay:210ms]">
+                <a
+                  href="./llms.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>llms.txt</span>
+                </a>
+                <span aria-hidden className="text-muted-foreground/30">·</span>
+                <a
+                  href="./registry-index.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-foreground"
+                >
+                  registry-index.json
+                </a>
+                <span aria-hidden className="text-muted-foreground/30">·</span>
+                <span>Cursor · Claude Code · v0</span>
               </div>
 
               <dl className="m-enter mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-black/[0.08] pt-6 [animation-delay:240ms] dark:border-white/10">
