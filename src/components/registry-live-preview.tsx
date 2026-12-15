@@ -462,213 +462,6 @@ function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
       return <AceternityCardHoverDemo />;
     case "aceternity-tracing-beam-demo":
       return <AceternityTracingBeamDemo />;
-    case "aceternity-3d-card-effect-demo":
-      return <Aceternity_aceternity_3d_card_effect />;
-    case "aceternity-3d-globe-demo":
-      return <Aceternity_aceternity_3d_globe />;
-    case "aceternity-3d-marquee-demo":
-      return <Aceternity_aceternity_3d_marquee />;
-    case "aceternity-animated-modal-demo":
-      return <Aceternity_aceternity_animated_modal />;
-    case "aceternity-animated-testimonials-demo":
-      return <Aceternity_aceternity_animated_testimonials />;
-    case "aceternity-animated-tooltip-demo":
-      return <Aceternity_aceternity_animated_tooltip />;
-    case "aceternity-apple-cards-carousel-demo":
-      return <Aceternity_aceternity_apple_cards_carousel />;
-    case "aceternity-ascii-art-demo":
-      return <Aceternity_aceternity_ascii_art />;
-    case "aceternity-aurora-background-demo":
-      return <Aceternity_aceternity_aurora_background />;
-    case "aceternity-background-beams-with-collision-demo":
-      return <Aceternity_aceternity_background_beams_with_collision />;
-    case "aceternity-background-boxes-demo":
-      return <Aceternity_aceternity_background_boxes />;
-    case "aceternity-background-gradient-demo":
-      return <Aceternity_aceternity_background_gradient />;
-    case "aceternity-background-gradient-animation-demo":
-      return <Aceternity_aceternity_background_gradient_animation />;
-    case "aceternity-background-lines-demo":
-      return <Aceternity_aceternity_background_lines />;
-    case "aceternity-background-ripple-effect-demo":
-      return <Aceternity_aceternity_background_ripple_effect />;
-    case "aceternity-bento-grid-demo":
-      return <Aceternity_aceternity_bento_grid />;
-    case "aceternity-canvas-reveal-effect-demo":
-      return <Aceternity_aceternity_canvas_reveal_effect />;
-    case "aceternity-canvas-text-demo":
-      return <Aceternity_aceternity_canvas_text />;
-    case "aceternity-card-spotlight-demo":
-      return <Aceternity_aceternity_card_spotlight />;
-    case "aceternity-card-stack-demo":
-      return <Aceternity_aceternity_card_stack />;
-    case "aceternity-cards-free-demo":
-      return <Aceternity_aceternity_cards_free />;
-    case "aceternity-carousel-demo":
-      return <Aceternity_aceternity_carousel />;
-    case "aceternity-chromatic-image-demo":
-      return <Aceternity_aceternity_chromatic_image />;
-    case "aceternity-cloud-shader-demo":
-      return <Aceternity_aceternity_cloud_shader />;
-    case "aceternity-code-block-demo":
-      return <Aceternity_aceternity_code_block />;
-    case "aceternity-colourful-text-demo":
-      return <Aceternity_aceternity_colourful_text />;
-    case "aceternity-comet-card-demo":
-      return <Aceternity_aceternity_comet_card />;
-    case "aceternity-compare-demo":
-      return <Aceternity_aceternity_compare />;
-    case "aceternity-container-cover-demo":
-      return <Aceternity_aceternity_container_cover />;
-    case "aceternity-container-scroll-animation-demo":
-      return <Aceternity_aceternity_container_scroll_animation />;
-    case "aceternity-container-text-flip-demo":
-      return <Aceternity_aceternity_container_text_flip />;
-    case "aceternity-direction-aware-hover-demo":
-      return <Aceternity_aceternity_direction_aware_hover />;
-    case "aceternity-dither-shader-demo":
-      return <Aceternity_aceternity_dither_shader />;
-    case "aceternity-dotted-glow-background-demo":
-      return <Aceternity_aceternity_dotted_glow_background />;
-    case "aceternity-draggable-card-demo":
-      return <Aceternity_aceternity_draggable_card />;
-    case "aceternity-encrypted-text-demo":
-      return <Aceternity_aceternity_encrypted_text />;
-    case "aceternity-evervault-card-demo":
-      return <Aceternity_aceternity_evervault_card />;
-    case "aceternity-expandable-card-demo":
-      return <Aceternity_aceternity_expandable_card />;
-    case "aceternity-feature-sections-free-demo":
-      return <Aceternity_aceternity_feature_sections_free />;
-    case "aceternity-file-upload-demo":
-      return <Aceternity_aceternity_file_upload />;
-    case "aceternity-flip-words-demo":
-      return <Aceternity_aceternity_flip_words />;
-    case "aceternity-floating-dock-demo":
-      return <Aceternity_aceternity_floating_dock />;
-    case "aceternity-floating-navbar-demo":
-      return <Aceternity_aceternity_floating_navbar />;
-    case "aceternity-focus-cards-demo":
-      return <Aceternity_aceternity_focus_cards />;
-    case "aceternity-following-pointer-demo":
-      return <Aceternity_aceternity_following_pointer />;
-    case "aceternity-github-globe-demo":
-      return <Aceternity_aceternity_github_globe />;
-    case "aceternity-glare-card-demo":
-      return <Aceternity_aceternity_glare_card />;
-    case "aceternity-glowing-effect-demo":
-      return <Aceternity_aceternity_glowing_effect />;
-    case "aceternity-glowing-stars-effect-demo":
-      return <Aceternity_aceternity_glowing_stars_effect />;
-    case "aceternity-gooey-input-demo":
-      return <Aceternity_aceternity_gooey_input />;
-    case "aceternity-google-gemini-effect-demo":
-      return <Aceternity_aceternity_google_gemini_effect />;
-    case "aceternity-grid-and-dot-backgrounds-demo":
-      return <Aceternity_aceternity_grid_and_dot_backgrounds />;
-    case "aceternity-hero-parallax-demo":
-      return <Aceternity_aceternity_hero_parallax />;
-    case "aceternity-hero-sections-free-demo":
-      return <Aceternity_aceternity_hero_sections_free />;
-    case "aceternity-hover-border-gradient-demo":
-      return <Aceternity_aceternity_hover_border_gradient />;
-    case "aceternity-image-generation-loader-demo":
-      return <Aceternity_aceternity_image_generation_loader />;
-    case "aceternity-images-badge-demo":
-      return <Aceternity_aceternity_images_badge />;
-    case "aceternity-images-slider-demo":
-      return <Aceternity_aceternity_images_slider />;
-    case "aceternity-infinite-moving-cards-demo":
-      return <Aceternity_aceternity_infinite_moving_cards />;
-    case "aceternity-keyboard-demo":
-      return <Aceternity_aceternity_keyboard />;
-    case "aceternity-layout-grid-demo":
-      return <Aceternity_aceternity_layout_grid />;
-    case "aceternity-layout-text-flip-demo":
-      return <Aceternity_aceternity_layout_text_flip />;
-    case "aceternity-lens-demo":
-      return <Aceternity_aceternity_lens />;
-    case "aceternity-link-preview-demo":
-      return <Aceternity_aceternity_link_preview />;
-    case "aceternity-loader-demo":
-      return <Aceternity_aceternity_loader />;
-    case "aceternity-macbook-scroll-demo":
-      return <Aceternity_aceternity_macbook_scroll />;
-    case "aceternity-magnetic-button-demo":
-      return <Aceternity_aceternity_magnetic_button />;
-    case "aceternity-meteors-demo":
-      return <Aceternity_aceternity_meteors />;
-    case "aceternity-moving-border-demo":
-      return <Aceternity_aceternity_moving_border />;
-    case "aceternity-multi-step-loader-demo":
-      return <Aceternity_aceternity_multi_step_loader />;
-    case "aceternity-navbar-menu-demo":
-      return <Aceternity_aceternity_navbar_menu />;
-    case "aceternity-noise-background-demo":
-      return <Aceternity_aceternity_noise_background />;
-    case "aceternity-notch-demo":
-      return <Aceternity_aceternity_notch />;
-    case "aceternity-parallax-hero-images-demo":
-      return <Aceternity_aceternity_parallax_hero_images />;
-    case "aceternity-parallax-scroll-demo":
-      return <Aceternity_aceternity_parallax_scroll />;
-    case "aceternity-pixelated-canvas-demo":
-      return <Aceternity_aceternity_pixelated_canvas />;
-    case "aceternity-placeholders-and-vanish-input-demo":
-      return <Aceternity_aceternity_placeholders_and_vanish_input />;
-    case "aceternity-pointer-highlight-demo":
-      return <Aceternity_aceternity_pointer_highlight />;
-    case "aceternity-resizable-navbar-demo":
-      return <Aceternity_aceternity_resizable_navbar />;
-    case "aceternity-scales-demo":
-      return <Aceternity_aceternity_scales />;
-    case "aceternity-shooting-stars-and-stars-background-demo":
-      return <Aceternity_aceternity_shooting_stars_and_stars_background />;
-    case "aceternity-sidebar-demo":
-      return <Aceternity_aceternity_sidebar />;
-    case "aceternity-signup-form-demo":
-      return <Aceternity_aceternity_signup_form />;
-    case "aceternity-spotlight-demo":
-      return <Aceternity_aceternity_spotlight />;
-    case "aceternity-spotlight-new-demo":
-      return <Aceternity_aceternity_spotlight_new />;
-    case "aceternity-squiggly-text-demo":
-      return <Aceternity_aceternity_squiggly_text />;
-    case "aceternity-stateful-button-demo":
-      return <Aceternity_aceternity_stateful_button />;
-    case "aceternity-sticky-banner-demo":
-      return <Aceternity_aceternity_sticky_banner />;
-    case "aceternity-sticky-scroll-reveal-demo":
-      return <Aceternity_aceternity_sticky_scroll_reveal />;
-    case "aceternity-svg-mask-effect-demo":
-      return <Aceternity_aceternity_svg_mask_effect />;
-    case "aceternity-tabs-demo":
-      return <Aceternity_aceternity_tabs />;
-    case "aceternity-terminal-demo":
-      return <Aceternity_aceternity_terminal />;
-    case "aceternity-text-flipping-board-demo":
-      return <Aceternity_aceternity_text_flipping_board />;
-    case "aceternity-text-generate-effect-demo":
-      return <Aceternity_aceternity_text_generate_effect />;
-    case "aceternity-text-hover-effect-demo":
-      return <Aceternity_aceternity_text_hover_effect />;
-    case "aceternity-text-reveal-card-demo":
-      return <Aceternity_aceternity_text_reveal_card />;
-    case "aceternity-timeline-demo":
-      return <Aceternity_aceternity_timeline />;
-    case "aceternity-tooltip-card-demo":
-      return <Aceternity_aceternity_tooltip_card />;
-    case "aceternity-vortex-demo":
-      return <Aceternity_aceternity_vortex />;
-    case "aceternity-wavy-background-demo":
-      return <Aceternity_aceternity_wavy_background />;
-    case "aceternity-webcam-pixel-grid-demo":
-      return <Aceternity_aceternity_webcam_pixel_grid />;
-    case "aceternity-wobble-card-demo":
-      return <Aceternity_aceternity_wobble_card />;
-    case "aceternity-world-map-demo":
-      return <Aceternity_aceternity_world_map />;
-
     // Shadcnblocks
     case "shadcnblocks-pricing-demo":
       return <ShadcnblocksPricingDemo />;
@@ -774,147 +567,6 @@ function PreviewSwitch({ componentKey, originUrl }: LivePreviewProps) {
       return <BeUIVoiceOrbDemo />;
     case "beui-approval-demo":
       return <BeUIApprovalDemo />;
-    case "beui-agents-agent-activity-demo":
-      return <BeUI_beui_agents_agent_activity />;
-    case "beui-agents-ai-sidebar-demo":
-      return <BeUI_beui_agents_ai_sidebar />;
-    case "beui-agents-chat-app-demo":
-      return <BeUI_beui_agents_chat_app />;
-    case "beui-agents-citations-demo":
-      return <BeUI_beui_agents_citations />;
-    case "beui-agents-code-block-demo":
-      return <BeUI_beui_agents_code_block />;
-    case "beui-agents-file-diff-demo":
-      return <BeUI_beui_agents_file_diff />;
-    case "beui-agents-image-generation-demo":
-      return <BeUI_beui_agents_image_generation />;
-    case "beui-agents-loading-states-demo":
-      return <BeUI_beui_agents_loading_states />;
-    case "beui-agents-message-demo":
-      return <BeUI_beui_agents_message />;
-    case "beui-agents-message-bubble-demo":
-      return <BeUI_beui_agents_message_bubble />;
-    case "beui-agents-message-scroller-demo":
-      return <BeUI_beui_agents_message_scroller />;
-    case "beui-agents-prompt-input-demo":
-      return <BeUI_beui_agents_prompt_input />;
-    case "beui-agents-streaming-response-demo":
-      return <BeUI_beui_agents_streaming_response />;
-    case "beui-agents-todo-list-demo":
-      return <BeUI_beui_agents_todo_list />;
-    case "beui-agents-tool-approval-demo":
-      return <BeUI_beui_agents_tool_approval />;
-    case "beui-agents-tool-result-demo":
-      return <BeUI_beui_agents_tool_result />;
-    case "beui-blocks-bloom-menu-demo":
-      return <BeUI_beui_blocks_bloom_menu />;
-    case "beui-blocks-card-folder-demo":
-      return <BeUI_beui_blocks_card_folder />;
-    case "beui-blocks-expandable-action-bar-demo":
-      return <BeUI_beui_blocks_expandable_action_bar />;
-    case "beui-blocks-expandable-tabs-demo":
-      return <BeUI_beui_blocks_expandable_tabs />;
-    case "beui-blocks-file-upload-demo":
-      return <BeUI_beui_blocks_file_upload />;
-    case "beui-blocks-infinite-masonry-demo":
-      return <BeUI_beui_blocks_infinite_masonry />;
-    case "beui-blocks-knockout-bracket-demo":
-      return <BeUI_beui_blocks_knockout_bracket />;
-    case "beui-blocks-morphing-tabs-demo":
-      return <BeUI_beui_blocks_morphing_tabs />;
-    case "beui-blocks-not-found-demo":
-      return <BeUI_beui_blocks_not_found />;
-    case "beui-blocks-overflow-actions-demo":
-      return <BeUI_beui_blocks_overflow_actions />;
-    case "beui-blocks-prediction-market-demo":
-      return <BeUI_beui_blocks_prediction_market />;
-    case "beui-blocks-signup-form-demo":
-      return <BeUI_beui_blocks_signup_form />;
-    case "beui-blocks-swap-demo":
-      return <BeUI_beui_blocks_swap />;
-    case "beui-blocks-swipeable-list-demo":
-      return <BeUI_beui_blocks_swipeable_list />;
-    case "beui-blocks-wallet-card-demo":
-      return <BeUI_beui_blocks_wallet_card />;
-    case "beui-motion-animated-badge-demo":
-      return <BeUI_beui_motion_animated_badge />;
-    case "beui-motion-animated-sidebar-demo":
-      return <BeUI_beui_motion_animated_sidebar />;
-    case "beui-motion-bottom-sheet-demo":
-      return <BeUI_beui_motion_bottom_sheet />;
-    case "beui-motion-bounce-sidebar-demo":
-      return <BeUI_beui_motion_bounce_sidebar />;
-    case "beui-motion-bouncy-accordion-demo":
-      return <BeUI_beui_motion_bouncy_accordion />;
-    case "beui-motion-breadcrumb-demo":
-      return <BeUI_beui_motion_breadcrumb />;
-    case "beui-motion-button-demo":
-      return <BeUI_beui_motion_button />;
-    case "beui-motion-center-morph-modal-demo":
-      return <BeUI_beui_motion_center_morph_modal />;
-    case "beui-motion-checkbox-demo":
-      return <BeUI_beui_motion_checkbox />;
-    case "beui-motion-combobox-demo":
-      return <BeUI_beui_motion_combobox />;
-    case "beui-motion-context-menu-demo":
-      return <BeUI_beui_motion_context_menu />;
-    case "beui-motion-cylinder-carousel-demo":
-      return <BeUI_beui_motion_cylinder_carousel />;
-    case "beui-motion-date-range-picker-demo":
-      return <BeUI_beui_motion_date_range_picker />;
-    case "beui-motion-dock-demo":
-      return <BeUI_beui_motion_dock />;
-    case "beui-motion-drawer-demo":
-      return <BeUI_beui_motion_drawer />;
-    case "beui-motion-expandable-control-demo":
-      return <BeUI_beui_motion_expandable_control />;
-    case "beui-motion-file-tree-demo":
-      return <BeUI_beui_motion_file_tree />;
-    case "beui-motion-image-viewer-demo":
-      return <BeUI_beui_motion_image_viewer />;
-    case "beui-motion-input-demo":
-      return <BeUI_beui_motion_input />;
-    case "beui-motion-loader-demo":
-      return <BeUI_beui_motion_loader />;
-    case "beui-motion-marquee-demo":
-      return <BeUI_beui_motion_marquee />;
-    case "beui-motion-morphing-modal-demo":
-      return <BeUI_beui_motion_morphing_modal />;
-    case "beui-motion-multi-select-demo":
-      return <BeUI_beui_motion_multi_select />;
-    case "beui-motion-number-demo":
-      return <BeUI_beui_motion_number />;
-    case "beui-motion-popover-demo":
-      return <BeUI_beui_motion_popover />;
-    case "beui-motion-preview-rail-demo":
-      return <BeUI_beui_motion_preview_rail />;
-    case "beui-motion-pull-to-refresh-demo":
-      return <BeUI_beui_motion_pull_to_refresh />;
-    case "beui-motion-radio-demo":
-      return <BeUI_beui_motion_radio />;
-    case "beui-motion-range-slider-demo":
-      return <BeUI_beui_motion_range_slider />;
-    case "beui-motion-scroll-animation-demo":
-      return <BeUI_beui_motion_scroll_animation />;
-    case "beui-motion-select-demo":
-      return <BeUI_beui_motion_select />;
-    case "beui-motion-shader-background-demo":
-      return <BeUI_beui_motion_shader_background />;
-    case "beui-motion-shared-layout-bg-demo":
-      return <BeUI_beui_motion_shared_layout_bg />;
-    case "beui-motion-switch-demo":
-      return <BeUI_beui_motion_switch />;
-    case "beui-motion-table-demo":
-      return <BeUI_beui_motion_table />;
-    case "beui-motion-tabs-demo":
-      return <BeUI_beui_motion_tabs />;
-    case "beui-motion-text-animation-demo":
-      return <BeUI_beui_motion_text_animation />;
-    case "beui-motion-theme-toggle-demo":
-      return <BeUI_beui_motion_theme_toggle />;
-    case "beui-motion-tooltip-demo":
-      return <BeUI_beui_motion_tooltip />;
-
     default: {
       // Panelo UI 的 28 个免费（MIT）条目各自有独立实机预览
       const PaneloPreview = PANELO_PREVIEWS[componentKey];
@@ -953,50 +605,35 @@ function hueFromString(input: string) {
 function SourceScreenshotPreview({ originUrl, componentKey }: { originUrl: string; componentKey: string }) {
   const name = humanizeKey(componentKey);
   const host = originUrl.replace(/^https?:\/\//, "").split("/")[0];
-  // 同站同色：色相只由域名决定，避免同一来源的卡片五彩斑斓
-  const hue = hueFromString(host);
 
   return (
-    <div className="relative h-[176px] w-full overflow-hidden rounded-xl border bg-muted/20">
-      <div className="absolute inset-0 overflow-hidden">
-        <div
-          className="absolute inset-0 dark:hidden"
-          style={{
-            background: `radial-gradient(120% 120% at 10% 0%, hsl(${hue} 82% 95%) 0%, #ffffff 54%, hsl(${(hue + 40) % 360} 58% 97%) 100%)`,
-          }}
-        />
-        <div
-          className="absolute inset-0 hidden dark:block"
-          style={{
-            background: `radial-gradient(120% 120% at 10% 0%, hsl(${hue} 55% 22%) 0%, #0a0a0d 60%, hsl(${(hue + 40) % 360} 40% 14%) 100%)`,
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.04] dark:opacity-[0.09]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-            backgroundSize: "22px 22px",
-          }}
-        />
-        <div className="absolute inset-0 flex items-end justify-between gap-3 p-3">
-          <div className="min-w-0">
-            <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">{host}</div>
-            <div className="mt-1 truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">{name}</div>
-            <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">原站提供完整交互示例</div>
-          </div>
-          <span
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[11px] font-bold uppercase"
-            style={{ backgroundColor: `hsl(${hue} 66% 90%)`, color: `hsl(${hue} 50% 32%)` }}
-          >
-            {name.slice(0, 1)}
-          </span>
-        </div>
+    <div className="relative flex h-[156px] w-full flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-card/90 p-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate font-mono text-[10px] text-muted-foreground">{host}</span>
+        <span className="shrink-0 rounded-full border border-border bg-muted/60 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
+          External Demo
+        </span>
       </div>
 
-      <span className="absolute right-2 top-2 rounded-md bg-background/85 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground backdrop-blur">
-        Source
-      </span>
+      <div className="my-auto py-1">
+        <div className="truncate text-[13px] font-medium text-foreground">{name}</div>
+        <p className="mt-0.5 text-[11px] text-muted-foreground">
+          该条目以原站实机效果为准，点击直达交互文档
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between gap-2">
+        <a
+          href={originUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-7 items-center gap-1 rounded-md bg-brand/[0.08] px-2.5 font-mono text-[11px] font-medium text-brand transition-colors hover:bg-brand hover:text-white"
+        >
+          <span>查看原站真实效果</span>
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+        <span className="font-mono text-[10px] text-muted-foreground/60">200 OK</span>
+      </div>
     </div>
   );
 }

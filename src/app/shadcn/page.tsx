@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Box } from "lucide-react";
+import { ArrowUpRight, Box } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 
 const categories = [
@@ -86,10 +86,21 @@ export default function ShadcnOverviewPage() {
 
   return (
     <div className="space-y-14">
-      <div className="space-y-4 border-b border-black/[0.08] pb-8 dark:border-white/10">
-        <h1 className="text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.03em] text-foreground">
-          {isEn ? "shadcn/ui Official Component Matrix" : "shadcn/ui 官方全量组件体系"}
-        </h1>
+      <div className="space-y-4 border-b border-border pb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.03em] text-foreground">
+            {isEn ? "shadcn/ui Official Component Matrix" : "shadcn/ui 官方全量组件体系"}
+          </h1>
+          <a
+            href="https://ui.shadcn.com/docs/components"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 font-mono text-[12px] text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand"
+          >
+            <span>{isEn ? "Visit ui.shadcn.com" : "访问 ui.shadcn.com 官网"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
         <p className="max-w-2xl text-[16px] leading-[1.6] text-muted-foreground">
           {isEn
             ? "All 64 official core and composite components, implemented and rendered in place. Pick a category below, or use the sidebar to browse them one by one."

@@ -8,6 +8,7 @@ import {
   RegistryItem,
   ResourceCategory,
 } from "@/data/components-registry";
+import { hasRealLivePreview } from "@/data/live-preview-keys";
 import { RegistryLivePreview } from "@/components/registry-live-preview";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,10 +49,16 @@ export function SitePageTemplate({
 
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
+  const [liveOnly, setLiveOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(72);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [replayCounts, setReplayCounts] = useState<Record<string, number>>({});
   const favorites = useFavorites();
+
+  const liveCountInSite = useMemo(
+    () => items.filter((i) => hasRealLivePreview(i.componentKey)).length,
+    [items]
+  );
 
   const replayCard = (id: string) => {
     setReplayCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
@@ -66,7 +73,10 @@ export function SitePageTemplate({
   };
 
   const filteredItems = useMemo(() => {
-    return items.filter((item) => {
+    const matched = items.filter((item) => {
+      if (liveOnly && !hasRealLivePreview(item.componentKey)) {
+        return false;
+      }
       if (categoryFilter !== "all" && item.category !== categoryFilter) {
         return false;
       }
@@ -80,7 +90,12 @@ export function SitePageTemplate({
       }
       return true;
     });
-  }, [items, categoryFilter, search]);
+    return [...matched].sort(
+      (a, b) =>
+        (hasRealLivePreview(b.componentKey) ? 1 : 0) -
+        (hasRealLivePreview(a.componentKey) ? 1 : 0)
+    );
+  }, [items, categoryFilter, search, liveOnly]);
 
   // 筛选变化后回到第一批，避免停在空白的尾部
   useEffect(() => {
@@ -198,7 +213,7 @@ export function SitePageTemplate({
             )}
           </div>
 
-          <div className="scrollbar-none flex gap-x-6 overflow-x-auto">
+          <div className="scrollbar-none flex items-center gap-x-5 overflow-x-auto">
             {[
               { id: "all", label: isEn ? "All" : "全部", count: categoryCounts.all },
               { id: "component", label: isEn ? "Components" : "组件", count: categoryCounts.component },
@@ -225,6 +240,22 @@ export function SitePageTemplate({
                 </button>
               );
             })}
+            {liveCountInSite > 0 && liveCountInSite < items.length && (
+              <button
+                type="button"
+                aria-pressed={liveOnly}
+                onClick={() => setLiveOnly((v) => !v)}
+                className={`mb-1.5 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] whitespace-nowrap transition-colors ${
+                  liveOnly
+                    ? "border-transparent bg-brand text-white"
+                    : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground"
+                }`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${liveOnly ? "bg-white" : "bg-emerald-500"}`} />
+                <span>{isEn ? "Live only" : "仅看实机"}</span>
+                <span className="opacity-75">{liveCountInSite}</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -258,6 +289,22 @@ export function SitePageTemplate({
               <div className="space-y-2.5 border-b border-border/70 p-4">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                    <span
+                      title={
+                        hasRealLivePreview(item.componentKey)
+                          ? isEn
+                            ? "Real interactive preview"
+                            : "实机交互组件"
+                          : isEn
+                            ? "External live demo"
+                            : "原站实机演示"
+                      }
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                        hasRealLivePreview(item.componentKey)
+                          ? "bg-emerald-500"
+                          : "bg-muted-foreground/35"
+                      }`}
+                    />
                     <span className="truncate">{item.siteName}</span>
                     <span aria-hidden className="text-muted-foreground/30">
                       /
