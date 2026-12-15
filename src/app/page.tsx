@@ -532,11 +532,21 @@ const allSites: SiteCard[] = [...curatedSites, ...autoSites];
 const TOTAL_ITEMS = REGISTRY_DATA.length;
 const TOTAL_SITES = allSites.length;
 
+// 行尾的计数标签若与分类文案重复（如「Motion Components / 50+ Motion」），就不再重复显示
+function badgeAddsInfo(category: string, badge: string) {
+  const cat = category.toLowerCase();
+  return !badge
+    .toLowerCase()
+    .split(/[^a-z0-9+]+/)
+    .filter((word) => word.length > 3)
+    .some((word) => cat.includes(word));
+}
+
 const SPECIMEN_BARS = [38, 54, 44, 66, 58, 78, 62, 90, 72];
 
 function Specimen() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-card dark:border-white/10">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-card dark:border-white/10">
       <div className="flex items-center justify-between border-b border-black/[0.08] px-4 py-2.5 dark:border-white/10">
         <span className="font-mono text-[12px] text-muted-foreground">specimen.html</span>
         <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
@@ -547,7 +557,7 @@ function Specimen() {
 
       <div className="grid grid-cols-2 gap-px bg-black/[0.08] dark:bg-white/10">
         {/* Buttons */}
-        <div className="flex flex-col gap-3 bg-card p-5">
+        <div className="flex flex-col gap-4 bg-card p-6">
           <span className="text-[12px] text-muted-foreground">Buttons</span>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-[13px] font-medium text-background">
@@ -564,7 +574,7 @@ function Specimen() {
         </div>
 
         {/* Field */}
-        <div className="flex flex-col gap-3 bg-card p-5">
+        <div className="flex flex-col gap-4 bg-card p-6">
           <span className="text-[12px] text-muted-foreground">Field</span>
           <div className="flex h-9 items-center justify-between rounded-lg border border-black/10 px-3 dark:border-white/15">
             <span className="truncate font-mono text-[12px] text-muted-foreground">acme/dashboard</span>
@@ -581,12 +591,12 @@ function Specimen() {
         </div>
 
         {/* Chart */}
-        <div className="flex flex-col gap-3 bg-card p-5">
+        <div className="flex flex-col gap-4 bg-card p-6">
           <div className="flex items-baseline justify-between">
             <span className="text-[12px] text-muted-foreground">Renders / day</span>
             <span className="font-mono text-[13px] tabular-nums">12,480</span>
           </div>
-          <div className="flex h-[72px] items-end gap-1.5">
+          <div className="flex h-[120px] items-end gap-1.5">
             {SPECIMEN_BARS.map((h, i) => (
               <span
                 key={i}
@@ -598,7 +608,7 @@ function Specimen() {
         </div>
 
         {/* Counts */}
-        <div className="flex flex-col justify-between gap-2 bg-card p-5">
+        <div className="flex flex-col gap-4 bg-card p-6">
           <span className="text-[12px] text-muted-foreground">Index</span>
           <dl className="space-y-2">
             <div className="flex items-baseline justify-between border-b border-black/[0.06] pb-1.5 dark:border-white/10">
@@ -642,15 +652,15 @@ export default function HomeHubPage() {
     <div className="w-full">
       {/* Hero */}
       <section className="border-b border-black/[0.07] dark:border-white/10">
-        <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
-          <div className="grid grid-cols-1 gap-12 pt-14 pb-16 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:pt-24 lg:pb-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
+          <div className="grid min-h-[calc(100svh_-_57px)] grid-cols-1 items-center gap-12 py-14 md:min-h-0 md:py-20 lg:min-h-[calc(100svh_-_57px)] lg:grid-cols-12 lg:gap-12 lg:py-16">
             <div className="flex flex-col justify-center lg:col-span-6">
               <p className="m-enter flex items-center gap-2 text-[13px] text-muted-foreground">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {t("home.badge")}
               </p>
 
-              <h1 className="m-enter mt-6 text-[clamp(2.25rem,4.2vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.04em] text-balance [animation-delay:60ms]">
+              <h1 className="m-enter mt-6 text-[clamp(2.25rem,3.4vw,3.75rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance [animation-delay:60ms]">
                 {t("home.title")}
               </h1>
 
@@ -689,7 +699,7 @@ export default function HomeHubPage() {
               </dl>
             </div>
 
-            <div className="m-enter flex items-center lg:col-span-6 [animation-delay:120ms]">
+            <div className="m-enter hidden w-full items-center lg:col-span-6 lg:flex [animation-delay:120ms]">
               <div className="w-full">
                 <Specimen />
               </div>
@@ -699,8 +709,8 @@ export default function HomeHubPage() {
       </section>
 
       {/* Directory */}
-      <section id="directory" className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
-        <div className="flex flex-col gap-6 pt-16 md:flex-row md:items-end md:justify-between md:pt-20">
+      <section id="directory" className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
+        <div className="flex flex-col gap-6 pt-16 lg:flex-row lg:items-end lg:justify-between md:pt-20">
           <div>
             <p className="text-[13px] text-muted-foreground">{t("home.directoryLabel")}</p>
             <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">
@@ -708,7 +718,7 @@ export default function HomeHubPage() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-6 overflow-x-auto pb-px">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-px">
             {tabs.map((tab) => {
               const active = filter === tab.key;
               return (
@@ -733,38 +743,46 @@ export default function HomeHubPage() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredSites.map((site) => (
+        <div className="mt-10 grid grid-cols-1 gap-x-10 sm:grid-cols-2 xl:grid-cols-3">
+          {filteredSites.map((site) => {
+            const categoryLabel = isEn ? site.categoryLabelEn : site.categoryLabel;
+            const badgeLabel = isEn ? site.badgeEn : site.badge;
+            return (
             <div
               key={site.id}
               className="group relative flex flex-col border-t border-black/[0.08] py-7 transition-colors hover:border-foreground/25 dark:border-white/10"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground">
-                    {site.icon}
-                  </span>
-                  <h3 className="truncate text-[17px] font-medium tracking-[-0.01em]">
-                    <Link
-                      href={site.url}
-                      className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
-                    >
-                      {isEn ? site.titleEn : site.title}
-                    </Link>
-                  </h3>
-                </div>
-                <span className="shrink-0 font-mono text-[12px] tabular-nums text-muted-foreground">
-                  {isEn ? site.badgeEn : site.badge}
+              <div className="flex items-start gap-2.5">
+                <span className="mt-1 shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground">
+                  {site.icon}
                 </span>
+                <h3 className="text-[17px] leading-[1.35] font-medium tracking-[-0.01em] text-pretty">
+                  <Link
+                    href={site.url}
+                    className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
+                  >
+                    {isEn ? site.titleEn : site.title}
+                  </Link>
+                </h3>
               </div>
 
-              <p className="mt-3 line-clamp-2 text-[15px] leading-[1.65] text-muted-foreground">
+              <p className="mt-3 line-clamp-2 text-[16px] leading-[1.6] text-muted-foreground">
                 {isEn ? site.descEn : site.desc}
               </p>
 
-              <div className="mt-auto flex items-center justify-between pt-5">
-                <span className="text-[13px] text-muted-foreground/80">
-                  {isEn ? site.categoryLabelEn : site.categoryLabel}
+              <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                <span className="flex min-w-0 items-center gap-2 text-[13px] text-muted-foreground/80">
+                  <span className="truncate">{categoryLabel}</span>
+                  {badgeAddsInfo(categoryLabel, badgeLabel) && (
+                    <>
+                      <span aria-hidden className="text-muted-foreground/30">
+                        /
+                      </span>
+                      <span className="shrink-0 font-mono text-[12px] tabular-nums">
+                        {badgeLabel}
+                      </span>
+                    </>
+                  )}
                 </span>
                 <a
                   href={site.originUrl}
@@ -777,7 +795,8 @@ export default function HomeHubPage() {
                 </a>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-4 flex items-center justify-between border-t border-black/[0.08] py-6 text-[13px] text-muted-foreground dark:border-white/10">

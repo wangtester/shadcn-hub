@@ -1,26 +1,17 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import Link from "next/link";
 import {
   REGISTRY_DATA,
   SITES_METADATA,
-  ResourceCategory,
-  RegistryItem,
 } from "@/data/components-registry";
 import { RegistryLivePreview } from "@/components/registry-live-preview";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Search,
   ExternalLink,
-  Layers,
-  Sparkles,
-  Box,
-  Layout,
   RotateCcw,
-  Compass,
   ArrowUpRight,
   Tag,
 } from "lucide-react";
@@ -58,7 +49,7 @@ export default function GalleryPage() {
         const matchCn = item.nameCn.toLowerCase().includes(q);
         const matchDesc = item.description.toLowerCase().includes(q);
         const matchSite = item.siteName.toLowerCase().includes(q);
-        const matchTags = item.tags.some((t) => t.toLowerCase().includes(q));
+        const matchTags = item.tags.some((tag) => tag.toLowerCase().includes(q));
         if (!matchTitle && !matchCn && !matchDesc && !matchSite && !matchTags) {
           return false;
         }
@@ -112,90 +103,93 @@ export default function GalleryPage() {
     };
   }, []);
 
-  return (
-    <div className="container mx-auto px-4 md:px-8 py-8 md:py-12 max-w-7xl space-y-8 max-w-full overflow-x-clip">
-      {/* 顶部标题区 */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge className="bg-primary/10 text-primary border-primary/20 text-xs font-mono font-medium">
-            {t("gallery.badge")}
-          </Badge>
-          <span className="text-xs text-muted-foreground font-mono">
-            {t("gallery.sub")}
-          </span>
-        </div>
+  const categoryTabs = [
+    { id: "all", label: isEn ? "All" : "全部", count: categoryStats.all },
+    { id: "component", label: isEn ? "Components" : "原子组件", count: categoryStats.component },
+    { id: "block", label: isEn ? "Blocks" : "复合区块", count: categoryStats.block },
+    { id: "template", label: isEn ? "Templates" : "页面模板", count: categoryStats.template },
+  ];
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
+  const isFiltered = selectedSite !== "all" || selectedCategory !== "all" || !!search;
+
+  return (
+    <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
+      {/* 顶部标题区 */}
+      <section className="pt-16 md:pt-20">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>{t("gallery.badge")}</span>
+          </span>
+          <span className="font-mono text-[12px] text-muted-foreground/70">{t("gallery.sub")}</span>
+        </p>
+
+        <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">
               {t("gallery.title")}
             </h1>
-            <p className="text-sm text-muted-foreground mt-1.5 max-w-3xl leading-relaxed">
+            <p className="mt-4 max-w-2xl text-[16px] leading-[1.6] text-muted-foreground">
               {t("gallery.desc")}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground shrink-0 bg-muted/40 p-2 rounded-xl border">
-            <div className="text-center px-3 border-r">
-              <div className="text-base font-bold text-foreground">{SITES_METADATA.length}</div>
-              <div className="text-[10px]">{isEn ? "Sources" : "来源站点"}</div>
-            </div>
-            <div className="text-center px-3 border-r">
-              <div className="text-base font-bold text-primary">{REGISTRY_DATA.length}</div>
-              <div className="text-[10px]">{isEn ? "Live Sandbox" : "原地收录"}</div>
-            </div>
-            <div className="text-center px-3">
-              <div className="text-base font-bold text-emerald-500">100%</div>
-              <div className="text-[10px]">{isEn ? "Official Links" : "直达外链"}</div>
-            </div>
-          </div>
+          <dl className="grid shrink-0 grid-cols-3 gap-8 border-t border-black/[0.08] pt-5 dark:border-white/10">
+            {[
+              { label: isEn ? "Sources" : "来源站点", value: String(SITES_METADATA.length) },
+              { label: isEn ? "Live" : "原地收录", value: REGISTRY_DATA.length.toLocaleString("en-US") },
+              { label: isEn ? "Official links" : "直达外链", value: "100%" },
+            ].map((fact) => (
+              <div key={fact.label}>
+                <dd className="font-mono text-[15px] tabular-nums">{fact.value}</dd>
+                <dt className="mt-1 text-[12px] text-muted-foreground">{fact.label}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* 综合筛选与搜索控制栏 */}
-      <section className="p-4 md:p-6 rounded-2xl border bg-card/60 backdrop-blur-md space-y-4 shadow-xs">
-        {/* 第一行：搜索框与分类标签 */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          <div className="relative flex-1 max-w-md">
-            <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+      {/* 筛选与搜索 */}
+      <section className="mt-12 border-y border-black/[0.08] py-6 dark:border-white/10">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full max-w-md">
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("gallery.searchPlaceholder")}
-              className="pl-9 h-9 text-xs bg-background"
+              className="h-11 rounded-lg border-black/10 bg-transparent pl-9 text-[14px] dark:border-white/15"
             />
             {search && (
               <button
+                type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground p-1 cursor-pointer"
+                aria-label="clear"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer p-1 text-[13px] text-muted-foreground hover:text-foreground"
               >
                 ✕
               </button>
             )}
           </div>
 
-          {/* 类别切换胶囊 */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-muted/50 border text-xs overflow-x-auto scrollbar-none max-w-full">
-            {[
-              { id: "all", label: isEn ? "All" : "全部形态", count: categoryStats.all, icon: <Layers className="h-3 w-3" /> },
-              { id: "component", label: isEn ? "Components" : "原子组件", count: categoryStats.component, icon: <Box className="h-3 w-3 text-blue-500" /> },
-              { id: "block", label: isEn ? "Blocks" : "复合区块", count: categoryStats.block, icon: <Layout className="h-3 w-3 text-indigo-500" /> },
-              { id: "template", label: isEn ? "Templates" : "页面模板", count: categoryStats.template, icon: <Sparkles className="h-3 w-3 text-purple-500" /> },
-            ].map((tab) => {
+          {/* 类别切换：与首页一致的下划线式 tab */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {categoryTabs.map((tab) => {
               const active = selectedCategory === tab.id;
               return (
                 <button
                   key={tab.id}
+                  type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedCategory(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
+                  className={`shrink-0 border-b-2 pb-2.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold border border-blue-500/20 shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground border border-transparent"
+                      ? "border-foreground text-foreground"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {tab.icon}
-                  <span>{tab.label}</span>
-                  <span className={`text-[10px] px-1 py-0.2 rounded-full ${active ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-mono font-semibold" : "text-muted-foreground/60"}`}>
+                  {tab.label}
+                  <span className="ml-1.5 font-mono text-[12px] tabular-nums text-muted-foreground">
                     {tab.count}
                   </span>
                 </button>
@@ -204,33 +198,37 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        {/* 第二行：28 大源站横向平铺筛选 */}
-        <div className="space-y-2 pt-2 border-t border-border/40">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5 font-medium">
-              <Compass className="h-3.5 w-3.5 text-primary" />
-              <span>{isEn ? `Filter by Source (${SITES_METADATA.length} Target Sources):` : `按来源站点筛选 (${SITES_METADATA.length} 个源站)：`}</span>
+        {/* 源站筛选 */}
+        <div className="mt-6 space-y-3 border-t border-black/[0.06] pt-5 dark:border-white/[0.08]">
+          <div className="flex items-center justify-between gap-4 text-[13px] text-muted-foreground">
+            <span>
+              {isEn
+                ? `Filter by source (${SITES_METADATA.length})`
+                : `按来源站点筛选（${SITES_METADATA.length}）`}
             </span>
-            {(selectedSite !== "all" || selectedCategory !== "all" || search) && (
+            {isFiltered && (
               <button
+                type="button"
                 onClick={resetFilters}
-                className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer font-mono"
+                className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
               >
-                <RotateCcw className="h-3 w-3" /> {t("gallery.reset")}
+                <RotateCcw className="h-3 w-3" />
+                {t("gallery.reset")}
               </button>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-thin">
+          <div className="scrollbar-thin flex items-center gap-1.5 overflow-x-auto pb-1.5">
             <button
+              type="button"
               onClick={() => setSelectedSite("all")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono shrink-0 transition-all cursor-pointer ${
+              className={`shrink-0 cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
                 selectedSite === "all"
-                  ? "bg-blue-500/12 text-blue-600 dark:text-blue-400 font-semibold border border-blue-500/25 shadow-2xs"
-                  : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-transparent"
+                  ? "border-transparent bg-foreground text-background"
+                  : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
               }`}
             >
-              {isEn ? `All Sources (${REGISTRY_DATA.length})` : `全部站点 (${REGISTRY_DATA.length})`}
+              {isEn ? `All sources (${REGISTRY_DATA.length})` : `全部站点 (${REGISTRY_DATA.length})`}
             </button>
 
             {SITES_METADATA.map((site) => {
@@ -239,15 +237,16 @@ export default function GalleryPage() {
               return (
                 <button
                   key={site.id}
+                  type="button"
                   onClick={() => setSelectedSite(site.id)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-mono shrink-0 transition-all cursor-pointer flex items-center gap-1 ${
+                  className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[12px] whitespace-nowrap transition-colors ${
                     isSelected
-                      ? "bg-blue-500/12 text-blue-600 dark:text-blue-400 font-semibold border border-blue-500/25 shadow-2xs"
-                      : "bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground border border-transparent hover:border-border"
+                      ? "border-transparent bg-foreground text-background"
+                      : "border-black/[0.08] text-muted-foreground hover:border-foreground/25 hover:text-foreground dark:border-white/10"
                   }`}
                 >
                   <span>{site.name}</span>
-                  <span className={`text-[10px] px-1 rounded-full ${isSelected ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold" : "text-muted-foreground/60"}`}>
+                  <span className={isSelected ? "text-background/60" : "text-muted-foreground/60"}>
                     {count}
                   </span>
                 </button>
@@ -257,117 +256,106 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* 结果计数条 */}
-      <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
-        <div>
+      {/* 结果计数 */}
+      <div className="flex items-center justify-between gap-4 py-5 text-[13px] text-muted-foreground">
+        <div className="min-w-0">
           {isEn ? (
             <>
-              Found <span className="font-mono font-bold text-foreground">{filteredItems.length}</span> live interactive items
-              {selectedSite !== "all" && (
-                <span> · Site: <code className="text-primary font-mono">{selectedSite}</code></span>
-              )}
-              {selectedCategory !== "all" && (
-                <span> · Category: <code className="text-primary font-mono">{selectedCategory}</code></span>
-              )}
+              <span className="font-mono tabular-nums text-foreground">{filteredItems.length}</span>{" "}
+              live items
+              {selectedSite !== "all" && <span> · {selectedSite}</span>}
+              {selectedCategory !== "all" && <span> · {selectedCategory}</span>}
             </>
           ) : (
             <>
-              找到 <span className="font-mono font-bold text-foreground">{filteredItems.length}</span> 个原地可交互组件与区块
-              {selectedSite !== "all" && (
-                <span> · 站点: <code className="text-primary font-mono">{selectedSite}</code></span>
-              )}
-              {selectedCategory !== "all" && (
-                <span> · 类型: <code className="text-primary font-mono">{selectedCategory}</code></span>
-              )}
+              <span className="font-mono tabular-nums text-foreground">{filteredItems.length}</span>{" "}
+              个原地可交互组件与区块
+              {selectedSite !== "all" && <span> · {selectedSite}</span>}
+              {selectedCategory !== "all" && <span> · {selectedCategory}</span>}
             </>
           )}
         </div>
-        <span className="font-mono text-[11px] text-emerald-500 font-medium">100% Live In-Place</span>
       </div>
 
       {/* 原地渲染卡片网格 */}
       {filteredItems.length === 0 ? (
-        <div className="text-center py-16 border rounded-2xl bg-card/40 space-y-3">
-          <p className="text-sm font-semibold text-foreground">{t("gallery.emptyTitle")}</p>
-          <p className="text-xs text-muted-foreground">{t("gallery.emptyDesc")}</p>
-          <Button size="sm" variant="outline" onClick={resetFilters} className="text-xs">
+        <div className="border-t border-black/[0.08] py-20 text-center dark:border-white/10">
+          <p className="text-[16px] font-medium">{t("gallery.emptyTitle")}</p>
+          <p className="mt-2 text-[14px] text-muted-foreground">{t("gallery.emptyDesc")}</p>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={resetFilters}
+            className="mt-6 h-9 rounded-lg px-4 text-[13px]"
+          >
             {t("gallery.emptyClear")}
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {visibleItems.map((item) => (
             <div
               key={item.id}
-              className="group flex flex-col justify-between rounded-2xl border bg-card/60 hover:bg-card hover:border-primary/40 hover:shadow-lg transition-all duration-200 overflow-hidden"
+              className="group flex flex-col overflow-hidden rounded-xl border border-black/[0.08] transition-colors hover:border-foreground/25 dark:border-white/10"
             >
-              {/* 卡片头部：站点 Badge + 类别 Badge + 原站外链直达 */}
-              <div className="p-4 border-b bg-muted/20 space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    {/* 来源平台标识 */}
-                    <Badge variant="secondary" className="text-[10px] font-mono font-medium px-2 py-0.5 bg-background shadow-xs">
-                      {item.siteName}
-                    </Badge>
-
-                    {/* 资源分类标识 */}
-                    <Badge
-                      variant="outline"
-                      className={`text-[10px] font-mono px-1.5 py-0.2 ${
-                        item.category === "component"
-                          ? "text-blue-500 border-blue-500/30 bg-blue-500/5"
-                          : item.category === "block"
-                          ? "text-indigo-500 border-indigo-500/30 bg-indigo-500/5"
-                          : "text-purple-500 border-purple-500/30 bg-purple-500/5"
-                      }`}
-                    >
-                      {item.category === "component" ? "Component" : item.category === "block" ? "Block" : "Template"}
-                    </Badge>
+              {/* 卡片头部：来源、类别与原站直达 */}
+              <div className="space-y-2.5 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                    <span className="truncate">{item.siteName}</span>
+                    <span aria-hidden className="text-muted-foreground/30">
+                      /
+                    </span>
+                    <span className="shrink-0">
+                      {item.category === "component"
+                        ? "Component"
+                        : item.category === "block"
+                          ? "Block"
+                          : "Template"}
+                    </span>
                   </div>
 
-                  {/* 核心规范：可直接点击在新标签页打开的原站具体组件详情页 URL */}
                   <a
                     href={item.originUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={isEn ? `View ${item.name} on source site (${item.originUrl})` : `在原站查看 ${item.name} (${item.originUrl})`}
-                    className="flex items-center gap-1 text-[11px] font-mono text-muted-foreground hover:text-primary hover:bg-primary/10 px-2 py-1 rounded-md transition-colors border border-transparent hover:border-primary/20 shrink-0 cursor-pointer"
+                    title={
+                      isEn
+                        ? `View ${item.name} on ${item.originUrl}`
+                        : `在原站查看 ${item.name} (${item.originUrl})`
+                    }
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span>{t("gallery.sourceDetails")}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3 w-3" />
                   </a>
                 </div>
 
-                {/* 组件名称与说明 */}
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <h3 className="font-bold text-sm text-foreground tracking-tight group-hover:text-primary transition-colors">
-                      {item.name}
-                    </h3>
-                    <span className="text-[11px] text-muted-foreground font-medium">
+                    <h3 className="text-[16px] font-medium tracking-[-0.01em]">{item.name}</h3>
+                    <span className="truncate text-[12px] text-muted-foreground">
                       {isEn ? "" : item.nameCn}
                     </span>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed line-clamp-2">
+                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.55] text-muted-foreground">
                     {item.description}
                   </p>
                 </div>
               </div>
 
-              {/* 卡片主体：100% 原地真实交互式 React 组件渲染 */}
-              <div className="p-4 flex-1 flex flex-col justify-center">
+              {/* 卡片主体：原地真实交互渲染 */}
+              <div className="flex flex-1 flex-col justify-center p-4">
                 <RegistryLivePreview componentKey={item.componentKey} originUrl={item.originUrl} />
               </div>
 
-              {/* 卡片底部：技术标签与外链引导 */}
-              <div className="px-4 py-2.5 bg-muted/10 border-t flex items-center justify-between text-[11px] text-muted-foreground">
-                <div className="flex items-center gap-1 overflow-hidden">
+              {/* 卡片底部：技术标签与原站标识别 */}
+              <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] px-4 py-2.5 text-[11px] text-muted-foreground dark:border-white/[0.08]">
+                <div className="flex min-w-0 items-center gap-1 overflow-hidden">
                   <Tag className="h-3 w-3 shrink-0 text-muted-foreground/60" />
-                  <div className="flex gap-1 overflow-hidden">
-                    {item.tags.map((t) => (
-                      <span key={t} className="font-mono text-[10px] text-muted-foreground/80">
-                        #{t}
-                      </span>
+                  <div className="flex gap-1.5 overflow-hidden font-mono text-[10px] text-muted-foreground/80">
+                    {item.tags.map((tag) => (
+                      <span key={tag}>#{tag}</span>
                     ))}
                   </div>
                 </div>
@@ -376,7 +364,7 @@ export default function GalleryPage() {
                   href={item.originUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] hover:text-primary hover:underline flex items-center gap-0.5"
+                  className="flex shrink-0 items-center gap-0.5 font-mono text-[10px] transition-colors hover:text-foreground"
                 >
                   <span>{item.siteId}</span>
                   <ExternalLink className="h-2.5 w-2.5" />
@@ -388,8 +376,8 @@ export default function GalleryPage() {
       )}
 
       {filteredItems.length > 0 && (
-        <div className="flex flex-col items-center gap-3 pt-4">
-          <div className="text-[11px] font-mono text-muted-foreground">
+        <div className="flex flex-col items-center gap-4 py-12">
+          <div className="font-mono text-[12px] text-muted-foreground">
             {isEn
               ? `Showing ${visibleItems.length} / ${filteredItems.length}`
               : `已展示 ${visibleItems.length} / ${filteredItems.length}`}
@@ -398,13 +386,13 @@ export default function GalleryPage() {
             <Button
               variant="outline"
               size="sm"
-              className="text-xs font-mono"
+              className="h-10 rounded-lg px-4 text-[13px] font-normal"
               onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
             >
               {isEn ? `Load ${PAGE_SIZE} more` : `再加载 ${PAGE_SIZE} 个`}
             </Button>
           ) : (
-            <div className="text-[11px] font-mono text-muted-foreground/70">
+            <div className="font-mono text-[12px] text-muted-foreground/70">
               {isEn ? "All items loaded" : "已加载全部条目"}
             </div>
           )}

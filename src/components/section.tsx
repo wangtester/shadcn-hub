@@ -25,14 +25,14 @@ export function Section({
   const displayDesc = isEn && descriptionEn ? descriptionEn : description;
 
   return (
-    <section className={cn("mb-14 md:mb-18", className)}>
-      <div className="mb-5 space-y-1">
-        <h2 className="text-lg md:text-xl font-bold tracking-tight text-foreground">{displayTitle}</h2>
+    <section className={cn("mb-14 md:mb-16", className)}>
+      <div className="mb-5 space-y-1.5">
+        <h2 className="text-[17px] font-medium tracking-[-0.01em] text-foreground md:text-[18px]">{displayTitle}</h2>
         {displayDesc && (
-          <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{displayDesc}</p>
+          <p className="max-w-3xl text-[14px] leading-[1.6] text-muted-foreground">{displayDesc}</p>
         )}
       </div>
-      <div className="rounded-2xl border border-border/50 bg-card/30 p-6 md:p-8 transition-colors hover:border-border/80">
+      <div className="rounded-xl border border-black/[0.08] p-6 md:p-8 dark:border-white/10">
         {children}
       </div>
     </section>
@@ -55,10 +55,10 @@ export function PageHeader({
   const displayDesc = isEn && descriptionEn ? descriptionEn : description;
 
   return (
-    <div className="mb-10 md:mb-14 border-b border-border/40 pb-6 space-y-2">
-      <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">{displayTitle}</h1>
+    <div className="mb-12 border-b border-black/[0.08] pb-6 space-y-3 dark:border-white/10 md:mb-14">
+      <h1 className="text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.03em] text-foreground">{displayTitle}</h1>
       {displayDesc && (
-        <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">{displayDesc}</p>
+        <p className="max-w-2xl text-[16px] leading-[1.6] text-muted-foreground">{displayDesc}</p>
       )}
     </div>
   );

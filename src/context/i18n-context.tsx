@@ -24,7 +24,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.officialBadge": "64",
     "nav.gallery": "Live Gallery",
     "nav.galleryBadge": "Live",
-    "nav.sources": "50 Target Sources",
+    "nav.sources": "Target Sources",
     "nav.sourcesCount": "50",
     "nav.tools": "Design Tools",
     "nav.star": "Star on GitHub",
@@ -38,7 +38,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.sourcesSub": "50 Mainstream Sources · 100% In-Place Interactive",
     "nav.official64": "Official 64 Components",
     "nav.toolsBox": "Designer Toolbox",
-    "nav.allSourcesList": "All 50 UI Target Sources",
+    "nav.allSourcesList": "All UI Target Sources",
 
     // Ecosystem Mega Menu Groups
     "eco.group.motion": "Motion & Cutting-Edge Visuals",
@@ -85,9 +85,9 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Gallery Page
     "gallery.badge": "Live Component & Block Gallery",
-    "gallery.sub": "50 Target Sources Full Coverage · 100% In-Place Interactive Live Rendering",
+    "gallery.sub": "rendered in place, not screenshots",
     "gallery.title": "Panorama Live Component Gallery",
-    "gallery.desc": "Real-time in-place interactive sandbox for 50 mainstream UI sources. Switch libraries, categories, and test live states with zero external jumps.",
+    "gallery.desc": "UI libraries and their components, rendered live inside each card. Filter by source or type, test the real interactions, and jump to the original source when you need the code.",
     "gallery.searchPlaceholder": "Search component, block, tag or site...",
     "gallery.filterAllSites": "All 50 Sources",
     "gallery.filterAllCategories": "All Resource Categories",
@@ -196,7 +196,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.officialBadge": "64",
     "nav.gallery": "全景画廊",
     "nav.galleryBadge": "实机预览",
-    "nav.sources": "50 目标源站",
+    "nav.sources": "目标源站",
     "nav.sourcesCount": "50",
     "nav.tools": "设计工具",
     "nav.star": "Star on GitHub",
@@ -210,7 +210,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.sourcesSub": "50 大主流源站 · 100% 原地真实交互运行",
     "nav.official64": "官方 64 组件",
     "nav.toolsBox": "设计工具箱",
-    "nav.allSourcesList": "50 大 UI 目标源站",
+    "nav.allSourcesList": "全部 UI 目标源站",
 
     // Ecosystem Mega Menu Groups
     "eco.group.motion": "动效与前沿视觉",
@@ -257,9 +257,9 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Gallery Page
     "gallery.badge": "Live Component & Block Gallery",
-    "gallery.sub": "50 大源站全景覆盖 · 100% 原地交互实机渲染",
+    "gallery.sub": "原地渲染，不是截图",
     "gallery.title": "全景原生实机组件画廊",
-    "gallery.desc": "汇聚 50 大主流 UI 源站的真实代码运行沙盒。任意切换站点库、分类与交互状态，卡片内原地 100% 实机响应与原站直达。",
+    "gallery.desc": "各 UI 库及其组件在卡片内原地实机渲染。可按源站或类型筛选，直接试真实交互，需要源码时再跳去原站。",
     "gallery.searchPlaceholder": "搜索组件、区块、标签或来源站点...",
     "gallery.filterAllSites": "全部 50 大源站",
     "gallery.filterAllCategories": "全部资源分类",

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -144,15 +143,13 @@ export function SidebarLayout({
 
   const navContent = (
     <div className="space-y-5 py-2">
-      <div className="px-3 pb-3 border-b">
-        <div className="flex items-center gap-2">
-          <h2 className="text-sm font-bold tracking-tight text-foreground truncate">
+      <div className="border-b border-black/[0.06] px-3 pb-3 dark:border-white/[0.08]">
+        <div className="flex flex-col gap-1.5">
+          <h2 className="text-[13.5px] leading-[1.4] font-medium tracking-[-0.01em] text-foreground">
             {currentSiteTitle}
           </h2>
           {currentSiteBadge && (
-            <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4 font-mono">
-              {currentSiteBadge}
-            </Badge>
+            <span className="font-mono text-[10px] text-muted-foreground">{currentSiteBadge}</span>
           )}
         </div>
       </div>
@@ -181,7 +178,7 @@ export function SidebarLayout({
                       className={cn(
                         "flex items-center justify-between px-3 py-2 text-xs md:text-sm font-medium rounded-lg transition-all group",
                         isActive
-                          ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold"
+                          ? "bg-muted font-medium text-foreground"
                           : "text-muted-foreground hover:bg-muted hover:text-foreground"
                       )}
                     >
@@ -191,7 +188,7 @@ export function SidebarLayout({
                             className={cn(
                               "shrink-0 size-4 transition-colors",
                               isActive
-                                ? "text-blue-600 dark:text-blue-400"
+                                ? "text-foreground"
                                 : "text-muted-foreground group-hover:text-foreground"
                             )}
                           >
@@ -205,7 +202,7 @@ export function SidebarLayout({
                           className={cn(
                             "text-[10px] px-1.5 py-0.5 rounded-full font-mono font-medium shrink-0 ml-1.5 transition-colors",
                             isActive
-                              ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold"
+                              ? "bg-foreground/10 font-medium text-foreground"
                               : "bg-muted text-muted-foreground"
                           )}
                         >
@@ -227,7 +224,7 @@ export function SidebarLayout({
     <SidebarContext.Provider value={true}>
       <div className="flex min-h-[calc(100vh-3.5rem)] w-full max-w-full overflow-x-clip">
         {/* 桌面端固定侧边栏 */}
-        <aside className="hidden md:block w-60 shrink-0 border-r bg-card/30 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto">
+        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-black/[0.07] md:block dark:border-white/10">
           <ScrollArea className="h-full px-2 py-4">
             {navContent}
           </ScrollArea>
@@ -238,7 +235,7 @@ export function SidebarLayout({
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
               render={
-                <Button size="icon" className="rounded-full shadow-lg h-12 w-12 cursor-pointer bg-primary text-primary-foreground">
+                <Button size="icon" className="h-12 w-12 cursor-pointer rounded-full bg-foreground text-background">
                   <Menu className="h-5 w-5" />
                 </Button>
               }

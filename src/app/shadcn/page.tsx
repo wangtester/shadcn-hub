@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Box } from "lucide-react";
+import { Box } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 
 const categories = [
@@ -86,61 +85,59 @@ export default function ShadcnOverviewPage() {
   const { isEn } = useI18n();
 
   return (
-    <div className="space-y-12">
-      <div className="border-b border-border/40 pb-8 space-y-2">
-        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
-          {isEn ? "shadcn/ui Official Full Component Matrix" : "shadcn/ui 官方全量组件体系"}
+    <div className="space-y-14">
+      <div className="space-y-4 border-b border-black/[0.08] pb-8 dark:border-white/10">
+        <h1 className="text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.03em] text-foreground">
+          {isEn ? "shadcn/ui Official Component Matrix" : "shadcn/ui 官方全量组件体系"}
         </h1>
-        <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
+        <p className="max-w-2xl text-[16px] leading-[1.6] text-muted-foreground">
           {isEn
-            ? "Fully implemented all 64 official core and composite components. Click any card below or explore the sidebar to test live in-place interactions."
-            : "已全量实装官方 64 款基础与复合组件。点击下方卡片或左侧导航即可查看组件运行效果与交互细节。"}
+            ? "All 64 official core and composite components, implemented and rendered in place. Pick a category below, or use the sidebar to browse them one by one."
+            : "官方 64 款基础与复合组件已全部实装，并在原地真实渲染。可从下方选择分类，或用左侧导航逐个查看。"}
         </p>
       </div>
 
       {/* 分类卡片 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
         {categories.map((cat) => (
-          <Link key={cat.href} href={cat.href} className="block group">
-            <div className="h-full p-6 rounded-2xl border border-border/50 bg-card/30 hover:border-primary/40 hover:bg-card/60 transition-all duration-200 flex flex-col justify-between">
-              <div>
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h2 className="text-base font-bold group-hover:text-primary transition-colors">
-                    {isEn ? cat.titleEn : cat.title}
-                  </h2>
-                  <Badge variant="outline" className="text-[10px] font-mono shrink-0">
-                    {isEn ? cat.badgeEn : cat.badge}
-                  </Badge>
-                </div>
-                <p className="text-xs leading-relaxed text-muted-foreground line-clamp-3">
-                  {isEn ? cat.descriptionEn : cat.description}
-                </p>
-              </div>
-
-              <div className="mt-5 pt-3 border-t border-border/40 flex items-center text-xs text-muted-foreground group-hover:text-primary font-medium gap-1 transition-colors">
-                <span>{isEn ? "Browse Components" : "浏览组件"}</span>
-                <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-              </div>
+          <Link
+            key={cat.href}
+            href={cat.href}
+            className="group flex h-full flex-col rounded-xl border border-black/[0.08] p-6 transition-colors hover:border-foreground/25 dark:border-white/10"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-[16px] leading-[1.4] font-medium tracking-[-0.01em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                {isEn ? cat.titleEn : cat.title}
+              </h2>
+              <span className="shrink-0 font-mono text-[12px] tabular-nums text-muted-foreground">
+                {isEn ? cat.badgeEn : cat.badge}
+              </span>
             </div>
+            <p className="mt-3 line-clamp-3 text-[14px] leading-[1.6] text-muted-foreground">
+              {isEn ? cat.descriptionEn : cat.description}
+            </p>
           </Link>
         ))}
       </div>
 
-      {/* 全量组件徽章清单 */}
-      <div className="rounded-2xl border border-border/50 bg-card/30 p-6 md:p-8 space-y-4">
-        <h3 className="text-sm font-bold flex items-center gap-2 text-foreground">
-          <Box className="h-4 w-4 text-primary" />
-          <span>
+      {/* 全量组件清单 */}
+      <div className="border-t border-black/[0.08] pt-8 dark:border-white/10">
+        <h3 className="flex items-center gap-2 text-[13px] font-medium text-foreground">
+          <Box className="h-3.5 w-3.5 text-muted-foreground" />
+          <span className="font-mono tabular-nums">
             {isEn
-              ? `Ready Components Index (${allComponents.length})`
-              : `全量已就绪组件清单 (${allComponents.length})`}
+              ? `Ready components (${allComponents.length})`
+              : `已就绪组件（${allComponents.length}）`}
           </span>
         </h3>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {allComponents.map((name) => (
-            <Badge key={name} variant="outline" className="text-[11px] font-mono py-0.5 px-2 bg-background/50 hover:bg-muted transition-colors cursor-default">
+            <span
+              key={name}
+              className="cursor-default rounded-sm border border-black/[0.08] px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground dark:border-white/10"
+            >
               {name}
-            </Badge>
+            </span>
           ))}
         </div>
       </div>

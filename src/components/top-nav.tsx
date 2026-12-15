@@ -687,7 +687,7 @@ export function TopNav() {
 
   return (
     <header className="sticky top-0 z-50 w-full overflow-x-clip border-b border-black/[0.07] bg-background dark:border-white/10">
-      <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between gap-2 px-6 sm:gap-4 md:px-10">
+      <div className="mx-auto flex h-14 w-full max-w-[1280px] items-center justify-between gap-2 px-6 sm:gap-4 md:px-10">
         {/* 左侧：Logo 标识与主导航 */}
         <div className="flex items-center gap-3 lg:gap-6 min-w-0">
           <Link href="/" className="flex items-center gap-2 font-bold text-sm md:text-base group shrink-0">
@@ -700,7 +700,7 @@ export function TopNav() {
           </Link>
 
           {/* 桌面端导航 */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 text-xs lg:text-sm">
+          <nav className="hidden xl:flex items-center gap-0.5 lg:gap-1 text-xs lg:text-sm">
             <Link
               href="/"
               className={cn(
@@ -937,7 +937,7 @@ export function TopNav() {
               aria-label={t("nav.mobileMenu")}
               className={cn(
                 buttonVariants({ variant: "outline", size: "icon-sm" }),
-                "md:hidden h-8 w-8 rounded-lg cursor-pointer"
+                "xl:hidden h-8 w-8 rounded-lg cursor-pointer"
               )}
             >
               <Menu className="h-4 w-4" />

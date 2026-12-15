@@ -9,7 +9,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-auto w-full border-t border-black/[0.07] dark:border-white/10">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
         {/* Left: mark and what the site is */}
         <div className="flex items-center gap-3">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-foreground text-background">
@@ -23,12 +23,15 @@ export function SiteFooter() {
 
         {/* Right: live visitor count and links */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <div className="flex items-center gap-2">
-            <span className="text-[13px] text-muted-foreground">{t("footer.visitors")}</span>
+          <div className="flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://api.visitorbadge.io/api/visitors?path=wangtester.shadcn-hub&label=visits&labelColor=%23a3a3a3&countColor=%23171717&style=flat"
-              alt="Site visitor count"
+              alt={t("footer.visitors")}
+              onError={(event) => {
+                const host = event.currentTarget.parentElement;
+                if (host) host.style.display = "none";
+              }}
               className="h-[18px] rounded"
             />
           </div>
