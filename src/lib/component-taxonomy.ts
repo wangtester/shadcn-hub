@@ -1,20 +1,30 @@
 import type { RegistryItem } from "@/data/components-registry";
 import { hasRealLivePreview } from "@/data/live-preview-keys";
-import { getAiRelevanceScore, isAiAgentItem } from "@/lib/ai-prompt";
+import { getAiRelevanceScore } from "@/lib/ai-prompt";
 
 export type TaxonomyId =
   | "navigation"
   | "ai"
   | "buttons"
   | "forms"
+  | "auth"
   | "cards"
-  | "data"
+  | "charts"
+  | "tables-boards"
   | "overlay"
   | "hero"
   | "commerce"
   | "text-fx"
   | "backgrounds"
-  | "layouts";
+  | "media-device"
+  | "templates";
+
+export interface TaxonomySubType {
+  id: string;
+  label: string;
+  labelEn: string;
+  match: (item: RegistryItem) => boolean;
+}
 
 export interface TaxonomyCategory {
   id: TaxonomyId;
@@ -23,16 +33,105 @@ export interface TaxonomyCategory {
   desc: string;
   descEn: string;
   examples: string[];
+  subTypes?: TaxonomySubType[];
   match: (item: RegistryItem) => boolean;
   rank?: (item: RegistryItem) => number;
 }
 
-function haystackPrimary(item: RegistryItem): string {
-  return `${item.id} ${item.name} ${item.nameCn} ${item.tags.join(" ")}`.toLowerCase();
+function idNameText(item: RegistryItem): string {
+  return `${item.id} ${item.name}`.toLowerCase();
 }
 
-function haystackFull(item: RegistryItem): string {
-  return `${item.id} ${item.name} ${item.nameCn} ${item.description} ${item.tags.join(" ")}`.toLowerCase();
+function idNameCnText(item: RegistryItem): string {
+  return `${item.id} ${item.name} ${item.nameCn}`.toLowerCase();
+}
+
+/**
+ * Explicit manual verification map for genuine interactive components whose names
+ * could otherwise be ambiguous across regexes. Guarantees 100% accurate placement.
+ */
+const VERIFIED_CATEGORY_OVERRIDE: Record<string, TaxonomyId> = {
+  // Navigation & Menus (strictly verified)
+  "shadcn-io-admin-navbar": "navigation",
+  "mynaui-segmented-nav": "navigation",
+  "panelo-sidebars-3": "navigation",
+  "panelo-sidebars-4": "navigation",
+  "magicui-dock": "navigation",
+  "21st-dock-capsule": "navigation",
+  "bencho-morph-dock": "navigation",
+  "shadcn-tabs": "navigation",
+  "coss-segmented-control": "navigation",
+  "motion-animated-bg": "navigation",
+  "shadcn-command": "navigation",
+  "shadcn-io-command-accounts": "navigation",
+  "beui-command-palette": "navigation",
+  "coss-command-menu": "navigation",
+  "bencho-radial-menu": "navigation",
+  "coss-dropdown-atomic": "navigation",
+  "kokonut-profile-dropdown": "navigation",
+
+  // AI & Agent UI (strictly verified)
+  "kokonut-ai-prompt-input": "ai",
+  "beui-voice-orb": "ai",
+  "beui-agent-approval-card": "ai",
+  "uiarc-agent-console": "ai",
+  "panelo-elements-1": "ai",
+  "panelo-elements-2": "ai",
+  "shadcn-io-checker": "ai",
+
+  // Non-navigation items explicitly pinned to their true categories
+  "aceternity-lamp": "backgrounds",
+  "aceternity-lamp-effect": "backgrounds",
+  "aceternity-tracing-beam": "backgrounds",
+  "beui-dynamic-island": "media-device",
+  "bencho-dynamic-island": "media-device",
+  "bencho-flight-island": "media-device",
+  "bencho-music-island": "media-device",
+  "bencho-call-island": "media-device",
+  "beui-adaptive-stepper": "forms",
+  "coss-stepper": "forms",
+  "shadcnblocks-faq-accordion": "commerce",
+  "eldora-dock-text": "text-fx",
+  "magicui-scroll-progress": "backgrounds",
+  "magicui-file-tree": "media-device",
+  "magicui-terminal": "media-device",
+  "magicui-code-comparison": "media-device",
+  "magicui-tweet-card": "cards",
+  "magicui-hero-video-dialog": "hero",
+  "magicui-animated-theme-toggler": "buttons",
+  "magicui-cool-mode": "backgrounds",
+  "magicui-pointer": "media-device",
+  "magicui-smooth-cursor": "media-device",
+  "magicui-progressive-blur": "backgrounds",
+  "magicui-backlight": "backgrounds",
+  "magicui-blur-fade": "text-fx",
+  "magicui-scroll-based-velocity": "text-fx",
+  "magicui-animated-list": "cards",
+  "magicui-animated-circular-progress-bar": "charts",
+  "magicui-dotted-map": "charts",
+  "magicui-avatar-circles": "media-device",
+  "magicui-icon-cloud": "backgrounds",
+  "magicui-glare-hover": "cards",
+  "beui-action-swap": "buttons",
+  "uiarc-action-group": "buttons",
+  "coss-filter-pills": "forms",
+  "uiarc-triage-flow": "templates",
+  "shadcnstore-saas-onboarding": "templates",
+  "refero-linear": "templates",
+  "refero-geist": "templates",
+  "bencho-pro-workspace": "templates",
+  "panelo-settings-1": "templates",
+};
+
+const NAV_EXCLUSIONS =
+  /\b(lamp|dynamic[\s-]?island|flight[\s-]?island|music[\s-]?island|call[\s-]?island|faq|accordion|adaptive[\s-]?stepper|wizard[\s-]?stepper|pricing|hero|spotlight|globe|meteor|dock[\s-]?text|command[\s-]?center)\b/;
+
+function matchNavigationStrict(item: RegistryItem): boolean {
+  const s = idNameText(item);
+  if (NAV_EXCLUSIONS.test(s)) return false;
+  return /\b(navbar|nav[\s-]?bar|navigation[\s-]?menu|navigation[\s-]?pill|segmented[\s-]?nav|sidebar|sidebars|breadcrumb|menubar|pagination|command[\s-]?palette|command[\s-]?menu|command[\s-]?bar|dropdown[\s-]?menu|context[\s-]?menu|radial[\s-]?menu|radial[\s-]?nav|action[\s-]?menu|profile[\s-]?dropdown|dropdown[\s-]?atomic|segmented[\s-]?control|footer|dock|tabs)\b|\b(nav|command|menu)\b/.test(
+    s
+  );
 }
 
 export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
@@ -40,158 +139,277 @@ export const COMPONENT_TAXONOMY: TaxonomyCategory[] = [
     id: "navigation",
     label: "导航与菜单",
     labelEn: "Navigation & Menus",
-    desc: "导航栏、侧边栏、页脚、Dock 坞、面包屑、标签页、分页与 ⌘K 命令面板。",
-    descEn: "Navbars, sidebars, headers, footers, macOS docks, tabs, breadcrumbs, pagination, and ⌘K command menus.",
-    examples: ["Navbar", "Sidebar", "Dock", "Tabs", "Command ⌘K"],
+    desc: "顶部导航栏、侧边栏、Dock 交互坞、标签页、⌘K 命令面板、下拉/右键菜单、面包屑与分页。",
+    descEn: "Navbars, sidebars, macOS docks, segmented tabs, ⌘K command palettes, dropdown/context menus, breadcrumbs, and footers.",
+    examples: ["Navbar", "Sidebar", "Dock", "Tabs", "Command ⌘K", "Breadcrumb"],
+    subTypes: [
+      {
+        id: "navbar",
+        label: "顶部导航栏",
+        labelEn: "Navbar",
+        match: (i) => /\b(navbar|nav[\s-]?bar|navigation[\s-]?menu|navigation[\s-]?pill|segmented[\s-]?nav|radial[\s-]?nav)\b/.test(idNameText(i)),
+      },
+      {
+        id: "sidebar",
+        label: "侧边栏",
+        labelEn: "Sidebar",
+        match: (i) => /\b(sidebar|sidebars)\b/.test(idNameText(i)),
+      },
+      {
+        id: "dock",
+        label: "Dock 坞",
+        labelEn: "Dock",
+        match: (i) => /\bdock\b/.test(idNameText(i)) && !/dock[\s-]?text/.test(idNameText(i)),
+      },
+      {
+        id: "tabs",
+        label: "标签页 Tabs",
+        labelEn: "Tabs",
+        match: (i) => /\b(tabs|segmented[\s-]?control|animated[\s-]?bg)\b/.test(idNameText(i)),
+      },
+      {
+        id: "command",
+        label: "命令面板 ⌘K",
+        labelEn: "Command ⌘K",
+        match: (i) => /\bcommand\b/.test(idNameText(i)),
+      },
+      {
+        id: "menu",
+        label: "下拉与菜单",
+        labelEn: "Menus",
+        match: (i) => /\b(menubar|dropdown|context[\s-]?menu|radial[\s-]?menu|bloom[\s-]?menu|action[\s-]?menu|base[\s-]?menu)\b/.test(idNameText(i)),
+      },
+      {
+        id: "breadcrumb-pagination",
+        label: "面包屑 & 分页",
+        labelEn: "Breadcrumb & Pagination",
+        match: (i) => /\b(breadcrumb|pagination)\b/.test(idNameText(i)),
+      },
+      {
+        id: "footer",
+        label: "页脚 Footer",
+        labelEn: "Footer",
+        match: (i) => /\bfooter\b/.test(idNameText(i)),
+      },
+    ],
     match: (item) => {
-      const idName = `${item.id} ${item.name} ${item.nameCn}`.toLowerCase();
-      // Exclude non-navigation false positives (e.g. Lamp Header, Dynamic Island, FAQ Tabs, Number Stepper)
-      if (/\b(lamp|dynamic[\s-]?island|faq|accordion|adaptive[\s-]?stepper|pricing|hero|spotlight|globe|meteor)\b/.test(idName)) {
-        return false;
-      }
-      return /\b(nav|navbar|navigation|sidebar|footer|breadcrumb|menu|menubar|dock|tabs|pagination|command|dropdown[\s-]?menu|context[\s-]?menu)\b|导航|菜单|侧边栏|页脚|标签页|分页|胶囊坞/.test(
-        idName
-      );
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "navigation";
+      return matchNavigationStrict(item);
     },
     rank: (item) => {
-      const p = `${item.id} ${item.name}`.toLowerCase();
-      if (/\b(navbar|navigation|sidebar|dock)\b/.test(p)) return 100;
-      if (/\b(menubar|menu|command|breadcrumb|tabs|pagination|footer)\b/.test(p)) return 60;
-      return 20;
+      const p = idNameText(item);
+      if (/\b(navbar|navigation|sidebar)\b/.test(p)) return 100;
+      if (/\b(dock|tabs|segmented)\b/.test(p)) return 80;
+      if (/\b(command|menubar|dropdown|menu)\b/.test(p)) return 60;
+      return 30;
     },
   },
   {
     id: "ai",
     label: "AI 与智能体",
     labelEn: "AI & Agent UI",
-    desc: "Prompt 输入框、流式输出、思维链、引用来源、HITL 审批卡、语音球与 Token 监控。",
-    descEn: "Prompt bars, streaming responses, reasoning chains, citations, HITL approvals, voice orbs, and token monitors.",
-    examples: ["Prompt Input", "Streaming", "Thinking Chain", "Citations", "Voice Orb"],
-    match: (item) => isAiAgentItem(item),
+    desc: "AI 提示词输入框、流式输出、思维链、引用来源、人机协同审批卡、语音球与 Agent 控制台。",
+    descEn: "AI prompt inputs, streaming responses, thinking chains, citations, HITL approval cards, voice orbs, and agent consoles.",
+    examples: ["Prompt Input", "Streaming", "Thinking Chain", "HITL Card", "Voice Orb"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "ai";
+      const s = idNameText(item);
+      return /\b(ai|agent|agentic|prompt[\s-]?input|chat|chatbot|thinking|reasoning|thought[\s-]?chain|hitl|citation|citations|streaming[\s-]?response|voice[\s-]?orb|token[\s-]?monitor|copilot|llm|rag|bubble|message[\s-]?scroller|tool[\s-]?approval)\b/.test(
+        s
+      );
+    },
     rank: (item) => getAiRelevanceScore(item),
   },
   {
     id: "buttons",
     label: "按钮与开关",
     labelEn: "Buttons & Toggles",
-    desc: "语义按钮、流光/磁吸/涟漪微交互按钮、按钮组、开关、切换组与徽章标签。",
-    descEn: "Semantic buttons, shimmer/magnetic/ripple CTA buttons, button groups, switches, toggles, and badges.",
-    examples: ["Button", "Shimmer Button", "Switch", "Toggle", "Badge"],
-    match: (item) =>
-      /\b(button|btn|toggle|switch|badge|chip|pill|fab|reaction)\b|按钮|开关|徽章|标签/.test(
-        haystackPrimary(item)
-      ),
-    rank: (item) => (/\b(button|btn)\b/.test(haystackPrimary(item)) ? 100 : 50),
+    desc: "语义按钮、流光/彩虹/涟漪/弹性微交互按钮、动作组、开关、主题切换与状态徽章。",
+    descEn: "Semantic buttons, shimmer/rainbow/ripple/elastic CTA buttons, action groups, switches, theme togglers, and status badges.",
+    examples: ["Button", "Shimmer Button", "Liquid Toggle", "Switch", "Status Badge"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "buttons";
+      const s = idNameText(item);
+      return /\b(button|buttons|btn|toggle|toggler|switch|badge|badges|action[\s-]?group|action[\s-]?swap)\b/.test(s);
+    },
+    rank: (item) => (/\b(button|btn)\b/.test(idNameText(item)) ? 100 : 50),
   },
   {
     id: "forms",
-    label: "表单与认证",
-    labelEn: "Forms & Auth",
-    desc: "输入框、选择器、OTP 验证码、日期选择、滑块、拖拽上传与登录/注册认证区块。",
-    descEn: "Inputs, selects, OTP fields, date pickers, sliders, drag-drop uploaders, comboboxes, and login/auth flows.",
-    examples: ["Input", "Select", "OTP", "DatePicker", "File Upload", "Auth"],
-    match: (item) =>
-      /\b(input|form|select|checkbox|radio|slider|otp|upload|dropzone|date|picker|textarea|field|combobox|search|auth|login|signup|signin|2fa|password)\b|表单|输入|选择|上传|登录|认证|验证/.test(
-        haystackPrimary(item)
-      ),
+    label: "表单与选择器",
+    labelEn: "Forms & Inputs",
+    desc: "输入框、自动补全、搜索条、富文本、选择器、滑块、OTP 验证码、日期/颜色选择器与文件上传。",
+    descEn: "Inputs, autocomplete, search bars, rich textareas, selects, sliders, OTP inputs, date/color pickers, and file uploaders.",
+    examples: ["Input", "Autocomplete", "Slider", "OTP Input", "Date Picker", "File Upload"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "forms";
+      const s = idNameText(item);
+      return /\b(input|form|select|checkbox|radio|slider|otp|upload|dropzone|date[\s-]?picker|time[\s-]?picker|color[\s-]?picker|color[\s-]?selector|wheel[\s-]?picker|arc[\s-]?picker|textarea|field|combobox|search[\s-]?input|morphing[\s-]?search|autocomplete|stepper|filter[\s-]?pills)\b/.test(
+        s
+      );
+    },
+  },
+  {
+    id: "auth",
+    label: "登录与安全认证",
+    labelEn: "Auth & Security",
+    desc: "登录页、注册流程、2FA 二次验证、密码强度检测、API Token 管理与 RBAC 权限矩阵。",
+    descEn: "Login & sign-up flows, 2FA security, locked account states, password strength meters, API tokens, and RBAC matrices.",
+    examples: ["Login", "Sign Up", "2FA Security", "Password Strength", "RBAC"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "auth";
+      const s = idNameText(item);
+      return /\b(auth|login|signin|sign[\s-]?in|signup|sign[\s-]?up|2fa|password|access[\s-]?tokens|rbac|security)\b/.test(s);
+    },
   },
   {
     id: "cards",
     label: "卡片与 Bento 网格",
-    labelEn: "Cards & Bento Grids",
-    desc: "Bento 便当盒网格、光斑/3D/翻转/悬浮卡片、手风琴、轮播与可展开文件夹。",
-    descEn: "Bento grids, spotlight/3D/tilt/pin cards, accordions, carousels, expandable folders, and stacks.",
-    examples: ["Bento Grid", "Spotlight Card", "3D Pin", "Accordion", "Carousel"],
-    match: (item) =>
-      /\b(card|bento|masonry|accordion|collapsible|carousel|stack|folder|spotlight|tilt|pin|hover[\s-]?effect)\b|便当|手风琴|轮播|文件夹|图钉|卡片/.test(
-        haystackPrimary(item)
-      ),
-    rank: (item) => (/\b(bento|spotlight|3d|pin|card)\b/.test(haystackPrimary(item)) ? 90 : 40),
+    labelEn: "Cards & Bento",
+    desc: "Bento 便当盒、3D 翻转/磁吸/光斑/霓虹卡片、手风琴、轮播、可拖拽堆叠与拟物文件夹。",
+    descEn: "Bento grids, 3D pin/tilt/wobbly/magic/neon cards, accordions, carousels, sortable stacks, and project folders.",
+    examples: ["Bento Grid", "Magic Card", "3D Pin", "Tilt Card", "Accordion", "Carousel"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "cards";
+      const s = idNameText(item);
+      if (/\b(pricing|faq|auth|metric|approval)\b/.test(s)) return false;
+      return /\b(bento|card|cards|3dpin|3d[\s-]?pin|accordion|collapsible|carousel|sortable[\s-]?stack|folder|spotlight|tilt|wobbly|glare[\s-]?hover)\b/.test(
+        s
+      );
+    },
+    rank: (item) => (/\b(bento|magic[\s-]?card|3dpin|tilt|wobbly|neon)\b/.test(idNameText(item)) ? 90 : 40),
   },
   {
-    id: "data",
-    label: "图表与数据看板",
-    labelEn: "Charts & Data Display",
-    desc: "折线/柱状/面积/饼图、高阶数据表格、KPI 指标卡、日历、时间轴与进度条。",
-    descEn: "Area/bar/line/pie charts, data tables, KPI metrics, calendars, audit timelines, sparklines, and progress bars.",
-    examples: ["Charts", "DataTable", "KPI Card", "Timeline", "Calendar"],
-    match: (item) =>
-      /\b(chart|graph|table|datatable|kpi|metric|stat|stats|analytics|dashboard|calendar|timeline|sparkline|progress|gauge|radar|bar[\s-]?chart|area[\s-]?chart|line[\s-]?chart|pie[\s-]?chart)\b|图表|表格|仪表盘|看板|指标|统计|日历|时间轴|进度/.test(
-        haystackPrimary(item)
-      ),
+    id: "charts",
+    label: "数据图表",
+    labelEn: "Charts & Graphs",
+    desc: "面积图、柱状图、折线图、饼图/环形图、雷达图、热力图、贡献图、迷你趋势线与仪表盘。",
+    descEn: "Area, bar, line, pie, donut, radar, radial gauge, heatmap, contribution graph, and sparkline charts.",
+    examples: ["Area Chart", "Bar Chart", "Line Chart", "Pie / Donut", "Radar", "Heatmap"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "charts";
+      const s = idNameText(item);
+      return /\b(chart|charts|graph|heatmap|sparkline|donut|radar|radial|sales[\s-]?trend|revenue[\s-]?chart|trends[\s-]?chart|balance[\s-]?chart|circular[\s-]?progress)\b/.test(
+        s
+      );
+    },
+  },
+  {
+    id: "tables-boards",
+    label: "表格、看板与日程",
+    labelEn: "Tables, Kanban & Calendar",
+    desc: "企业级 DataTable / DataGrid、Kanban 任务看板、甘特图、日历排班、审计时间轴与 KPI 指标卡。",
+    descEn: "Data tables, pinned grids, Kanban boards, Gantt roadmaps, calendars, booking schedulers, timelines, and KPI stat cards.",
+    examples: ["DataTable", "Kanban", "Gantt", "Calendar", "Timeline", "KPI Stats"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "tables-boards";
+      const s = idNameText(item);
+      return /\b(datatable|data[\s-]?grid|table|tables|kanban|gantt|calendar|calendars|agenda|schedule|scheduler|timeline|metric|metrics|stats|stat|ab[\s-]?testing)\b/.test(
+        s
+      );
+    },
   },
   {
     id: "overlay",
-    label: "浮层与反馈",
+    label: "浮层与通知反馈",
     labelEn: "Overlays & Feedback",
-    desc: "弹窗、确认框、侧边抽屉、Popover、Tooltip、Toast 通知、告警与骨架屏。",
-    descEn: "Dialogs, modals, drawers, sheets, popovers, tooltips, dropdowns, toasts, alerts, spinners, and skeletons.",
-    examples: ["Dialog", "Drawer", "Popover", "Tooltip", "Toast", "Alert"],
-    match: (item) =>
-      /\b(dialog|modal|drawer|sheet|popover|tooltip|hover[\s-]?card|dropdown|context[\s-]?menu|alert|toast|notification|skeleton|spinner|empty|snackbar|banner)\b|弹窗|抽屉|提示|通知|告警|骨架|加载/.test(
-        haystackPrimary(item)
-      ),
+    desc: "模态弹窗、确认对话框、侧滑抽屉、Popover、富文本 Tooltip、Toast 堆叠、告警条与空状态。",
+    descEn: "Dialogs, modals, alert dialogs, sheets, drawers, popovers, rich tooltips, toast stacks, alerts, and empty states.",
+    examples: ["Dialog", "Sheet / Drawer", "Tooltip", "Toast Stack", "Alert Banner", "Empty State"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "overlay";
+      const s = idNameText(item);
+      return /\b(dialog|modal|drawer|sheet|popover|tooltip|hover[\s-]?card|alert|toast|notification|skeleton|spinner|empty|feedback[\s-]?widget|achievement)\b/.test(
+        s
+      );
+    },
   },
   {
     id: "hero",
     label: "首屏与营销区块",
     labelEn: "Hero & Marketing",
-    desc: "高转化 Hero 首屏、合作伙伴跑马灯、特性矩阵、CTA 转化条与视频演示区块。",
-    descEn: "High-conversion hero sections, marquee logo walls, feature showcases, CTA banners, and product demos.",
-    examples: ["Hero", "Marquee", "Feature Matrix", "CTA", "Logo Cloud"],
-    match: (item) =>
-      /\b(hero|landing|cta|marquee|logo[\s-]?cloud|feature|features|showcase|partner|announcement|waitlist)\b|首屏|跑马灯|落地页|营销|特性/.test(
-        haystackPrimary(item)
-      ),
+    desc: "高转化 Hero 首屏、分栏首屏、无限跑马灯、客户 Logo 墙、产品特性网格与 CTA 转化横幅。",
+    descEn: "High-conversion hero sections, split heroes, infinite marquees, client logo walls, feature grids, and CTA banners.",
+    examples: ["Hero Section", "Marquee", "Client Wall", "CTA Banner", "Feature Grid"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "hero";
+      const s = idNameText(item);
+      return /\b(hero|marquee|infinite[\s-]?slider|client[\s-]?wall|logo[\s-]?cloud|cta|marketing|feature[\s-]?grid)\b/.test(s);
+    },
   },
   {
     id: "commerce",
-    label: "定价与商业区块",
+    label: "定价、电商与评价",
     labelEn: "Pricing & Commerce",
-    desc: "SaaS 定价对比表、购物车抽屉、结账流程、商品展示、用户评价墙与 FAQ 问答。",
-    descEn: "SaaS pricing tables, checkout flows, shopping carts, product cards, testimonials, and FAQ sections.",
-    examples: ["Pricing Table", "Cart Drawer", "Checkout", "Testimonials", "FAQ"],
-    match: (item) =>
-      /\b(pricing|checkout|cart|product|shop|ecommerce|invoice|billing|payment|plan|testimonial|testimonials|faq|review)\b|定价|电商|购物车|支付|结账|商品|评价|问答/.test(
-        haystackPrimary(item)
-      ),
+    desc: "SaaS 定价对比表、购物车与结账摘要、账单提醒、用户评价墙与企业级 FAQ 问答。",
+    descEn: "SaaS pricing matrices, checkout summaries, shopping carts, billing alerts, customer testimonials, and FAQ sections.",
+    examples: ["Pricing Table", "Checkout", "Billing Alert", "Testimonials", "FAQ"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "commerce";
+      const s = idNameText(item);
+      return /\b(pricing|checkout|cart|billing|payment|ecommerce|shop|product|testimonial|testimonials|faq)\b/.test(s);
+    },
   },
   {
     id: "text-fx",
     label: "文本与数字动效",
     labelEn: "Text & Number Motion",
-    desc: "打字机、逐字显现、文本轮转、里程表数字滚动、故障/模糊文字与排版规范。",
-    descEn: "Typewriters, text reveals, word rotators, odometer number tickers, morphing text, and typography.",
-    examples: ["Typewriter", "Number Ticker", "Word Rotate", "Text Reveal", "Typography"],
-    match: (item) =>
-      /\b(text|typewriter|typing|word|number|ticker|counter|odometer|scramble|flip|morph|glitch|typography|heading|letter|hyper[\s-]?text)\b|文本|打字机|数字|文字|排版|轮转/.test(
-        haystackPrimary(item)
-      ),
+    desc: "打字机、逐字显现、文本轮转/形变、荧光笔高亮、里程表数字滚动与艺术字体动效。",
+    descEn: "Typewriters, text reveals, word rotators, morphing/hyper/kinetic text, highlighters, and odometer number counters.",
+    examples: ["Typewriter", "Word Rotate", "Morphing Text", "Number Ticker", "Highlighter"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "text-fx";
+      const s = idNameText(item);
+      return /\b(text|typewriter|typing|word[\s-]?rotate|number[\s-]?ticker|smooth[\s-]?counter|counter|odometer|highlighter|typography|glyph|dock[\s-]?text)\b/.test(
+        s
+      );
+    },
   },
   {
     id: "backgrounds",
     label: "背景与光效 VFX",
     labelEn: "Backgrounds & VFX",
-    desc: "节点光束、流光边框、星空粒子、流星雨、极光渐变、复古网格、点阵地球与聚光神灯。",
-    descEn: "Animated beams, border beams, sparkles, particles, meteors, aurora glows, retro grids, globes, and lamp spotlights.",
-    examples: ["Animated Beam", "Border Beam", "Particles", "Aurora", "Globe", "Lamp"],
-    match: (item) =>
-      /\b(background|beam|beams|particle|particles|meteor|meteors|aurora|grid[\s-]?pattern|dot[\s-]?pattern|ripple|globe|vortex|lamp|sparkles|shader|glow|border[\s-]?beam|shine|orbit|warp|confetti|flickering)\b|背景|粒子|极光|光束|流光|星空|流星|地球|神灯/.test(
-        haystackPrimary(item)
-      ),
+    desc: "节点光束、流光边框、星空粒子、流星雨、聚光神灯、点阵/网格/六边形底纹、地球与五彩纸屑。",
+    descEn: "Animated beams, border beams, sparkles, particles, meteors, lamp glows, grid/dot patterns, globes, ripples, and confetti.",
+    examples: ["Animated Beam", "Border Beam", "Particles", "Lamp Glow", "Globe", "Retro Grid"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "backgrounds";
+      const s = idNameText(item);
+      return /\b(background|beam|beams|border[\s-]?trail|shine[\s-]?border|particle|particles|meteor|meteors|aurora|grid[\s-]?pattern|dot[\s-]?pattern|dot[\s-]?matrix|hexagon|striped|retro[\s-]?grid|flickering|ripple|globe|lamp|sparkles|light[\s-]?rays|noise[\s-]?texture|warp|confetti|orbiting)\b/.test(
+        s
+      );
+    },
   },
   {
-    id: "layouts",
-    label: "整页模板与布局",
-    labelEn: "Layouts & Templates",
-    desc: "完整 SaaS 页面模板、可拖拽分屏面板、工作台骨架、滚动区与文档布局。",
-    descEn: "Full-page templates, resizable split panels, SaaS workspaces, scroll areas, and application shells.",
-    examples: ["SaaS Template", "Resizable", "Workspace", "Dashboard Shell"],
-    match: (item) =>
-      item.category === "template" ||
-      /\b(template|layout|resizable|workspace|shell|split|scroll[\s-]?area|aspect[\s-]?ratio|separator)\b|模板|布局|分屏|工作空间/.test(
-        haystackFull(item)
-      ),
+    id: "media-device",
+    label: "设备样机、代码与媒体",
+    labelEn: "Devices, Code & Media",
+    desc: "iPhone/Android/Safari 设备框、终端与代码对比、文件树、音频播放器、图片对比、灵动岛与协作光标。",
+    descEn: "iPhone/Android/Safari mockups, terminals, code blocks, file trees, audio players, image compare, dynamic islands, and live cursors.",
+    examples: ["iPhone / Safari", "Terminal", "Code Block", "Dynamic Island", "Audio Player"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "media-device";
+      const s = idNameText(item);
+      return /\b(iphone|android|safari|mockup|device|terminal|code[\s-]?block|code[\s-]?snippet|code[\s-]?comparison|file[\s-]?tree|audio[\s-]?player|image[\s-]?compare|pixel[\s-]?image|lens|aspect[\s-]?ratio|avatar|cursor|dynamic[\s-]?island|island)\b/.test(
+        s
+      );
+    },
+  },
+  {
+    id: "templates",
+    label: "整页模板与工作台",
+    labelEn: "Templates & Dashboards",
+    desc: "完整 SaaS 落地页、企业仪表盘、CRM 页面、个人资料页、设置中心、设计流派基准与引导流程。",
+    descEn: "Full SaaS landing templates, enterprise dashboards, CRM pages, profile pages, settings, onboarding flows, and workspaces.",
+    examples: ["SaaS Template", "Dashboard", "CRM Page", "Onboarding", "Settings"],
+    match: (item) => {
+      if (VERIFIED_CATEGORY_OVERRIDE[item.id]) return VERIFIED_CATEGORY_OVERRIDE[item.id] === "templates";
+      const s = idNameCnText(item);
+      return (
+        item.category === "template" ||
+        /\b(template|dashboard[\s-]?pages|profile[\s-]?pages|workspace|onboarding|settings)\b/.test(s)
+      );
+    },
   },
 ];
 
@@ -202,11 +420,20 @@ export function getTaxonomyById(id: string | null): TaxonomyCategory | undefined
 
 export function getItemsForTaxonomy(
   items: RegistryItem[],
-  category: TaxonomyCategory
+  category: TaxonomyCategory,
+  subTypeId?: string | null
 ): RegistryItem[] {
-  const matched = items.filter(category.match);
+  let matched = items.filter(category.match);
+  if (subTypeId && category.subTypes) {
+    const sub = category.subTypes.find((s) => s.id === subTypeId);
+    if (sub) {
+      matched = matched.filter(sub.match);
+    }
+  }
   return [...matched].sort((a, b) => {
-    const liveDiff = (hasRealLivePreview(b.componentKey) ? 1 : 0) - (hasRealLivePreview(a.componentKey) ? 1 : 0);
+    const liveDiff =
+      (hasRealLivePreview(b.componentKey) ? 1 : 0) -
+      (hasRealLivePreview(a.componentKey) ? 1 : 0);
     if (liveDiff !== 0) return liveDiff;
     if (category.rank) return category.rank(b) - category.rank(a);
     return 0;

@@ -30,6 +30,9 @@ import {
   Check,
   ArrowLeft,
   Layers,
+  ShieldCheck,
+  Table2,
+  Smartphone,
 } from "lucide-react";
 import { useI18n } from "@/context/i18n-context";
 import { useQueryString, setQuery } from "@/lib/query-state";
@@ -54,14 +57,17 @@ const TAXONOMY_ICONS: Record<TaxonomyId, React.ReactNode> = {
   ai: <Sparkles className="h-4 w-4" />,
   buttons: <MousePointerClick className="h-4 w-4" />,
   forms: <TextCursorInput className="h-4 w-4" />,
+  auth: <ShieldCheck className="h-4 w-4" />,
   cards: <LayoutGrid className="h-4 w-4" />,
-  data: <BarChart3 className="h-4 w-4" />,
+  charts: <BarChart3 className="h-4 w-4" />,
+  "tables-boards": <Table2 className="h-4 w-4" />,
   overlay: <MessageSquare className="h-4 w-4" />,
   hero: <Megaphone className="h-4 w-4" />,
   commerce: <CreditCard className="h-4 w-4" />,
   "text-fx": <Type className="h-4 w-4" />,
   backgrounds: <Wand2 className="h-4 w-4" />,
-  layouts: <PanelsTopLeft className="h-4 w-4" />,
+  "media-device": <Smartphone className="h-4 w-4" />,
+  templates: <PanelsTopLeft className="h-4 w-4" />,
 };
 
 export default function CategoriesPage() {
@@ -71,6 +77,7 @@ export default function CategoriesPage() {
   const favorites = useFavorites();
 
   const activeTypeId = params.get("type");
+  const activeSubType = params.get("sub") ?? "";
   const activeSite = params.get("site") ?? "all";
   const search = params.get("q") ?? "";
   const liveOnly = params.get("live") === "1";
@@ -108,14 +115,18 @@ export default function CategoriesPage() {
       .sort((a, b) => b.count - a.count);
   }, [activeBucket]);
 
+  const subFilteredItems = useMemo(() => {
+    if (!activeCategory || !activeBucket) return [];
+    if (!activeSubType) return activeBucket.items;
+    return getItemsForTaxonomy(REGISTRY_DATA, activeCategory, activeSubType);
+  }, [activeCategory, activeBucket, activeSubType]);
+
   const liveCountInCategory = useMemo(() => {
-    if (!activeBucket) return 0;
-    return activeBucket.items.filter((i) => hasRealLivePreview(i.componentKey)).length;
-  }, [activeBucket]);
+    return subFilteredItems.filter((i) => hasRealLivePreview(i.componentKey)).length;
+  }, [subFilteredItems]);
 
   const filteredItems = useMemo(() => {
-    if (!activeBucket) return [];
-    return activeBucket.items.filter((item) => {
+    return subFilteredItems.filter((item) => {
       if (liveOnly && !hasRealLivePreview(item.componentKey)) return false;
       if (activeSite !== "all" && item.siteId !== activeSite) return false;
       if (search.trim()) {
@@ -125,15 +136,15 @@ export default function CategoriesPage() {
       }
       return true;
     });
-  }, [activeBucket, liveOnly, activeSite, search]);
+  }, [subFilteredItems, liveOnly, activeSite, search]);
 
-  const viewKey = `${activeTypeId ?? "overview"}|${liveOnly}|${activeSite}|${search}`;
+  const viewKey = `${activeTypeId ?? "overview"}|${activeSubType}|${liveOnly}|${activeSite}|${search}`;
   const visibleCount = visibleState.key === viewKey ? visibleState.count : PAGE_SIZE;
   const visibleItems = filteredItems.slice(0, visibleCount);
   const hasMore = visibleItems.length < filteredItems.length;
 
   const selectType = (id: TaxonomyId | null) => {
-    setQuery({ type: id, site: null, q: null });
+    setQuery({ type: id, sub: null, site: null, q: null });
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -239,7 +250,7 @@ export default function CategoriesPage() {
                   : "border-border bg-card text-muted-foreground"
               }`}
             >
-              {isEn ? "Overview (12)" : "总览 (12)"}
+              {isEn ? `Overview (${COMPONENT_TAXONOMY.length})` : `总览 (${COMPONENT_TAXONOMY.length})`}
             </button>
             {COMPONENT_TAXONOMY.map((cat) => {
               const bucket = taxonomyBuckets.get(cat.id);
@@ -418,6 +429,42 @@ export default function CategoriesPage() {
                     </span>
                   </div>
                 </div>
+
+                {/* 细分类型标签（如导航栏 -> 顶部导航栏 / 侧边栏 / Dock / Tabs / 命令面板 / 菜单等） */}
+                {activeCategory.subTypes && activeCategory.subTypes.length > 0 && (
+                  <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setQuery({ sub: null })}
+                      className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
+                        !activeSubType
+                          ? "border-transparent bg-brand text-white"
+                          : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground"
+                      }`}
+                    >
+                      {isEn ? "All" : "全部细分"} ({activeBucket?.items.length ?? 0})
+                    </button>
+                    {activeCategory.subTypes.map((sub) => {
+                      const subCount = (activeBucket?.items ?? []).filter(sub.match).length;
+                      if (subCount === 0) return null;
+                      const isSubActive = activeSubType === sub.id;
+                      return (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => setQuery({ sub: isSubActive ? null : sub.id })}
+                          className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] whitespace-nowrap transition-colors ${
+                            isSubActive
+                              ? "border-transparent bg-brand text-white"
+                              : "border-border bg-card text-muted-foreground hover:border-brand/40 hover:text-foreground"
+                          }`}
+                        >
+                          {isEn ? sub.labelEn : sub.label} ({subCount})
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* 类内搜索 + 按源站细分 */}
                 <div className="flex flex-col gap-3 pt-1 md:flex-row md:items-center">

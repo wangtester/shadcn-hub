@@ -1032,7 +1032,7 @@ export function TopNav() {
                       <span>{isEn ? "Browse by Component Type" : "按组件类型分类"}</span>
                     </span>
                     <Badge variant="outline" className="text-[10px]">
-                      12
+                      15
                     </Badge>
                   </Link>
 
